@@ -1,13 +1,14 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, ExternalLink, Save, RefreshCw } from 'lucide-react';
 import { MissionShell } from '@/components/layout/MissionShell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CountdownBadge } from '@/components/CountdownBadge';
 import { formatCompactNumber, formatLocalTime } from '@/lib/utils';
+import { apiGetChannelById, apiTriggerSync, apiUpdateChannel } from '@/lib/client-api';
 
 interface ChannelDetail {
   id: string;
@@ -34,16 +35,11 @@ interface ChannelDetail {
     uploadDateLocal: string;
     viewCount: number;
   }>;
-  dailySnapshots: Array<{
-    id: string;
-    date: string;
-    uploadsCount: number;
-    targetCount: number;
-  }>;
 }
 
-export default function ChannelControlRoomPage() {
-  const params = useParams<{ id: string }>();
+function ChannelControlRoomInner() {
+  const searchParams = useSearchParams();
+  const id = searchParams.get('id') || '';
   const [channel, setChannel] = useState<ChannelDetail | null>(null);
   const [target, setTarget] = useState(1);
   const [targetTime, setTargetTime] = useState('18:00');
@@ -53,16 +49,15 @@ export default function ChannelControlRoomPage() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const loadChannel = useCallback(async () => {
-    if (!params?.id) return;
-    const res = await fetch(`/api/channels/${params.id}`, { cache: 'no-store' });
-    const data = await res.json();
+    if (!id) return;
+    const data = await apiGetChannelById(id);
     if (data.channel) {
       setChannel(data.channel);
       setTarget(data.channel.dailyUploadTarget);
       setTargetTime(data.channel.targetUploadTime);
       setNicheTag(data.channel.nicheTag);
     }
-  }, [params?.id]);
+  }, [id]);
 
   useEffect(() => {
     loadChannel();
@@ -73,30 +68,20 @@ export default function ChannelControlRoomPage() {
     if (!channel) return;
     setSaving(true);
     setMsg(null);
-    const res = await fetch(`/api/channels/${channel.id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        dailyUploadTarget: target,
-        targetUploadTime: targetTime,
-        nicheTag,
-      }),
+    await apiUpdateChannel(channel.id, {
+      dailyUploadTarget: target,
+      targetUploadTime: targetTime,
+      nicheTag,
     });
     setSaving(false);
-    if (res.ok) {
-      setMsg('Channel target settings saved.');
-      await loadChannel();
-    }
+    setMsg('Channel target settings saved.');
+    await loadChannel();
   };
 
   const handleSync = async () => {
     if (!channel) return;
     setSyncing(true);
-    await fetch('/api/sync', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ channelId: channel.id }),
-    });
+    await apiTriggerSync(channel.id);
     await loadChannel();
     setSyncing(false);
   };
@@ -164,7 +149,6 @@ export default function ChannelControlRoomPage() {
             </GlassCard>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              {/* Target Settings Form */}
               <GlassCard>
                 <h2 className="font-display text-lg font-semibold mb-4">
                   Upload Target & Timer Config
@@ -219,13 +203,12 @@ export default function ChannelControlRoomPage() {
                 </form>
               </GlassCard>
 
-              {/* Daily History */}
               <GlassCard className="lg:col-span-2">
                 <h2 className="font-display text-lg font-semibold mb-4">
-                  Recent Uploads ({channel.videos.length})
+                  Recent Uploads ({channel.videos?.length || 0})
                 </h2>
                 <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
-                  {channel.videos.map((v) => (
+                  {(channel.videos || []).map((v) => (
                     <div
                       key={v.id}
                       className="flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant/60"
@@ -265,5 +248,13 @@ export default function ChannelControlRoomPage() {
         )}
       </div>
     </MissionShell>
+  );
+}
+
+export default function ChannelViewPage() {
+  return (
+    <Suspense fallback={<div className="p-8 font-mono text-sm">Loading...</div>}>
+      <ChannelControlRoomInner />
+    </Suspense>
   );
 }

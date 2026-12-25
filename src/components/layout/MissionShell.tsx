@@ -17,6 +17,7 @@ import {
   Download,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { downloadCsvExport } from '@/lib/client-api';
 
 interface MissionShellProps {
   children: React.ReactNode;
@@ -93,13 +94,14 @@ export function MissionShell({
             <span className="font-mono text-[11px] text-tertiary-fixed-dim">SYSTEM NOMINAL</span>
           </div>
 
-          <a
-            href="/api/export"
+          <button
+            type="button"
+            onClick={() => downloadCsvExport()}
             className="hidden sm:inline-flex items-center gap-1.5 bg-surface-container-high border border-outline-variant hover:border-primary-container text-on-surface px-3 py-1.5 rounded-xl font-mono text-xs transition-all"
           >
             <Download className="w-3.5 h-3.5 text-primary-container" />
             <span>Export CSV</span>
-          </a>
+          </button>
 
           {onSyncAll && (
             <button

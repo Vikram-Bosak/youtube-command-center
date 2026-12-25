@@ -4,36 +4,42 @@ import React, { useEffect, useState } from 'react';
 import { BellRing, Save } from 'lucide-react';
 import { MissionShell } from '@/components/layout/MissionShell';
 import { GlassCard } from '@/components/ui/GlassCard';
+import {
+  IS_STATIC_EXPORT,
+  apiGetSettings,
+  apiSaveSettings,
+  getSavedGithubPat,
+  saveGithubPat,
+} from '@/lib/client-api';
 
 export default function SettingsPage() {
   const [intervalMinutes, setIntervalMinutes] = useState(30);
   const [timezone, setTimezone] = useState('Asia/Kolkata');
   const [browserNotifications, setBrowserNotifications] = useState(false);
+  const [githubPat, setGithubPat] = useState('');
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('/api/settings')
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.autoSyncIntervalMinutes) setIntervalMinutes(d.autoSyncIntervalMinutes);
-        if (d.defaultTimezone) setTimezone(d.defaultTimezone);
-        setBrowserNotifications(Boolean(d.browserNotificationsEnabled));
-      });
+    apiGetSettings().then((d) => {
+      if (d?.autoSyncIntervalMinutes) setIntervalMinutes(d.autoSyncIntervalMinutes);
+      if (d?.defaultTimezone) setTimezone(d.defaultTimezone);
+      setBrowserNotifications(Boolean(d?.browserNotificationsEnabled));
+    });
+    setGithubPat(getSavedGithubPat());
   }, []);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSavedMsg(null);
-    const res = await fetch('/api/settings', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        autoSyncIntervalMinutes: intervalMinutes,
-        defaultTimezone: timezone,
-        browserNotificationsEnabled: browserNotifications,
-      }),
+    await apiSaveSettings({
+      autoSyncIntervalMinutes: intervalMinutes,
+      defaultTimezone: timezone,
+      browserNotificationsEnabled: browserNotifications,
     });
-    if (res.ok) setSavedMsg('Settings saved successfully.');
+    if (IS_STATIC_EXPORT) {
+      saveGithubPat(githubPat);
+    }
+    setSavedMsg('Settings saved successfully.');
   };
 
   const requestBrowserPermission = async () => {
@@ -89,6 +95,21 @@ export default function SettingsPage() {
                 <option value="UTC">UTC</option>
               </select>
             </div>
+
+            {IS_STATIC_EXPORT && (
+              <div>
+                <label className="block font-mono text-xs text-on-surface-variant mb-1.5">
+                  GitHub PAT (Optional — stored only in your browser localStorage to trigger Sync Now / Add Channel)
+                </label>
+                <input
+                  type="password"
+                  value={githubPat}
+                  onChange={(e) => setGithubPat(e.target.value)}
+                  placeholder="ghp_xxxxxxxxxxxx"
+                  className="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm"
+                />
+              </div>
+            )}
 
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60">
               <div>

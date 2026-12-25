@@ -5,6 +5,7 @@ import { Bell, CheckCheck } from 'lucide-react';
 import { MissionShell } from '@/components/layout/MissionShell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { formatLocalTime } from '@/lib/utils';
+import { apiGetAlerts, apiMarkAllAlertsRead } from '@/lib/client-api';
 
 interface AlertItem {
   id: string;
@@ -21,8 +22,7 @@ export default function AlertsPage() {
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
 
   const loadAlerts = useCallback(async () => {
-    const res = await fetch('/api/alerts', { cache: 'no-store' });
-    const data = await res.json();
+    const data = await apiGetAlerts();
     setAlerts(data.alerts || []);
   }, []);
 
@@ -31,7 +31,7 @@ export default function AlertsPage() {
   }, [loadAlerts]);
 
   const markAllRead = async () => {
-    await fetch('/api/alerts', { method: 'PATCH', body: JSON.stringify({}) });
+    await apiMarkAllAlertsRead();
     await loadAlerts();
   };
 

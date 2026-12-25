@@ -6,6 +6,7 @@ import { Save } from 'lucide-react';
 import { MissionShell } from '@/components/layout/MissionShell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CountdownBadge } from '@/components/CountdownBadge';
+import { apiGetChannels, apiUpdateChannel } from '@/lib/client-api';
 
 interface TargetChannel {
   id: string;
@@ -22,8 +23,7 @@ export default function UploadTargetsPage() {
   const [savingId, setSavingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const res = await fetch('/api/channels', { cache: 'no-store' });
-    const data = await res.json();
+    const data = await apiGetChannels();
     const list: TargetChannel[] = data.channels || [];
     setChannels(list);
     const initial: Record<string, { target: number; time: string }> = {};
@@ -41,13 +41,9 @@ export default function UploadTargetsPage() {
     const edit = edits[id];
     if (!edit) return;
     setSavingId(id);
-    await fetch(`/api/channels/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        dailyUploadTarget: edit.target,
-        targetUploadTime: edit.time,
-      }),
+    await apiUpdateChannel(id, {
+      dailyUploadTarget: edit.target,
+      targetUploadTime: edit.time,
     });
     await load();
     setSavingId(null);
@@ -87,7 +83,7 @@ export default function UploadTargetsPage() {
                   return (
                     <tr key={ch.id} className="hover:bg-surface-container-low/50">
                       <td className="py-3 px-3 font-display font-semibold">
-                        <Link href={`/channels/${ch.id}`} className="hover:text-primary-container">
+                        <Link href={`/channels/view?id=${ch.id}`} className="hover:text-primary-container">
                           {ch.title}
                         </Link>
                       </td>

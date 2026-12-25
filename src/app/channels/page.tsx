@@ -8,6 +8,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { CountdownBadge } from '@/components/CountdownBadge';
 import { AddChannelModal } from '@/components/AddChannelModal';
 import { formatCompactNumber, formatLocalTime } from '@/lib/utils';
+import { apiDeleteChannel, apiGetChannels, apiTriggerSync } from '@/lib/client-api';
 
 interface ChannelItem {
   id: string;
@@ -40,8 +41,7 @@ export default function MyChannelsPage() {
 
   const loadChannels = useCallback(async () => {
     try {
-      const res = await fetch('/api/channels', { cache: 'no-store' });
-      const data = await res.json();
+      const data = await apiGetChannels();
       setChannels(data.channels || []);
     } finally {
       setLoading(false);
@@ -55,7 +55,7 @@ export default function MyChannelsPage() {
   const handleSyncAll = async () => {
     setIsSyncing(true);
     try {
-      await fetch('/api/sync', { method: 'POST' });
+      await apiTriggerSync();
       await loadChannels();
     } finally {
       setIsSyncing(false);
@@ -65,11 +65,7 @@ export default function MyChannelsPage() {
   const handleSyncOne = async (channelId: string) => {
     setIsSyncing(true);
     try {
-      await fetch('/api/sync', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ channelId }),
-      });
+      await apiTriggerSync(channelId);
       await loadChannels();
     } finally {
       setIsSyncing(false);
@@ -78,7 +74,7 @@ export default function MyChannelsPage() {
 
   const handleDelete = async (channelId: string, title: string) => {
     if (!confirm(`Remove "${title}" from tracking?`)) return;
-    await fetch(`/api/channels/${channelId}`, { method: 'DELETE' });
+    await apiDeleteChannel(channelId);
     await loadChannels();
   };
 
@@ -165,7 +161,7 @@ export default function MyChannelsPage() {
                           </span>
                         </div>
                         <Link
-                          href={`/channels/${ch.id}`}
+                          href={`/channels/view?id=${ch.id}`}
                           className="font-display text-xl font-bold text-on-surface hover:text-primary-container truncate block mt-0.5"
                         >
                           {ch.title}
@@ -183,7 +179,7 @@ export default function MyChannelsPage() {
                         <RefreshCw className="w-4 h-4" />
                       </button>
                       <Link
-                        href={`/channels/${ch.id}`}
+                        href={`/channels/view?id=${ch.id}`}
                         title="Channel Control Room"
                         className="p-2 rounded-lg bg-surface-container-high border border-outline-variant hover:border-primary-container text-on-surface"
                       >

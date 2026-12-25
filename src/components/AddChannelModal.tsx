@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { X, Plus, Loader2 } from 'lucide-react';
+import { apiAddChannel } from '@/lib/client-api';
 
 interface AddChannelModalProps {
   open: boolean;
@@ -26,21 +27,13 @@ export function AddChannelModal({ open, onClose, onCreated }: AddChannelModalPro
     setError(null);
 
     try {
-      const res = await fetch('/api/channels', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          input,
-          nicheTag,
-          dailyUploadTarget,
-          targetUploadTime,
-          timezone,
-        }),
+      await apiAddChannel({
+        input,
+        nicheTag,
+        dailyUploadTarget,
+        targetUploadTime,
+        timezone,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to add channel');
-      }
       setInput('');
       onCreated();
       onClose();

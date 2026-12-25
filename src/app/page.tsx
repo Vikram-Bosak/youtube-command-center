@@ -28,6 +28,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { CountdownBadge } from '@/components/CountdownBadge';
 import { AddChannelModal } from '@/components/AddChannelModal';
 import { formatCompactNumber, formatLocalTime } from '@/lib/utils';
+import { apiGetDashboard, apiTriggerSync } from '@/lib/client-api';
 
 interface DashboardData {
   kpis: {
@@ -90,9 +91,7 @@ export default function CommandDashboardPage() {
 
   const loadDashboard = useCallback(async () => {
     try {
-      const res = await fetch('/api/dashboard', { cache: 'no-store' });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Failed to load dashboard');
+      const json = await apiGetDashboard();
       setData(json);
       setError(null);
     } catch (err) {
@@ -105,7 +104,7 @@ export default function CommandDashboardPage() {
   const handleSyncAll = useCallback(async () => {
     setIsSyncing(true);
     try {
-      await fetch('/api/sync', { method: 'POST' });
+      await apiTriggerSync();
       await loadDashboard();
     } finally {
       setIsSyncing(false);
@@ -377,7 +376,7 @@ export default function CommandDashboardPage() {
                         />
                         <div className="min-w-0">
                           <Link
-                            href={`/channels/${ch.id}`}
+                            href={`/channels/view?id=${ch.id}`}
                             className="font-display font-semibold text-sm text-on-surface hover:text-primary-container truncate block"
                           >
                             {ch.title}
