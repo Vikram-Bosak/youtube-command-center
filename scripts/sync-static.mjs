@@ -132,12 +132,9 @@ async function main() {
     let lastSyncError = null;
 
     try {
-      const [m, v] = await Promise.all([
-        resolveChannelMeta(item.handle || item.youtubeChannelId),
-        fetchRssVideos(item.youtubeChannelId, tz),
-      ]);
-      meta = m;
-      videos = v;
+      meta = await resolveChannelMeta(item.handle || item.youtubeChannelId);
+      const resolvedId = meta?.youtubeChannelId || item.youtubeChannelId;
+      videos = await fetchRssVideos(resolvedId, tz);
     } catch (err) {
       syncStatus = 'ERROR';
       lastSyncError = err instanceof Error ? err.message : 'Sync failed';
@@ -145,7 +142,7 @@ async function main() {
 
     const todayLocal = getLocalDateString(new Date(), tz);
     const todayUploads = videos.filter((v) => v.uploadDateLocal === todayLocal).length;
-    const chId = item.youtubeChannelId;
+    const chId = meta?.youtubeChannelId || item.youtubeChannelId;
 
     const channelRecord = {
       id: chId,
