@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Channel {
+  id                String   @id @default(cuid())
+  youtubeChannelId  String   @unique
+  handle            String?
+  title             String
+  avatarUrl         String?
+  nicheTag          String   @default("Creator Channel")
+  subscriberCount   Float?
+  subscriberText    String?
+  totalViews        Float?
+  videoCount        Int      @default(0)
+  dailyUploadTarget Int      @default(1)
+  targetUploadTime  String   @default("18:00") // 24h HH:mm
+  timezone          String   @default("Asia/Kolkata")
+  isActive          Boolean  @default(true)
+  syncStatus        String   @default("PENDING") // LIVE_SYNC | PENDING | ERROR
+  lastSyncedAt      DateTime?
+  lastSyncError     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  videos         Video[]
+  dailySnapshots DailySnapshot[]
+  alerts         AlertNotification[]
+  syncLogs       SyncLog[]
+
+  @@index([isActive])
+}
+
+model Video {
+  id              String   @id @default(cuid())
+  youtubeVideoId  String   @unique
+  channelId       String
+  title           String
+  url             String
+  thumbnailUrl    String?
+  publishedAt     DateTime
+  uploadDateLocal String   // YYYY-MM-DD in channel timezone
+  viewCount       Float    @default(0)
+  likeCount       Int      @default(0)
+  isShort         Boolean  @default(false)
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([channelId, publishedAt])
+  @@index([channelId, uploadDateLocal])
+}
+
+model DailySnapshot {
+  id              String   @id @default(cuid())
+  channelId       String
+  date            String   // YYYY-MM-DD
+  uploadsCount    Int      @default(0)
+  targetCount     Int      @default(1)
+  subscriberCount Float?
+  totalViews      Float?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@unique([channelId, date])
+  @@index([date])
+}
+
+model AlertNotification {
+  id        String   @id @default(cuid())
+  channelId String?
+  type      String   // UPLOAD_COMPLETED | TARGET_APPROACHING | TARGET_OVERDUE | SYNC_ERROR | MILESTONE
+  severity  String   @default("INFO") // INFO | SUCCESS | WARNING | CRITICAL
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  dedupeKey String?  @unique
+  createdAt DateTime @default(now())
+
+  channel Channel? @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([isRead, createdAt])
+}
+
+model SyncLog {
+  id           String   @id @default(cuid())
+  channelId    String?
+  status       String   // SUCCESS | FAILED
+  videosFound  Int      @default(0)
+  newVideos    Int      @default(0)
+  durationMs   Int      @default(0)
+  errorMessage String?
+  createdAt    DateTime @default(now())
+
+  channel Channel? @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+}
+
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
