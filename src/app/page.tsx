@@ -34,7 +34,13 @@ import { MissionShell } from '@/components/layout/MissionShell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CountdownBadge } from '@/components/CountdownBadge';
 import { AddChannelModal } from '@/components/AddChannelModal';
-import { formatCompactNumber, formatLocalTime, getLocalDateString } from '@/lib/utils';
+import {
+  formatCompactNumber,
+  formatLocalTime,
+  getLocalDateString,
+  USA_UPLOAD_SLOTS,
+  getSlotCountdownLabel,
+} from '@/lib/utils';
 import { apiGetDashboard, apiTriggerSync } from '@/lib/client-api';
 
 interface ChannelSummary {
@@ -910,6 +916,53 @@ export default function CommandDashboardPage() {
           </GlassCard>
         )}
 
+        {/* USA TARGET UPLOAD SLOTS (5 DAILY WINDOWS) */}
+        <GlassCard>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-on-surface">
+                USA Target Upload Schedule (5 Daily Slots)
+              </h2>
+              <p className="text-xs text-on-surface-variant">
+                India (IST) upload windows targeting USA peak evening (EST)
+              </p>
+            </div>
+            <span className="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-primary-container/10 text-primary-container border border-primary-container/30 self-start sm:self-auto">
+              TARGET: 5 VIDEOS / CHANNEL / DAY
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {USA_UPLOAD_SLOTS.map((slot) => {
+              const cd = getSlotCountdownLabel(slot.istTime24);
+              return (
+                <div
+                  key={slot.slot}
+                  className={`p-3.5 rounded-xl border transition-all ${
+                    cd.isNext
+                      ? 'bg-primary-container/10 border-primary-container/60'
+                      : 'bg-surface-container-low border-outline-variant/70'
+                  }`}
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] mb-1">
+                    <span className="text-primary-container font-bold">SLOT #{slot.slot}</span>
+                    <span className="text-on-surface-variant">{cd.label}</span>
+                  </div>
+                  <div className="font-display text-base font-bold text-on-surface">
+                    {slot.istLabel}
+                  </div>
+                  <div className="font-mono text-xs text-tertiary-fixed-dim mt-0.5">
+                    USA: {slot.estLabel}
+                  </div>
+                  <div className="text-[11px] text-on-surface-variant mt-1.5 leading-snug">
+                    {slot.note}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </GlassCard>
+
         {/* BEST UPLOAD HOURS + 14-DAY CONSISTENCY HEATMAP */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <GlassCard>
@@ -1014,7 +1067,7 @@ export default function CommandDashboardPage() {
                 <tr className="border-b border-outline-variant font-mono text-[11px] text-on-surface-variant uppercase">
                   <th className="py-2.5 px-3">Video</th>
                   <th className="py-2.5 px-3">Channel</th>
-                  <th className="py-2.5 px-3">Upload Date & Time (IST)</th>
+                  <th className="py-2.5 px-3">Upload Date & Time (IST / USA EST)</th>
                   <th className="py-2.5 px-3">Views</th>
                   <th className="py-2.5 px-3">Likes</th>
                   <th className="py-2.5 px-3 text-right">Link</th>
@@ -1066,7 +1119,8 @@ export default function CommandDashboardPage() {
                         {v.channel.title}
                       </td>
                       <td className="py-2.5 px-3 font-mono text-xs text-on-surface-variant">
-                        {v.uploadDateLocal} • {formatLocalTime(v.publishedAt, v.channel.timezone)}
+                        <div>{v.uploadDateLocal} • {formatLocalTime(v.publishedAt, 'Asia/Kolkata')} IST</div>
+                        <div className="text-[10px] opacity-80">USA: {formatLocalTime(v.publishedAt, 'America/New_York')} EST</div>
                       </td>
                       <td className="py-2.5 px-3 font-mono text-xs text-on-surface">
                         <div>{formatCompactNumber(v.viewCount)}</div>
