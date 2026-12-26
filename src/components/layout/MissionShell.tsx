@@ -23,6 +23,8 @@ import {
   Puzzle,
   ListChecks,
   Radar,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { downloadCsvExport } from '@/lib/client-api';
@@ -83,6 +85,23 @@ export function MissionShell({
   const [toolsOpen, setToolsOpen] = useState(false);
   const toolsRef = useRef<HTMLDivElement>(null);
   const [clockText, setClockText] = useState('--:--:-- IST');
+  const [isDark, setIsDark] = useState(true);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains('dark'));
+  }, []);
+
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    if (nextDark) {
+      document.documentElement.classList.add('dark');
+      window.localStorage.setItem('ycc_theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      window.localStorage.setItem('ycc_theme', 'light');
+    }
+  };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -129,6 +148,26 @@ export function MissionShell({
         </div>
 
         <div className="flex items-center gap-2.5 md:gap-3">
+          {/* LIGHT / DARK THEME TOGGLE */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="inline-flex items-center gap-1.5 bg-surface-container-low border border-outline-variant hover:border-primary-container/70 text-on-surface px-2.5 py-1.5 rounded-xl font-mono text-xs transition-all"
+          >
+            {isDark ? (
+              <>
+                <Sun className="w-3.5 h-3.5 text-amber-300" />
+                <span className="hidden sm:inline">Light</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-3.5 h-3.5 text-primary-container" />
+                <span className="hidden sm:inline">Dark</span>
+              </>
+            )}
+          </button>
+
           {/* TOOLS DROPDOWN */}
           <div className="relative" ref={toolsRef}>
             <button
