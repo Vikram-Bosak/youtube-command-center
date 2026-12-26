@@ -1,107 +1,356 @@
 {
   "UCnYq4lOL8_7djJC_Q87hwAg": {
     "2026-12-26": {
-      "uploadsCount": 0,
+      "uploadsCount": 14,
       "targetCount": 5,
       "subscriberCount": 117,
       "totalViews": 180361,
       "subsGained": 0,
       "viewsGained": 0,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     }
   },
   "UCHXH2Zm2iy-ETcnnD1tm37Q": {
     "2026-12-26": {
-      "uploadsCount": 0,
+      "uploadsCount": 5,
       "targetCount": 5,
-      "subscriberCount": 43,
+      "subscriberCount": 47,
       "totalViews": 103790,
       "subsGained": 0,
       "viewsGained": 0,
-      "updatedAt": "2026-12-26T05:26:15.689Z"
+      "updatedAt": "2026-12-26T07:16:08.652Z"
     }
   },
   "_videoViews": {
     "0qr2fZz-Ot4": {
       "views": 1,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "PlCgjd2YC-M": {
       "views": 1,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "whZzDWZBrc4": {
       "views": 2,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "wG60q9Py83c": {
       "views": 1,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "eVetojMgkaU": {
       "views": 2,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "8X0L8ocFLvc": {
       "views": 8,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "D9gI12xurfo": {
       "views": 4,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "E_K1FF9U7Eo": {
       "views": 1,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "XYwBswHmD4k": {
       "views": 6,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "UO5E3mAYUBc": {
       "views": 0,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "vb1hTsg6M74": {
       "views": 1,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "O0_KQpAbHvk": {
       "views": 5,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "sIYA2nXcujk": {
       "views": 3,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "GBFqlXUYnZc": {
       "views": 2,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "Q4zUrp6muDU": {
       "views": 3,
-      "updatedAt": "2026-12-26T05:26:15.483Z"
+      "updatedAt": "2026-12-26T07:16:03.999Z"
     },
     "2YKwN0jmWiI": {
-      "views": 10689,
-      "updatedAt": "2026-12-26T05:26:15.689Z"
+      "views": 17,
+      "updatedAt": "2026-12-26T07:16:08.652Z"
     },
     "DmQ-ZY3fuXg": {
-      "views": 1267,
-      "updatedAt": "2026-12-26T05:26:15.689Z"
+      "views": 1,
+      "updatedAt": "2026-12-26T07:16:08.652Z"
     },
     "kpQxei6CURc": {
-      "views": 27818,
-      "updatedAt": "2026-12-26T05:26:15.689Z"
+      "views": 27,
+      "updatedAt": "2026-12-26T07:16:08.652Z"
     },
     "x_Ioh3SPMr4": {
-      "views": 35272,
-      "updatedAt": "2026-12-26T05:26:15.689Z"
+      "views": 35,
+      "updatedAt": "2026-12-26T07:16:08.652Z"
     },
     "X7Edtp_SIcA": {
-      "views": 38250,
-      "updatedAt": "2026-12-26T05:26:15.689Z"
+      "views": 38,
+      "updatedAt": "2026-12-26T07:16:08.652Z"
     }
   },
-  "_videoMeta": {}
+  "_videoMeta": {
+    "0qr2fZz-Ot4": {
+      "publishedAt": "2026-12-26T07:15:56.443Z",
+      "likeCount": 0
+    },
+    "PlCgjd2YC-M": {
+      "publishedAt": "2026-12-26T07:15:57.008Z",
+      "likeCount": 0
+    },
+    "whZzDWZBrc4": {
+      "publishedAt": "2026-12-26T07:15:57.550Z",
+      "likeCount": 1
+    },
+    "wG60q9Py83c": {
+      "publishedAt": "2026-12-26T07:15:58.014Z",
+      "likeCount": 0
+    },
+    "eVetojMgkaU": {
+      "publishedAt": "2026-12-26T07:15:58.387Z",
+      "likeCount": 1
+    },
+    "8X0L8ocFLvc": {
+      "publishedAt": "2026-12-26T07:15:58.885Z",
+      "likeCount": 0
+    },
+    "D9gI12xurfo": {
+      "publishedAt": "2026-12-26T07:15:59.414Z",
+      "likeCount": 1
+    },
+    "E_K1FF9U7Eo": {
+      "publishedAt": "2026-12-26T07:15:59.919Z",
+      "likeCount": 0
+    },
+    "XYwBswHmD4k": {
+      "publishedAt": "2026-12-26T07:16:00.393Z",
+      "likeCount": 1
+    },
+    "UO5E3mAYUBc": {
+      "publishedAt": "2026-12-26T07:16:00.934Z",
+      "likeCount": 0
+    },
+    "vb1hTsg6M74": {
+      "publishedAt": "2026-10-01T15:01:29.000Z",
+      "likeCount": 1
+    },
+    "O0_KQpAbHvk": {
+      "publishedAt": "2026-12-26T07:16:02.406Z",
+      "likeCount": 0
+    },
+    "sIYA2nXcujk": {
+      "publishedAt": "2026-12-26T07:16:02.957Z",
+      "likeCount": 0
+    },
+    "GBFqlXUYnZc": {
+      "publishedAt": "2026-12-26T07:16:03.459Z",
+      "likeCount": 0
+    },
+    "Q4zUrp6muDU": {
+      "publishedAt": "2026-12-26T07:16:03.998Z",
+      "likeCount": 1
+    },
+    "2YKwN0jmWiI": {
+      "publishedAt": "2026-12-26T07:16:06.600Z",
+      "likeCount": 423
+    },
+    "DmQ-ZY3fuXg": {
+      "publishedAt": "2026-12-26T07:16:07.107Z",
+      "likeCount": 5
+    },
+    "kpQxei6CURc": {
+      "publishedAt": "2026-12-26T07:16:07.611Z",
+      "likeCount": 131
+    },
+    "x_Ioh3SPMr4": {
+      "publishedAt": "2026-12-26T07:16:08.157Z",
+      "likeCount": 350
+    },
+    "X7Edtp_SIcA": {
+      "publishedAt": "2026-12-26T07:16:08.652Z",
+      "likeCount": 167
+    },
+    "YxU-963on0Y": {
+      "publishedAt": "2026-12-26T07:16:11.701Z",
+      "likeCount": 273
+    },
+    "PcyblBRqX6Q": {
+      "publishedAt": "2026-12-26T07:16:12.188Z",
+      "likeCount": 98
+    },
+    "nUtBJMzTsIg": {
+      "publishedAt": "2026-12-26T07:16:12.528Z",
+      "likeCount": 683
+    },
+    "RHPlJST3uw4": {
+      "publishedAt": "2026-12-26T07:16:13.057Z",
+      "likeCount": 1500
+    },
+    "qz8SFSmHAaQ": {
+      "publishedAt": "2026-12-26T07:16:13.749Z",
+      "likeCount": 1000
+    },
+    "cc92wE-ecPc": {
+      "publishedAt": "2026-12-26T07:16:14.325Z",
+      "likeCount": 11000
+    },
+    "cS-Wgx6dMsM": {
+      "publishedAt": "2026-12-26T07:16:17.091Z",
+      "likeCount": 3300
+    },
+    "mfSrLvjFFRw": {
+      "publishedAt": "2026-12-26T07:16:17.603Z",
+      "likeCount": 0
+    },
+    "7VK5GgN7msc": {
+      "publishedAt": "2026-12-26T07:16:18.181Z",
+      "likeCount": 1900
+    },
+    "lc06toJmjts": {
+      "publishedAt": "2026-12-26T07:16:18.670Z",
+      "likeCount": 4100
+    },
+    "t1VJYWMTLM8": {
+      "publishedAt": "2026-12-26T07:16:19.187Z",
+      "likeCount": 725
+    },
+    "OIaw26bp9VM": {
+      "publishedAt": "2026-12-26T07:16:19.752Z",
+      "likeCount": 7800
+    },
+    "BTGkYHT2QgQ": {
+      "publishedAt": "2026-12-26T07:16:22.475Z",
+      "likeCount": 18
+    },
+    "GL3kWjDlGzY": {
+      "publishedAt": "2026-12-26T07:16:22.950Z",
+      "likeCount": 26
+    },
+    "skNC3Fe8_xU": {
+      "publishedAt": "2026-12-26T07:16:23.474Z",
+      "likeCount": 96
+    },
+    "_zBHYQmiVL4": {
+      "publishedAt": "2026-12-20T19:25:59.000Z",
+      "likeCount": 139
+    },
+    "pyBPSgAaHbE": {
+      "publishedAt": "2026-12-26T07:16:25.458Z",
+      "likeCount": 31
+    },
+    "XglytUbNbBE": {
+      "publishedAt": "2026-12-26T07:16:25.929Z",
+      "likeCount": 38
+    },
+    "zEHW9a7dn4A": {
+      "publishedAt": "2026-12-26T07:16:28.819Z",
+      "likeCount": 0
+    },
+    "yjzELLoVUrs": {
+      "publishedAt": "2026-12-26T07:16:29.320Z",
+      "likeCount": 0
+    },
+    "mZudNExnGKc": {
+      "publishedAt": "2026-12-26T07:16:29.879Z",
+      "likeCount": 0
+    },
+    "hpMEwATQeu8": {
+      "publishedAt": "2026-12-26T07:16:30.453Z",
+      "likeCount": 0
+    },
+    "A3JFWPr9GZI": {
+      "publishedAt": "2026-12-26T07:16:30.956Z",
+      "likeCount": 0
+    },
+    "DJZ4aElMk9E": {
+      "publishedAt": "2026-12-26T07:16:31.511Z",
+      "likeCount": 0
+    },
+    "R0Cx4GlSSWE": {
+      "publishedAt": "2026-12-26T07:16:34.470Z",
+      "likeCount": 2500
+    },
+    "wXqcrhhs22A": {
+      "publishedAt": "2026-12-26T07:16:34.950Z",
+      "likeCount": 6200
+    },
+    "rVMxN240E28": {
+      "publishedAt": "2026-12-23T16:40:29.000Z",
+      "likeCount": 8000
+    },
+    "DZcbvgsMzMw": {
+      "publishedAt": "2026-12-26T07:16:36.758Z",
+      "likeCount": 12000
+    },
+    "IwHvSrX3-aI": {
+      "publishedAt": "2026-12-26T07:16:37.248Z",
+      "likeCount": 10000
+    },
+    "8plTSckOdF0": {
+      "publishedAt": "2026-12-26T07:16:37.857Z",
+      "likeCount": 19000
+    },
+    "uQWutHkCUWo": {
+      "publishedAt": "2026-12-26T07:16:40.792Z",
+      "likeCount": 570
+    },
+    "oc1LmX1ouzs": {
+      "publishedAt": "2026-12-26T07:16:41.372Z",
+      "likeCount": 2100
+    },
+    "TNwwqC7soeE": {
+      "publishedAt": "2026-12-26T07:16:41.912Z",
+      "likeCount": 2300
+    },
+    "Ko18_G3-ZcI": {
+      "publishedAt": "2026-12-15T07:57:38.000Z",
+      "likeCount": 5100
+    },
+    "NKRos5hSf_U": {
+      "publishedAt": "2026-12-26T07:16:43.426Z",
+      "likeCount": 2300
+    },
+    "cYYGoad9JQQ": {
+      "publishedAt": "2026-12-26T07:16:43.919Z",
+      "likeCount": 1400
+    },
+    "4YYegIiOoac": {
+      "publishedAt": "2026-12-26T07:16:46.717Z",
+      "likeCount": 9
+    },
+    "qnYH51uc06k": {
+      "publishedAt": "2026-12-26T07:16:47.256Z",
+      "likeCount": 103
+    },
+    "ZljO0-ujkKo": {
+      "publishedAt": "2026-12-26T07:16:47.741Z",
+      "likeCount": 16
+    },
+    "eRyGTlhVI4E": {
+      "publishedAt": "2026-12-26T07:16:48.194Z",
+      "likeCount": 29
+    },
+    "gvuP9ba-8Mg": {
+      "publishedAt": "2026-12-25T13:54:01.000Z",
+      "likeCount": 15
+    },
+    "_08k14kVkCs": {
+      "publishedAt": "2026-12-26T07:16:49.679Z",
+      "likeCount": 28
+    }
+  }
 }
