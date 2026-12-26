@@ -40,6 +40,7 @@ import {
   getLocalDateString,
   USA_UPLOAD_SLOTS,
   getSlotCountdownLabel,
+  formatIstAndEstHour,
 } from '@/lib/utils';
 import { apiGetDashboard, apiTriggerSync } from '@/lib/client-api';
 
@@ -1031,23 +1032,42 @@ export default function CommandDashboardPage() {
               <p className="text-xs text-on-surface-variant py-4">Not enough video history yet.</p>
             ) : (
               <div className="space-y-2">
-                {data.bestUploadHours.slice(0, 5).map((slot, idx) => (
-                  <div
-                    key={slot.hour}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/60 font-mono text-xs"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-primary-container font-bold">#{idx + 1}</span>
-                      <span className="text-on-surface">{slot.label}</span>
-                      <span className="text-[11px] text-on-surface-variant">
-                        ({slot.uploads} vids)
-                      </span>
+                {data.bestUploadHours.slice(0, 5).map((slot, idx) => {
+                  const dual = formatIstAndEstHour(slot.hour);
+                  return (
+                    <div
+                      key={slot.hour}
+                      className={`flex items-center justify-between p-2.5 rounded-xl border font-mono text-xs ${
+                        idx === 0
+                          ? 'bg-primary-container/10 border-primary-container/50'
+                          : 'bg-surface-container-low border-outline-variant/60'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <span className="text-primary-container font-bold">#{idx + 1}</span>
+                        <div>
+                          <span className="text-on-surface font-semibold">{dual.ist}</span>
+                          <span className="text-tertiary-fixed-dim ml-2 text-[11px]">
+                            (USA: {dual.est})
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-on-surface-variant">
+                          • {slot.uploads} vids
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        {idx === 0 && (
+                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-bold">
+                            BEST
+                          </span>
+                        )}
+                        <span className="text-tertiary-fixed-dim font-semibold">
+                          Avg {formatCompactNumber(slot.avgViews)} views
+                        </span>
+                      </div>
                     </div>
-                    <span className="text-tertiary-fixed-dim font-semibold">
-                      Avg {formatCompactNumber(slot.avgViews)} views
-                    </span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </GlassCard>

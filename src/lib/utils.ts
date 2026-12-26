@@ -132,6 +132,25 @@ export function getSlotCountdownLabel(istTime24: string): { label: string; isNex
   };
 }
 
+export function formatIstAndEstHour(istHour24: number): { ist: string; est: string } {
+  const format12 = (totalMinutes: number) => {
+    const h24 = Math.floor(totalMinutes / 60) % 24;
+    const m = totalMinutes % 60;
+    const ampm = h24 >= 12 ? 'PM' : 'AM';
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`;
+  };
+
+  const istMins = (istHour24 % 24) * 60;
+  // IST (UTC+5:30) is 10h 30m (630 mins) ahead of EST (UTC-5:00)
+  const estMins = (istMins - 630 + 1440) % 1440;
+
+  return {
+    ist: `${format12(istMins)} IST`,
+    est: `${format12(estMins)} EST`,
+  };
+}
+
 export interface TargetCountdown {
   label: string;
   isOverdue: boolean;
