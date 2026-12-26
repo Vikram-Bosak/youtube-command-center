@@ -11,7 +11,7 @@
     "totalDailyTarget": 10,
     "remainingUploads": 10,
     "progressPercent": 0,
-    "lastSyncedAt": "2026-12-26T02:53:36.554Z"
+    "lastSyncedAt": "2026-12-26T03:02:38.777Z"
   },
   "channels": [
     {
@@ -30,7 +30,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-26T02:53:36.340Z",
+      "lastSyncedAt": "2026-12-26T03:02:38.382Z",
       "lastSyncError": null,
       "todayUploads": 0,
       "yesterdayUploads": 2,
@@ -247,7 +247,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-26T02:53:36.552Z",
+      "lastSyncedAt": "2026-12-26T03:02:38.775Z",
       "lastSyncError": null,
       "todayUploads": 0,
       "yesterdayUploads": 2,
@@ -261,8 +261,8 @@
         "thumbnailUrl": "https://i3.ytimg.com/vi/2YKwN0jmWiI/hqdefault.jpg",
         "publishedAt": "2026-12-25T16:17:12.000Z",
         "uploadDateLocal": "2026-12-25",
-        "viewCount": 4694,
-        "likeCount": 121,
+        "viewCount": 4914,
+        "likeCount": 127,
         "isShort": true
       },
       "videos": [
@@ -274,8 +274,8 @@
           "thumbnailUrl": "https://i3.ytimg.com/vi/2YKwN0jmWiI/hqdefault.jpg",
           "publishedAt": "2026-12-25T16:17:12.000Z",
           "uploadDateLocal": "2026-12-25",
-          "viewCount": 4694,
-          "likeCount": 121,
+          "viewCount": 4914,
+          "likeCount": 127,
           "isShort": true
         },
         {
@@ -364,7 +364,7 @@
       "date": "2026-12-25",
       "day": "FRI",
       "uploads": 4,
-      "views": 5948
+      "views": 6168
     },
     {
       "date": "2026-12-26",
@@ -544,8 +544,8 @@
       "thumbnailUrl": "https://i3.ytimg.com/vi/2YKwN0jmWiI/hqdefault.jpg",
       "publishedAt": "2026-12-25T16:17:12.000Z",
       "uploadDateLocal": "2026-12-25",
-      "viewCount": 4694,
-      "likeCount": 121,
+      "viewCount": 4914,
+      "likeCount": 127,
       "isShort": true,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
