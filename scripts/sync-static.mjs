@@ -36,6 +36,19 @@ function getLocalDateString(date = new Date(), timeZone = 'Asia/Kolkata') {
   }
 }
 
+function getLocalHour(date = new Date(), timeZone = 'Asia/Kolkata') {
+  try {
+    const h = new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      hour: '2-digit',
+      hour12: false,
+    }).format(date);
+    return Number(h) % 24;
+  } catch {
+    return date.getUTCHours();
+  }
+}
+
 async function resolveChannelMeta(handleOrId) {
   const target = handleOrId.startsWith('@')
     ? `https://www.youtube.com/${handleOrId}/about`
@@ -99,35 +112,93 @@ async function fetchRssVideos(youtubeChannelId, timeZone) {
       const rating = mg['media:community']?.['media:starRating'] || {};
       const publishedAt = new Date(String(e.published || new Date().toISOString()));
       const url = String(e.link?.['@_href'] || `https://www.youtube.com/watch?v=${videoId}`);
+      const title = String(e.title || 'Untitled');
+      const isShort =
+        url.includes('/shorts/') ||
+        /#shorts\b/i.test(title) ||
+        /\bshorts\b/i.test(title);
       return {
         id: videoId,
         youtubeVideoId: videoId,
-        title: String(e.title || 'Untitled'),
+        title,
         url,
         thumbnailUrl: String(thumb['@_url'] || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`),
         publishedAt: publishedAt.toISOString(),
         uploadDateLocal: getLocalDateString(publishedAt, timeZone),
+        uploadHourLocal: getLocalHour(publishedAt, timeZone),
         viewCount: Number(stats['@_views'] || 0) || 0,
         likeCount: Number(rating['@_count'] || 0) || 0,
-        isShort: url.includes('/shorts/'),
+        isShort,
       };
     })
     .filter(Boolean);
 }
 
+function computeStreak(channelHistory, todayLocal, target) {
+  let streak = 0;
+  const cursor = new Date(`${todayLocal}T00:00:00Z`);
+  // Check today first; if today is not met yet, start checking from yesterday
+  const todayCount = channelHistory?.[todayLocal]?.uploadsCount || 0;
+  if (todayCount >= target) {
+    streak += 1;
+  }
+  for (let i = 1; i <= 60; i++) {
+    const d = new Date(cursor);
+    d.setUTCDate(d.getUTCDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const count = channelHistory?.[key]?.uploadsCount || 0;
+    if (count >= target) {
+      streak += 1;
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+async function sendTelegramMessage(text) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return;
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      }),
+    });
+    console.log('Sent Telegram notification.');
+  } catch (err) {
+    console.warn('Telegram notification failed:', err);
+  }
+}
+
 async function main() {
   const root = process.cwd();
   const channelsConfigPath = path.join(root, 'data', 'channels.json');
+  const competitorsConfigPath = path.join(root, 'data', 'competitors.json');
   const historyPath = path.join(root, 'data', 'history.json');
   const outPath = path.join(root, 'public', 'data', 'dashboard.json');
 
   const config = JSON.parse(await fs.readFile(channelsConfigPath, 'utf8'));
+  let competitorsConfig = [];
+  try {
+    competitorsConfig = JSON.parse(await fs.readFile(competitorsConfigPath, 'utf8'));
+  } catch {
+    competitorsConfig = [];
+  }
+
   let history = {};
   try {
     history = JSON.parse(await fs.readFile(historyPath, 'utf8'));
   } catch {
     history = {};
   }
+  if (!history._videoViews) history._videoViews = {};
 
   const channels = [];
   const allVideos = [];
@@ -156,8 +227,34 @@ async function main() {
     const todayUploads = videos.filter((v) => v.uploadDateLocal === todayLocal).length;
     const yesterdayUploads = videos.filter((v) => v.uploadDateLocal === yesterdayLocal).length;
     const chId = meta?.youtubeChannelId || item.youtubeChannelId;
+    const target = Number(item.dailyUploadTarget || 1);
 
-    // Preserve historical daily snapshots in data/history.json
+    // Outlier & 3h Velocity calculation per video
+    const avgViews =
+      videos.length > 0
+        ? videos.reduce((s, v) => s + (v.viewCount || 0), 0) / videos.length
+        : 0;
+
+    const enrichedVideos = videos.map((v) => {
+      const prevViews = history._videoViews[v.youtubeVideoId]?.views;
+      const viewsVelocity3h =
+        typeof prevViews === 'number' && v.viewCount >= prevViews
+          ? v.viewCount - prevViews
+          : 0;
+      history._videoViews[v.youtubeVideoId] = {
+        views: v.viewCount,
+        updatedAt: new Date().toISOString(),
+      };
+      const outlierScore =
+        avgViews > 0 ? Number((v.viewCount / avgViews).toFixed(2)) : 1;
+      return {
+        ...v,
+        viewsVelocity3h,
+        outlierScore,
+        isOutlier: outlierScore >= 2.0 && v.viewCount >= 100,
+      };
+    });
+
     if (!history[chId]) history[chId] = {};
     const prevDates = Object.keys(history[chId])
       .filter((d) => d < todayLocal)
@@ -178,13 +275,15 @@ async function main() {
 
     history[chId][todayLocal] = {
       uploadsCount: todayUploads,
-      targetCount: Number(item.dailyUploadTarget || 1),
+      targetCount: target,
       subscriberCount: currentSubs,
       totalViews: currentViews,
       subsGained: subsGainedToday,
       viewsGained: viewsGainedToday,
       updatedAt: new Date().toISOString(),
     };
+
+    const streakDays = computeStreak(history[chId], todayLocal, target);
 
     const channelRecord = {
       id: chId,
@@ -197,7 +296,7 @@ async function main() {
       subscriberText: meta?.subscriberText ?? null,
       totalViews: currentViews,
       videoCount: meta?.videoCount ?? 0,
-      dailyUploadTarget: Number(item.dailyUploadTarget || 1),
+      dailyUploadTarget: target,
       targetUploadTime: item.targetUploadTime || '18:00',
       timezone: tz,
       isActive: true,
@@ -208,12 +307,14 @@ async function main() {
       yesterdayUploads,
       subsGainedToday,
       viewsGainedToday,
-      latestVideo: videos[0] || null,
-      videos,
+      streakDays,
+      avgVideoViews: Math.round(avgViews),
+      latestVideo: enrichedVideos[0] || null,
+      videos: enrichedVideos,
     };
 
     channels.push(channelRecord);
-    for (const v of videos) {
+    for (const v of enrichedVideos) {
       allVideos.push({
         ...v,
         channel: {
@@ -230,7 +331,51 @@ async function main() {
 
   allVideos.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-  // Build 14-day daily matrix (uploads, views gained, subs gained)
+  // Best Upload Time Analysis (hour slots 0..23 IST)
+  const hourBuckets = {};
+  for (const v of allVideos) {
+    const h = v.uploadHourLocal ?? 0;
+    if (!hourBuckets[h]) hourBuckets[h] = { hour: h, count: 0, totalViews: 0 };
+    hourBuckets[h].count += 1;
+    hourBuckets[h].totalViews += v.viewCount || 0;
+  }
+  const bestUploadHours = Object.values(hourBuckets)
+    .map((b) => ({
+      hour: b.hour,
+      label: `${String(b.hour).padStart(2, '0')}:00 IST`,
+      uploads: b.count,
+      avgViews: Math.round(b.totalViews / b.count),
+    }))
+    .sort((a, b) => b.avgViews - a.avgViews);
+
+  // Sync Competitor Radar channels (strictly separate from user channels)
+  const competitors = [];
+  for (const comp of competitorsConfig) {
+    const tz = comp.timezone || 'Asia/Kolkata';
+    try {
+      const meta = await resolveChannelMeta(comp.handle || comp.youtubeChannelId);
+      const resolvedId = meta?.youtubeChannelId || comp.youtubeChannelId;
+      const vids = await fetchRssVideos(resolvedId, tz);
+      const todayLocal = getLocalDateString(new Date(), tz);
+      competitors.push({
+        id: resolvedId,
+        youtubeChannelId: resolvedId,
+        handle: meta?.handle || comp.handle || null,
+        title: meta?.title || comp.handle || resolvedId,
+        avatarUrl: meta?.avatarUrl || null,
+        nicheTag: comp.nicheTag || 'Competitor',
+        subscriberCount: meta?.subscriberCount ?? null,
+        totalViews: meta?.totalViews ?? null,
+        todayUploads: vids.filter((v) => v.uploadDateLocal === todayLocal).length,
+        latestVideos: vids.slice(0, 6),
+        lastSyncedAt: new Date().toISOString(),
+      });
+    } catch {
+      // Non-fatal for competitor radar
+    }
+  }
+
+  // 14-day daily matrix
   const days14 = [];
   for (let i = 13; i >= 0; i--) {
     const d = new Date();
@@ -315,6 +460,8 @@ async function main() {
       lastSyncedAt: new Date().toISOString(),
     },
     channels,
+    competitors,
+    bestUploadHours,
     weeklyChart,
     dailyMatrix,
     recentVideos: allVideos,
@@ -332,6 +479,16 @@ async function main() {
   await fs.writeFile(historyPath, JSON.stringify(history, null, 2));
   await fs.mkdir(path.dirname(outPath), { recursive: true });
   await fs.writeFile(outPath, JSON.stringify(payload, null, 2));
+
+  // Optional Telegram Bot Alert / 3h Summary
+  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+    const lines = channels.map(
+      (c) =>
+        `• <b>${c.title}</b>: ${c.todayUploads}/${c.dailyUploadTarget} uploads | ${c.subscriberCount ?? '—'} subs | Streak: ${c.streakDays}d`
+    );
+    const msg = `<b>🚀 YouTube Command Center (3h Sync)</b>\nToday Total: <b>${totalTodayUploads}/${totalDailyTarget}</b>\n\n${lines.join('\n')}`;
+    await sendTelegramMessage(msg);
+  }
 
   // Optional Google Sheet Webhook Push
   const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
@@ -369,7 +526,9 @@ async function main() {
     }
   }
 
-  console.log(`Synced ${channels.length} channels and ${allVideos.length} videos to public/data/dashboard.json`);
+  console.log(
+    `Synced ${channels.length} channels, ${competitors.length} competitors, and ${allVideos.length} videos.`
+  );
 }
 
 main().catch((err) => {

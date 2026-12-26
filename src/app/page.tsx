@@ -17,6 +17,9 @@ import {
   Search,
   ThumbsUp,
   ArrowUpDown,
+  Flame,
+  TrendingUp,
+  Clock,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -51,6 +54,7 @@ interface ChannelSummary {
   yesterdayUploads?: number;
   subsGainedToday?: number;
   viewsGainedToday?: number;
+  streakDays?: number;
 }
 
 interface VideoItem {
@@ -62,6 +66,10 @@ interface VideoItem {
   uploadDateLocal: string;
   viewCount: number;
   likeCount?: number;
+  isShort?: boolean;
+  viewsVelocity3h?: number;
+  outlierScore?: number;
+  isOutlier?: boolean;
   channel: {
     id: string;
     title: string;
@@ -104,6 +112,7 @@ interface DashboardData {
     lastSyncedAt: string | null;
   };
   channels: ChannelSummary[];
+  bestUploadHours?: Array<{ hour: number; label: string; uploads: number; avgViews: number }>;
   weeklyChart: Array<{ date: string; day: string; uploads: number; views: number }>;
   dailyMatrix?: DailyMatrixRow[];
   recentVideos: VideoItem[];
@@ -132,8 +141,9 @@ export default function CommandDashboardPage() {
   // Dynamic Filter States
   const [selectedChannelId, setSelectedChannelId] = useState<string>('ALL');
   const [dateFilter, setDateFilter] = useState<'ALL' | 'TODAY' | 'YESTERDAY' | '7D' | 'CUSTOM'>('ALL');
+  const [formatFilter, setFormatFilter] = useState<'ALL' | 'SHORTS' | 'LONG'>('ALL');
   const [customDate, setCustomDate] = useState<string>(() => getLocalDateString(new Date(), 'Asia/Kolkata'));
-  const [sortBy, setSortBy] = useState<'NEWEST' | 'VIEWS' | 'LIKES' | 'SUBS'>('NEWEST');
+  const [sortBy, setSortBy] = useState<'NEWEST' | 'VIEWS' | 'LIKES' | 'SUBS' | 'OUTLIER' | 'VELOCITY'>('NEWEST');
   const [searchQuery, setSearchQuery] = useState('');
 
   const loadDashboard = useCallback(async () => {
@@ -267,6 +277,12 @@ export default function CommandDashboardPage() {
       list = list.filter((v) => v.uploadDateLocal === customDate);
     }
 
+    if (formatFilter === 'SHORTS') {
+      list = list.filter((v) => Boolean(v.isShort));
+    } else if (formatFilter === 'LONG') {
+      list = list.filter((v) => !v.isShort);
+    }
+
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       list = list.filter(
@@ -279,6 +295,8 @@ export default function CommandDashboardPage() {
     list.sort((a, b) => {
       if (sortBy === 'VIEWS') return (b.viewCount || 0) - (a.viewCount || 0);
       if (sortBy === 'LIKES') return (b.likeCount || 0) - (a.likeCount || 0);
+      if (sortBy === 'OUTLIER') return (b.outlierScore || 0) - (a.outlierScore || 0);
+      if (sortBy === 'VELOCITY') return (b.viewsVelocity3h || 0) - (a.viewsVelocity3h || 0);
       if (sortBy === 'SUBS') {
         return (b.channel.subscriberCount || 0) - (a.channel.subscriberCount || 0);
       }
@@ -290,6 +308,7 @@ export default function CommandDashboardPage() {
     data?.recentVideos,
     selectedChannelId,
     dateFilter,
+    formatFilter,
     customDate,
     searchQuery,
     sortBy,
@@ -438,6 +457,8 @@ export default function CommandDashboardPage() {
                     <option value="NEWEST">Newest Upload Time</option>
                     <option value="VIEWS">Most Views</option>
                     <option value="LIKES">Most Likes</option>
+                    <option value="OUTLIER">Viral Outliers (x Avg)</option>
+                    <option value="VELOCITY">3h Views Velocity</option>
                     <option value="SUBS">Channel Subscribers</option>
                   </select>
                 </div>
@@ -463,8 +484,23 @@ export default function CommandDashboardPage() {
               </div>
             )}
 
-            {/* Search */}
-            <div className={dateFilter === 'CUSTOM' ? '' : 'lg:col-span-2'}>
+            {/* Format Filter + Search */}
+            <div>
+              <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
+                FORMAT
+              </label>
+              <select
+                value={formatFilter}
+                onChange={(e) => setFormatFilter(e.target.value as typeof formatFilter)}
+                className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl px-3 py-2 text-xs font-mono text-on-surface outline-none"
+              >
+                <option value="ALL">Shorts + Long</option>
+                <option value="SHORTS">Shorts Only</option>
+                <option value="LONG">Long-Form Only</option>
+              </select>
+            </div>
+
+            <div className={dateFilter === 'CUSTOM' ? '' : ''}>
               <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
                 SEARCH TITLE / CHANNEL
               </label>
@@ -673,12 +709,17 @@ export default function CommandDashboardPage() {
                         className="w-10 h-10 rounded-xl object-cover border border-outline-variant flex-shrink-0"
                       />
                       <div className="min-w-0">
-                        <Link
-                          href={`/channels/view?id=${ch.id}`}
-                          className="font-display font-semibold text-sm text-on-surface hover:text-primary-container truncate block"
-                        >
-                          {ch.title}
-                        </Link>
+                        <div className="flex items-center gap-2">
+                          <Link
+                            href={`/channels/view?id=${ch.id}`}
+                            className="font-display font-semibold text-sm text-on-surface hover:text-primary-container truncate"
+                          >
+                            {ch.title}
+                          </Link>
+                          <span className="inline-flex items-center gap-1 font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                            <Flame className="w-3 h-3" /> {ch.streakDays ?? 0}d
+                          </span>
+                        </div>
                         <div className="font-mono text-[11px] text-on-surface-variant">
                           {formatCompactNumber(ch.subscriberCount)} subs • Today{' '}
                           {ch.todayUploads}/{ch.dailyUploadTarget} • Yesterday {ch.yesterdayUploads ?? 0}
@@ -869,6 +910,90 @@ export default function CommandDashboardPage() {
           </GlassCard>
         )}
 
+        {/* BEST UPLOAD HOURS + 14-DAY CONSISTENCY HEATMAP */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <GlassCard>
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <h2 className="font-display text-lg font-semibold text-on-surface">
+                  Best Upload Time Analysis
+                </h2>
+                <p className="text-xs text-on-surface-variant">
+                  Top IST upload hours ranked by average views
+                </p>
+              </div>
+              <Clock className="w-5 h-5 text-primary-container" />
+            </div>
+
+            {!data?.bestUploadHours?.length ? (
+              <p className="text-xs text-on-surface-variant py-4">Not enough video history yet.</p>
+            ) : (
+              <div className="space-y-2">
+                {data.bestUploadHours.slice(0, 5).map((slot, idx) => (
+                  <div
+                    key={slot.hour}
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-surface-container-low border border-outline-variant/60 font-mono text-xs"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-primary-container font-bold">#{idx + 1}</span>
+                      <span className="text-on-surface">{slot.label}</span>
+                      <span className="text-[11px] text-on-surface-variant">
+                        ({slot.uploads} vids)
+                      </span>
+                    </div>
+                    <span className="text-tertiary-fixed-dim font-semibold">
+                      Avg {formatCompactNumber(slot.avgViews)} views
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </GlassCard>
+
+          <GlassCard>
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <h2 className="font-display text-lg font-semibold text-on-surface">
+                  14-Day Consistency Heatmap
+                </h2>
+                <p className="text-xs text-on-surface-variant">
+                  Green = Daily target met • Amber = Partial • Dark = 0 uploads
+                </p>
+              </div>
+              <Flame className="w-5 h-5 text-amber-300" />
+            </div>
+
+            <div className="grid grid-cols-7 gap-2 pt-1">
+              {[...(data?.dailyMatrix || [])]
+                .slice(0, 14)
+                .reverse()
+                .map((row) => {
+                  const scopedTotal = scopedStats.channels.reduce(
+                    (s, c) => s + (row.byChannel[c.id] || 0),
+                    0
+                  );
+                  const ratio = scopedStats.dailyTarget > 0 ? scopedTotal / scopedStats.dailyTarget : 0;
+                  const cellClass =
+                    ratio >= 1
+                      ? 'bg-tertiary-fixed-dim/25 border-tertiary-fixed-dim/60 text-tertiary-fixed-dim'
+                      : scopedTotal > 0
+                      ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
+                      : 'bg-surface-container-low border-outline-variant/50 text-on-surface-variant';
+                  return (
+                    <div
+                      key={row.date}
+                      title={`${row.date}: ${scopedTotal}/${scopedStats.dailyTarget} uploads`}
+                      className={`p-2 rounded-xl border text-center font-mono ${cellClass}`}
+                    >
+                      <div className="text-[9px] opacity-80">{row.date.slice(5)}</div>
+                      <div className="text-xs font-bold mt-0.5">{scopedTotal}</div>
+                    </div>
+                  );
+                })}
+            </div>
+          </GlassCard>
+        </div>
+
         {/* FILTERED VIDEOS TABLE */}
         <GlassCard>
           <div className="flex items-center justify-between mb-4">
@@ -914,9 +1039,27 @@ export default function CommandDashboardPage() {
                               className="w-14 h-8 rounded object-cover border border-outline-variant flex-shrink-0"
                             />
                           )}
-                          <span className="font-medium text-on-surface line-clamp-1">
-                            {v.title}
-                          </span>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="font-medium text-on-surface line-clamp-1">
+                                {v.title}
+                              </span>
+                              <span
+                                className={`font-mono text-[9px] px-1.5 py-0.5 rounded border ${
+                                  v.isShort
+                                    ? 'bg-primary-container/10 text-primary-container border-primary-container/30'
+                                    : 'bg-secondary-container/20 text-secondary border-secondary/30'
+                                }`}
+                              >
+                                {v.isShort ? 'SHORT' : 'LONG'}
+                              </span>
+                              {v.isOutlier && (
+                                <span className="inline-flex items-center gap-0.5 font-mono text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                                  <Flame className="w-2.5 h-2.5" /> {v.outlierScore}x OUTLIER
+                                </span>
+                              )}
+                            </div>
+                          </div>
                         </div>
                       </td>
                       <td className="py-2.5 px-3 font-mono text-xs text-primary">
@@ -926,7 +1069,12 @@ export default function CommandDashboardPage() {
                         {v.uploadDateLocal} • {formatLocalTime(v.publishedAt, v.channel.timezone)}
                       </td>
                       <td className="py-2.5 px-3 font-mono text-xs text-on-surface">
-                        {formatCompactNumber(v.viewCount)}
+                        <div>{formatCompactNumber(v.viewCount)}</div>
+                        {(v.viewsVelocity3h ?? 0) > 0 && (
+                          <div className="inline-flex items-center gap-0.5 text-[10px] text-tertiary-fixed-dim">
+                            <TrendingUp className="w-2.5 h-2.5" /> +{formatCompactNumber(v.viewsVelocity3h)} (3h)
+                          </div>
+                        )}
                       </td>
                       <td className="py-2.5 px-3 font-mono text-xs text-tertiary-fixed-dim">
                         <span className="inline-flex items-center gap-1">

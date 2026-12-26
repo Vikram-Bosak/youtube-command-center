@@ -1,7 +1,7 @@
 {
   "kpis": {
     "totalChannels": 2,
-    "totalSubscribers": 154,
+    "totalSubscribers": 157,
     "totalViews": 284151,
     "totalTrackedVideos": 0,
     "totalTodayUploads": 0,
@@ -11,7 +11,7 @@
     "totalDailyTarget": 10,
     "remainingUploads": 10,
     "progressPercent": 0,
-    "lastSyncedAt": "2026-12-26T04:04:06.235Z"
+    "lastSyncedAt": "2026-12-26T04:23:26.180Z"
   },
   "channels": [
     {
@@ -30,12 +30,14 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "ERROR",
-      "lastSyncedAt": "2026-12-26T04:04:06.008Z",
+      "lastSyncedAt": "2026-12-26T04:23:24.843Z",
       "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
       "yesterdayUploads": 0,
       "subsGainedToday": 0,
       "viewsGainedToday": 0,
+      "streakDays": 0,
+      "avgVideoViews": 0,
       "latestVideo": null,
       "videos": []
     },
@@ -46,8 +48,8 @@
       "title": "ViralVibe",
       "avatarUrl": "https://yt3.googleusercontent.com/BYOBGnRU0nuEKkgXTKrZQ7r8wo2vM94p3S5KUkp99wo4plm_9WMHkzz_cZu--TbsDIpoURVoUA=s900-c-k-c0x00ffffff-no-rj",
       "nicheTag": "Ranking Shorts",
-      "subscriberCount": 37,
-      "subscriberText": "37 subscribers",
+      "subscriberCount": 40,
+      "subscriberText": "40 subscribers",
       "totalViews": 103790,
       "videoCount": 5,
       "dailyUploadTarget": 5,
@@ -55,16 +57,20 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "ERROR",
-      "lastSyncedAt": "2026-12-26T04:04:06.233Z",
+      "lastSyncedAt": "2026-12-26T04:23:25.242Z",
       "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
       "yesterdayUploads": 0,
       "subsGainedToday": 0,
       "viewsGainedToday": 0,
+      "streakDays": 0,
+      "avgVideoViews": 0,
       "latestVideo": null,
       "videos": []
     }
   ],
+  "competitors": [],
+  "bestUploadHours": [],
   "weeklyChart": [
     {
       "date": "2026-12-20",
@@ -129,7 +135,7 @@
         },
         "UCHXH2Zm2iy-ETcnnD1tm37Q": {
           "uploadsCount": 0,
-          "subscriberCount": 37,
+          "subscriberCount": 40,
           "totalViews": 103790,
           "subsGained": 0,
           "viewsGained": 0

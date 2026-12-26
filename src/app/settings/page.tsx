@@ -139,6 +139,20 @@ export default function SettingsPage() {
             </button>
           </form>
         </GlassCard>
+
+        <GlassCard className="space-y-2.5">
+          <h2 className="font-display text-lg font-semibold text-on-surface">
+            Telegram Bot Alerts & Google Sheet Sync (GitHub Secrets)
+          </h2>
+          <p className="text-xs text-on-surface-variant">
+            To receive automatic 3-hour Telegram upload summaries &amp; deadline alerts on your phone, add these Secrets in your GitHub Repository (Settings → Secrets and variables → Actions):
+          </p>
+          <ul className="font-mono text-xs text-primary space-y-1 list-disc list-inside">
+            <li>TELEGRAM_BOT_TOKEN — from @BotFather on Telegram</li>
+            <li>TELEGRAM_CHAT_ID — your Telegram user/group chat ID</li>
+            <li>GOOGLE_SHEET_WEBHOOK_URL — optional Apps Script Web App URL</li>
+          </ul>
+        </GlassCard>
       </div>
     </MissionShell>
   );

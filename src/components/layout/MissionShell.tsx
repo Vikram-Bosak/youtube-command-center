@@ -21,6 +21,8 @@ import {
   BarChart3,
   Film,
   Puzzle,
+  ListChecks,
+  Radar,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { downloadCsvExport } from '@/lib/client-api';
@@ -36,7 +38,9 @@ interface MissionShellProps {
 const NAV_ITEMS = [
   { href: '/', label: 'Command Dashboard', icon: LayoutDashboard },
   { href: '/channels', label: 'My Channels', icon: Tv },
+  { href: '/production', label: 'Production Checklist', icon: ListChecks },
   { href: '/targets', label: 'Upload Targets & Timers', icon: Timer },
+  { href: '/competitors', label: 'Competitor Radar', icon: Radar },
   { href: '/alerts', label: 'Alerts & Activity', icon: Bell },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];

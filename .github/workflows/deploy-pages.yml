@@ -38,6 +38,8 @@ jobs:
       - name: Sync public YouTube channel, history & RSS data
         env:
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node scripts/sync-static.mjs
 
       - name: Persist cloud history & dashboard snapshot in GitHub
