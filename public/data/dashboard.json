@@ -1,8 +1,8 @@
 {
   "kpis": {
     "totalChannels": 2,
-    "totalSubscribers": 153,
-    "totalViews": 257500,
+    "totalSubscribers": 154,
+    "totalViews": 284151,
     "totalTrackedVideos": 0,
     "totalTodayUploads": 0,
     "totalYesterdayUploads": 0,
@@ -11,7 +11,7 @@
     "totalDailyTarget": 10,
     "remainingUploads": 10,
     "progressPercent": 0,
-    "lastSyncedAt": "2026-12-26T03:34:07.564Z"
+    "lastSyncedAt": "2026-12-26T03:52:35.723Z"
   },
   "channels": [
     {
@@ -30,7 +30,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "ERROR",
-      "lastSyncedAt": "2026-12-26T03:34:07.295Z",
+      "lastSyncedAt": "2026-12-26T03:52:35.431Z",
       "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
       "yesterdayUploads": 0,
@@ -46,16 +46,16 @@
       "title": "ViralVibe",
       "avatarUrl": "https://yt3.googleusercontent.com/BYOBGnRU0nuEKkgXTKrZQ7r8wo2vM94p3S5KUkp99wo4plm_9WMHkzz_cZu--TbsDIpoURVoUA=s900-c-k-c0x00ffffff-no-rj",
       "nicheTag": "Ranking Shorts",
-      "subscriberCount": 36,
-      "subscriberText": "36 subscribers",
-      "totalViews": 77139,
+      "subscriberCount": 37,
+      "subscriberText": "37 subscribers",
+      "totalViews": 103790,
       "videoCount": 5,
       "dailyUploadTarget": 5,
       "targetUploadTime": "20:00",
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "ERROR",
-      "lastSyncedAt": "2026-12-26T03:34:07.562Z",
+      "lastSyncedAt": "2026-12-26T03:52:35.720Z",
       "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
       "yesterdayUploads": 0,
@@ -129,8 +129,8 @@
         },
         "UCHXH2Zm2iy-ETcnnD1tm37Q": {
           "uploadsCount": 0,
-          "subscriberCount": 36,
-          "totalViews": 77139,
+          "subscriberCount": 37,
+          "totalViews": 103790,
           "subsGained": 0,
           "viewsGained": 0
         }
