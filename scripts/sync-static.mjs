@@ -141,15 +141,14 @@ async function fetchRssVideos(youtubeChannelId, timeZone) {
   throw new Error(`RSS HTTP ${lastStatus}`);
 }
 
-async function fetchWatchMeta(videoId, cachedMeta) {
-  if (cachedMeta?.publishedAt) {
-    return cachedMeta;
-  }
+async function fetchWatchMeta(videoId, cachedPublishedAt) {
   try {
     const res = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
       headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'en-US,en;q=0.9' },
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      return cachedPublishedAt ? { publishedAt: cachedPublishedAt, viewCount: null, likeCount: null, exactDate: true } : null;
+    }
     const html = await res.text();
     const pubMatch =
       html.match(/"uploadDate":"([^"]+)"/) ||
@@ -158,12 +157,13 @@ async function fetchWatchMeta(videoId, cachedMeta) {
     const viewMatch = html.match(/"viewCount":"(\d+)"/);
     const likeMatch = html.match(/"factoidRenderer":\{"value":\{"simpleText":"([\d.,KMB]+)"\},"label":\{"simpleText":"Likes"\}/);
     return {
-      publishedAt: pubMatch?.[1] ? new Date(pubMatch[1]).toISOString() : new Date().toISOString(),
+      publishedAt: pubMatch?.[1] ? new Date(pubMatch[1]).toISOString() : cachedPublishedAt || null,
+      exactDate: Boolean(pubMatch?.[1] || cachedPublishedAt),
       viewCount: viewMatch?.[1] ? Number(viewMatch[1]) : null,
-      likeCount: likeMatch?.[1] ? parseCompactNumber(likeMatch[1]) : 0,
+      likeCount: likeMatch?.[1] ? parseCompactNumber(likeMatch[1]) : null,
     };
   } catch {
-    return null;
+    return cachedPublishedAt ? { publishedAt: cachedPublishedAt, viewCount: null, likeCount: null, exactDate: true } : null;
   }
 }
 
@@ -226,27 +226,33 @@ async function fetchChannelPageVideos(youtubeChannelId, timeZone, videoMetaCache
   }
 
   const enriched = [];
-  for (const v of results.slice(0, maxItems)) {
-    const watch = await fetchWatchMeta(v.videoId, videoMetaCache[v.videoId]);
-    if (watch?.publishedAt) {
-      videoMetaCache[v.videoId] = {
-        publishedAt: watch.publishedAt,
-        likeCount: watch.likeCount ?? 0,
-      };
-    }
-    const pubDate = new Date(watch?.publishedAt || new Date().toISOString());
-    enriched.push({
-      id: v.videoId,
-      youtubeVideoId: v.videoId,
-      title: v.title,
-      url: v.url,
-      thumbnailUrl: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`,
-      publishedAt: pubDate.toISOString(),
-      uploadDateLocal: getLocalDateString(pubDate, timeZone),
-      uploadHourLocal: getLocalHour(pubDate, timeZone),
-      viewCount: watch?.viewCount ?? v.viewCount ?? 0,
-      likeCount: watch?.likeCount ?? 0,
-      isShort: v.isShort,
+  const slice = results.slice(0, maxItems);
+  for (let i = 0; i < slice.length; i += 5) {
+    const batch = slice.slice(i, i + 5);
+    const watches = await Promise.all(
+      batch.map((v) => fetchWatchMeta(v.videoId, videoMetaCache[v.videoId]?.exactPublishedAt))
+    );
+    batch.forEach((v, idx) => {
+      const watch = watches[idx];
+      if (watch?.exactDate && watch.publishedAt) {
+        videoMetaCache[v.videoId] = {
+          exactPublishedAt: watch.publishedAt,
+        };
+      }
+      const pubDate = new Date(watch?.publishedAt || new Date().toISOString());
+      enriched.push({
+        id: v.videoId,
+        youtubeVideoId: v.videoId,
+        title: v.title,
+        url: v.url,
+        thumbnailUrl: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`,
+        publishedAt: pubDate.toISOString(),
+        uploadDateLocal: getLocalDateString(pubDate, timeZone),
+        uploadHourLocal: getLocalHour(pubDate, timeZone),
+        viewCount: watch?.viewCount ?? v.viewCount ?? 0,
+        likeCount: watch?.likeCount ?? 0,
+        isShort: v.isShort,
+      });
     });
   }
 

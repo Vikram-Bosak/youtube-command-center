@@ -617,6 +617,53 @@ export default function CommandDashboardPage() {
           </GlassCard>
         </div>
 
+        {/* USA TARGET UPLOAD SLOTS (5 DAILY WINDOWS) */}
+        <GlassCard>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-on-surface">
+                USA Target Upload Schedule (5 Daily Slots)
+              </h2>
+              <p className="text-xs text-on-surface-variant">
+                India (IST) upload windows targeting USA peak evening (EST)
+              </p>
+            </div>
+            <span className="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-primary-container/10 text-primary-container border border-primary-container/30 self-start sm:self-auto">
+              TARGET: 5 VIDEOS / CHANNEL / DAY
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {USA_UPLOAD_SLOTS.map((slot) => {
+              const cd = getSlotCountdownLabel(slot.istTime24);
+              return (
+                <div
+                  key={slot.slot}
+                  className={`p-3.5 rounded-xl border transition-all ${
+                    cd.isNext
+                      ? 'bg-primary-container/10 border-primary-container/60'
+                      : 'bg-surface-container-low border-outline-variant/70'
+                  }`}
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] mb-1">
+                    <span className="text-primary-container font-bold">SLOT #{slot.slot}</span>
+                    <span className="text-on-surface-variant">{cd.label}</span>
+                  </div>
+                  <div className="font-display text-base font-bold text-on-surface">
+                    {slot.istLabel}
+                  </div>
+                  <div className="font-mono text-xs text-tertiary-fixed-dim mt-0.5">
+                    USA: {slot.estLabel}
+                  </div>
+                  <div className="text-[11px] text-on-surface-variant mt-1.5 leading-snug">
+                    {slot.note}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </GlassCard>
+
         {/* MIDDLE ROW: DAILY UPLOAD TARGET + CHANNEL TIMERS */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <GlassCard className="flex flex-col justify-between">
@@ -916,53 +963,6 @@ export default function CommandDashboardPage() {
           </GlassCard>
         )}
 
-        {/* USA TARGET UPLOAD SLOTS (5 DAILY WINDOWS) */}
-        <GlassCard>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h2 className="font-display text-lg font-semibold text-on-surface">
-                USA Target Upload Schedule (5 Daily Slots)
-              </h2>
-              <p className="text-xs text-on-surface-variant">
-                India (IST) upload windows targeting USA peak evening (EST)
-              </p>
-            </div>
-            <span className="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-primary-container/10 text-primary-container border border-primary-container/30 self-start sm:self-auto">
-              TARGET: 5 VIDEOS / CHANNEL / DAY
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {USA_UPLOAD_SLOTS.map((slot) => {
-              const cd = getSlotCountdownLabel(slot.istTime24);
-              return (
-                <div
-                  key={slot.slot}
-                  className={`p-3.5 rounded-xl border transition-all ${
-                    cd.isNext
-                      ? 'bg-primary-container/10 border-primary-container/60'
-                      : 'bg-surface-container-low border-outline-variant/70'
-                  }`}
-                >
-                  <div className="flex items-center justify-between font-mono text-[10px] mb-1">
-                    <span className="text-primary-container font-bold">SLOT #{slot.slot}</span>
-                    <span className="text-on-surface-variant">{cd.label}</span>
-                  </div>
-                  <div className="font-display text-base font-bold text-on-surface">
-                    {slot.istLabel}
-                  </div>
-                  <div className="font-mono text-xs text-tertiary-fixed-dim mt-0.5">
-                    USA: {slot.estLabel}
-                  </div>
-                  <div className="text-[11px] text-on-surface-variant mt-1.5 leading-snug">
-                    {slot.note}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </GlassCard>
-
         {/* BEST UPLOAD HOURS + 14-DAY CONSISTENCY HEATMAP */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <GlassCard>
@@ -1105,6 +1105,9 @@ export default function CommandDashboardPage() {
                                 }`}
                               >
                                 {v.isShort ? 'SHORT' : 'LONG'}
+                              </span>
+                              <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface border border-outline-variant">
+                                {v.channel.title}
                               </span>
                               {v.isOutlier && (
                                 <span className="inline-flex items-center gap-0.5 font-mono text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">
