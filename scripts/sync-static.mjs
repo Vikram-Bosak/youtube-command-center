@@ -8,14 +8,14 @@ const USER_AGENT =
 function parseCompactNumber(text) {
   if (!text) return null;
   const cleaned = String(text).replace(/,/g, '').trim();
-  const match = cleaned.match(/([\d.]+)\s*([KMB])?/i);
+  const match = cleaned.match(/([\d.]+)\s*(thousand|million|billion|[KMB])?/i);
   if (!match) return null;
   const value = parseFloat(match[1]);
   if (Number.isNaN(value)) return null;
   const suffix = (match[2] || '').toUpperCase();
-  if (suffix === 'B') return Math.round(value * 1_000_000_000);
-  if (suffix === 'M') return Math.round(value * 1_000_000);
-  if (suffix === 'K') return Math.round(value * 1_000);
+  if (suffix === 'B' || suffix === 'BILLION') return Math.round(value * 1_000_000_000);
+  if (suffix === 'M' || suffix === 'MILLION') return Math.round(value * 1_000_000);
+  if (suffix === 'K' || suffix === 'THOUSAND') return Math.round(value * 1_000);
   return Math.round(value);
 }
 
@@ -195,8 +195,10 @@ async function fetchChannelPageVideos(youtubeChannelId, timeZone, videoMetaCache
           if (!videoId || seen.has(videoId)) continue;
           seen.add(videoId);
           const acc = String(sl.accessibilityText || '');
-          const title = acc.split(',')[0]?.trim() || sl?.overlayMetadata?.primaryText?.content || 'Short';
-          const viewsText = sl?.overlayMetadata?.secondaryText?.content || acc;
+          const accParts = acc.split(',');
+          const viewsPart = accParts.length > 1 ? accParts[accParts.length - 1] : acc;
+          const title = accParts.slice(0, -1).join(',').trim() || sl?.overlayMetadata?.primaryText?.content || 'Short';
+          const viewsText = sl?.overlayMetadata?.secondaryText?.content || viewsPart;
           const viewCount = parseCompactNumber(viewsText) ?? 0;
           results.push({
             videoId,

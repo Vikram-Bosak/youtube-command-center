@@ -16,14 +16,14 @@ export function formatCompactNumber(num: number | null | undefined): string {
 export function parseCompactNumber(text: string | null | undefined): number | null {
   if (!text) return null;
   const cleaned = text.replace(/,/g, '').trim();
-  const match = cleaned.match(/([\d.]+)\s*([KMB])?/i);
+  const match = cleaned.match(/([\d.]+)\s*(thousand|million|billion|[KMB])?/i);
   if (!match) return null;
   const value = parseFloat(match[1]);
   if (Number.isNaN(value)) return null;
   const suffix = (match[2] || '').toUpperCase();
-  if (suffix === 'B') return Math.round(value * 1_000_000_000);
-  if (suffix === 'M') return Math.round(value * 1_000_000);
-  if (suffix === 'K') return Math.round(value * 1_000);
+  if (suffix === 'B' || suffix === 'BILLION') return Math.round(value * 1_000_000_000);
+  if (suffix === 'M' || suffix === 'MILLION') return Math.round(value * 1_000_000);
+  if (suffix === 'K' || suffix === 'THOUSAND') return Math.round(value * 1_000);
   return Math.round(value);
 }
 
