@@ -240,6 +240,7 @@ async function main() {
 
   const dailyMatrix = [...days14].reverse().map((date) => {
     const byChannel = {};
+    const channelSnapshots = {};
     let totalUploads = 0;
     let totalSubsGained = 0;
     let totalViewsGained = 0;
@@ -251,6 +252,13 @@ async function main() {
       const snap = history[ch.id]?.[date];
       const count = Math.max(vidCount, snap?.uploadsCount || 0);
       byChannel[ch.id] = count;
+      channelSnapshots[ch.id] = {
+        uploadsCount: count,
+        subscriberCount: snap?.subscriberCount ?? null,
+        totalViews: snap?.totalViews ?? null,
+        subsGained: snap?.subsGained ?? 0,
+        viewsGained: snap?.viewsGained ?? 0,
+      };
       totalUploads += count;
       totalSubsGained += snap?.subsGained || 0;
       totalViewsGained += snap?.viewsGained || 0;
@@ -262,6 +270,7 @@ async function main() {
       totalSubsGained,
       totalViewsGained,
       byChannel,
+      channelSnapshots,
     };
   });
 

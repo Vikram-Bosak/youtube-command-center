@@ -76,6 +76,16 @@ interface DailyMatrixRow {
   totalSubsGained: number;
   totalViewsGained: number;
   byChannel: Record<string, number>;
+  channelSnapshots?: Record<
+    string,
+    {
+      uploadsCount: number;
+      subscriberCount: number | null;
+      totalViews: number | null;
+      subsGained: number;
+      viewsGained: number;
+    }
+  >;
 }
 
 interface DashboardData {
@@ -172,7 +182,7 @@ export default function CommandDashboardPage() {
     return getLocalDateString(d, 'Asia/Kolkata');
   }, []);
 
-  // Active channel-filtered KPIs
+  // Active channel-filtered + date-filtered KPIs
   const scopedStats = useMemo(() => {
     const channels = data?.channels || [];
     const activeChannels =
@@ -180,17 +190,53 @@ export default function CommandDashboardPage() {
         ? channels
         : channels.filter((c) => c.id === selectedChannelId);
 
-    const subs = activeChannels.reduce((s, c) => s + (c.subscriberCount || 0), 0);
-    const views = activeChannels.reduce((s, c) => s + (c.totalViews || 0), 0);
+    const targetDate =
+      dateFilter === 'TODAY'
+        ? todayStr
+        : dateFilter === 'YESTERDAY'
+        ? yesterdayStr
+        : dateFilter === 'CUSTOM'
+        ? customDate
+        : null;
+
+    const matrixRow = targetDate
+      ? (data?.dailyMatrix || []).find((r) => r.date === targetDate)
+      : null;
+
+    let subs: number | null = activeChannels.reduce((s, c) => s + (c.subscriberCount || 0), 0);
+    let views: number | null = activeChannels.reduce((s, c) => s + (c.totalViews || 0), 0);
+    let subsGained = activeChannels.reduce((s, c) => s + (c.subsGainedToday || 0), 0);
+    let viewsGained = activeChannels.reduce((s, c) => s + (c.viewsGainedToday || 0), 0);
+    let hasSnapshotForDate = true;
+
+    if (targetDate && targetDate !== todayStr) {
+      if (matrixRow?.channelSnapshots) {
+        const snaps = activeChannels.map((c) => matrixRow.channelSnapshots?.[c.id]);
+        const anySubs = snaps.some((s) => s?.subscriberCount !== null && s?.subscriberCount !== undefined);
+        const anyViews = snaps.some((s) => s?.totalViews !== null && s?.totalViews !== undefined);
+        subs = anySubs ? snaps.reduce((acc, s) => acc + (s?.subscriberCount || 0), 0) : null;
+        views = anyViews ? snaps.reduce((acc, s) => acc + (s?.totalViews || 0), 0) : null;
+        subsGained = snaps.reduce((acc, s) => acc + (s?.subsGained || 0), 0);
+        viewsGained = snaps.reduce((acc, s) => acc + (s?.viewsGained || 0), 0);
+        hasSnapshotForDate = anySubs || anyViews;
+      } else {
+        subs = null;
+        views = null;
+        subsGained = 0;
+        viewsGained = 0;
+        hasSnapshotForDate = false;
+      }
+    }
+
     const todayUploads = activeChannels.reduce((s, c) => s + (c.todayUploads || 0), 0);
     const yesterdayUploads = activeChannels.reduce((s, c) => s + (c.yesterdayUploads || 0), 0);
     const dailyTarget = activeChannels.reduce((s, c) => s + (c.dailyUploadTarget || 1), 0);
-    const subsGained = activeChannels.reduce((s, c) => s + (c.subsGainedToday || 0), 0);
-    const viewsGained = activeChannels.reduce((s, c) => s + (c.viewsGainedToday || 0), 0);
 
     return {
       channels: activeChannels,
       channelCount: activeChannels.length,
+      targetDate,
+      hasSnapshotForDate,
       subs,
       views,
       todayUploads,
@@ -202,7 +248,7 @@ export default function CommandDashboardPage() {
       subsGained,
       viewsGained,
     };
-  }, [data?.channels, selectedChannelId]);
+  }, [data?.channels, data?.dailyMatrix, selectedChannelId, dateFilter, customDate, todayStr, yesterdayStr]);
 
   // Filtered & sorted videos
   const filteredVideos = useMemo(() => {
@@ -471,10 +517,10 @@ export default function CommandDashboardPage() {
             <div className="flex justify-between items-start">
               <div>
                 <div className="font-mono text-[11px] text-on-surface-variant uppercase tracking-wider">
-                  Subscribers
+                  Subscribers {scopedStats.targetDate ? `(${scopedStats.targetDate})` : ''}
                 </div>
                 <div className="font-display text-3xl font-bold text-on-surface mt-1">
-                  {loading ? '—' : formatCompactNumber(scopedStats.subs)}
+                  {loading ? '—' : scopedStats.hasSnapshotForDate ? formatCompactNumber(scopedStats.subs) : 'No Data'}
                 </div>
               </div>
               <div className="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container">
@@ -482,7 +528,9 @@ export default function CommandDashboardPage() {
               </div>
             </div>
             <div className="mt-3 font-mono text-xs text-tertiary-fixed-dim">
-              {scopedStats.subsGained >= 0 ? `+${scopedStats.subsGained}` : scopedStats.subsGained} today
+              {scopedStats.hasSnapshotForDate
+                ? `${scopedStats.subsGained >= 0 ? `+${scopedStats.subsGained}` : scopedStats.subsGained} on this date`
+                : 'Tracking started 2026-12-26'}
             </div>
           </GlassCard>
 
@@ -490,10 +538,10 @@ export default function CommandDashboardPage() {
             <div className="flex justify-between items-start">
               <div>
                 <div className="font-mono text-[11px] text-on-surface-variant uppercase tracking-wider">
-                  Total Views
+                  Total Views {scopedStats.targetDate ? `(${scopedStats.targetDate})` : ''}
                 </div>
                 <div className="font-display text-3xl font-bold text-on-surface mt-1">
-                  {loading ? '—' : formatCompactNumber(scopedStats.views)}
+                  {loading ? '—' : scopedStats.hasSnapshotForDate ? formatCompactNumber(scopedStats.views) : 'No Data'}
                 </div>
               </div>
               <div className="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container">
@@ -501,7 +549,9 @@ export default function CommandDashboardPage() {
               </div>
             </div>
             <div className="mt-3 font-mono text-xs text-tertiary-fixed-dim">
-              +{formatCompactNumber(scopedStats.viewsGained)} today
+              {scopedStats.hasSnapshotForDate
+                ? `+${formatCompactNumber(scopedStats.viewsGained)} on this date`
+                : 'No cloud snapshot for older date'}
             </div>
           </GlassCard>
 

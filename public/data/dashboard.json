@@ -11,7 +11,7 @@
     "totalDailyTarget": 10,
     "remainingUploads": 10,
     "progressPercent": 0,
-    "lastSyncedAt": "2026-12-26T03:03:30.013Z"
+    "lastSyncedAt": "2026-12-26T03:06:37.014Z"
   },
   "channels": [
     {
@@ -30,7 +30,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-26T03:03:29.787Z",
+      "lastSyncedAt": "2026-12-26T03:06:36.683Z",
       "lastSyncError": null,
       "todayUploads": 0,
       "yesterdayUploads": 2,
@@ -247,7 +247,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-26T03:03:30.012Z",
+      "lastSyncedAt": "2026-12-26T03:06:37.003Z",
       "lastSyncError": null,
       "todayUploads": 0,
       "yesterdayUploads": 2,
@@ -261,8 +261,8 @@
         "thumbnailUrl": "https://i3.ytimg.com/vi/2YKwN0jmWiI/hqdefault.jpg",
         "publishedAt": "2026-12-25T16:17:12.000Z",
         "uploadDateLocal": "2026-12-25",
-        "viewCount": 4914,
-        "likeCount": 129,
+        "viewCount": 5095,
+        "likeCount": 130,
         "isShort": true
       },
       "videos": [
@@ -274,8 +274,8 @@
           "thumbnailUrl": "https://i3.ytimg.com/vi/2YKwN0jmWiI/hqdefault.jpg",
           "publishedAt": "2026-12-25T16:17:12.000Z",
           "uploadDateLocal": "2026-12-25",
-          "viewCount": 4914,
-          "likeCount": 129,
+          "viewCount": 5095,
+          "likeCount": 130,
           "isShort": true
         },
         {
@@ -364,7 +364,7 @@
       "date": "2026-12-25",
       "day": "FRI",
       "uploads": 4,
-      "views": 6168
+      "views": 6349
     },
     {
       "date": "2026-12-26",
@@ -382,6 +382,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 0,
+          "subscriberCount": 117,
+          "totalViews": 180361,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": 35,
+          "totalViews": 77139,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -392,6 +408,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 2,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 2
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 2,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 2,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -402,6 +434,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 2,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 3
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 2,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 3,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -412,6 +460,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -422,6 +486,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -432,6 +512,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -442,6 +538,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -452,6 +564,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -462,6 +590,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 1,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 1,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -472,6 +616,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 2,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 2,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -482,6 +642,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 1,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 1,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -492,6 +668,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 1,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 1,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -502,6 +694,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     },
     {
@@ -512,6 +720,22 @@
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
         "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
+      },
+      "channelSnapshots": {
+        "UCnYq4lOL8_7djJC_Q87hwAg": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        },
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": {
+          "uploadsCount": 0,
+          "subscriberCount": null,
+          "totalViews": null,
+          "subsGained": 0,
+          "viewsGained": 0
+        }
       }
     }
   ],
@@ -544,8 +768,8 @@
       "thumbnailUrl": "https://i3.ytimg.com/vi/2YKwN0jmWiI/hqdefault.jpg",
       "publishedAt": "2026-12-25T16:17:12.000Z",
       "uploadDateLocal": "2026-12-25",
-      "viewCount": 4914,
-      "likeCount": 129,
+      "viewCount": 5095,
+      "likeCount": 130,
       "isShort": true,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
