@@ -1,18 +1,22 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   Tv,
   Users,
   Eye,
-  Video as VideoIcon,
   Plus,
   ExternalLink,
   Bell,
   Activity,
   CheckCircle2,
   AlertTriangle,
+  Filter,
+  Calendar,
+  Search,
+  ThumbsUp,
+  ArrowUpDown,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -27,8 +31,52 @@ import { MissionShell } from '@/components/layout/MissionShell';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { CountdownBadge } from '@/components/CountdownBadge';
 import { AddChannelModal } from '@/components/AddChannelModal';
-import { formatCompactNumber, formatLocalTime } from '@/lib/utils';
+import { formatCompactNumber, formatLocalTime, getLocalDateString } from '@/lib/utils';
 import { apiGetDashboard, apiTriggerSync } from '@/lib/client-api';
+
+interface ChannelSummary {
+  id: string;
+  youtubeChannelId: string;
+  handle: string | null;
+  title: string;
+  avatarUrl: string | null;
+  nicheTag: string;
+  subscriberCount: number | null;
+  totalViews: number | null;
+  dailyUploadTarget: number;
+  targetUploadTime: string;
+  timezone: string;
+  syncStatus: string;
+  todayUploads: number;
+  yesterdayUploads?: number;
+  subsGainedToday?: number;
+  viewsGainedToday?: number;
+}
+
+interface VideoItem {
+  id: string;
+  title: string;
+  url: string;
+  thumbnailUrl: string | null;
+  publishedAt: string;
+  uploadDateLocal: string;
+  viewCount: number;
+  likeCount?: number;
+  channel: {
+    id: string;
+    title: string;
+    subscriberCount?: number | null;
+    timezone: string;
+  };
+}
+
+interface DailyMatrixRow {
+  date: string;
+  totalUploads: number;
+  totalSubsGained: number;
+  totalViewsGained: number;
+  byChannel: Record<string, number>;
+}
 
 interface DashboardData {
   kpis: {
@@ -37,36 +85,18 @@ interface DashboardData {
     totalViews: number;
     totalTrackedVideos: number;
     totalTodayUploads: number;
+    totalYesterdayUploads?: number;
+    totalSubsGainedToday?: number;
+    totalViewsGainedToday?: number;
     totalDailyTarget: number;
     remainingUploads: number;
     progressPercent: number;
     lastSyncedAt: string | null;
   };
-  channels: Array<{
-    id: string;
-    youtubeChannelId: string;
-    handle: string | null;
-    title: string;
-    avatarUrl: string | null;
-    nicheTag: string;
-    subscriberCount: number | null;
-    totalViews: number | null;
-    dailyUploadTarget: number;
-    targetUploadTime: string;
-    timezone: string;
-    syncStatus: string;
-    todayUploads: number;
-  }>;
+  channels: ChannelSummary[];
   weeklyChart: Array<{ date: string; day: string; uploads: number; views: number }>;
-  recentVideos: Array<{
-    id: string;
-    title: string;
-    url: string;
-    thumbnailUrl: string | null;
-    publishedAt: string;
-    viewCount: number;
-    channel: { id: string; title: string; timezone: string };
-  }>;
+  dailyMatrix?: DailyMatrixRow[];
+  recentVideos: VideoItem[];
   alerts: Array<{
     id: string;
     severity: string;
@@ -88,6 +118,13 @@ export default function CommandDashboardPage() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Dynamic Filter States
+  const [selectedChannelId, setSelectedChannelId] = useState<string>('ALL');
+  const [dateFilter, setDateFilter] = useState<'ALL' | 'TODAY' | 'YESTERDAY' | '7D' | 'CUSTOM'>('ALL');
+  const [customDate, setCustomDate] = useState<string>(() => getLocalDateString(new Date(), 'Asia/Kolkata'));
+  const [sortBy, setSortBy] = useState<'NEWEST' | 'VIEWS' | 'LIKES' | 'SUBS'>('NEWEST');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const loadDashboard = useCallback(async () => {
     try {
@@ -115,25 +152,145 @@ export default function CommandDashboardPage() {
     loadDashboard();
   }, [loadDashboard]);
 
-  // Background auto-sync interval
   useEffect(() => {
-    const minutes = data?.settings?.autoSyncIntervalMinutes || 30;
+    const minutes = data?.settings?.autoSyncIntervalMinutes || 180;
     const interval = setInterval(() => {
       handleSyncAll();
     }, minutes * 60 * 1000);
     return () => clearInterval(interval);
   }, [data?.settings?.autoSyncIntervalMinutes, handleSyncAll]);
 
-  const kpis = data?.kpis;
+  const todayStr = useMemo(() => getLocalDateString(new Date(), 'Asia/Kolkata'), []);
+  const yesterdayStr = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return getLocalDateString(d, 'Asia/Kolkata');
+  }, []);
+  const sevenDaysAgoStr = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 7);
+    return getLocalDateString(d, 'Asia/Kolkata');
+  }, []);
+
+  // Active channel-filtered KPIs
+  const scopedStats = useMemo(() => {
+    const channels = data?.channels || [];
+    const activeChannels =
+      selectedChannelId === 'ALL'
+        ? channels
+        : channels.filter((c) => c.id === selectedChannelId);
+
+    const subs = activeChannels.reduce((s, c) => s + (c.subscriberCount || 0), 0);
+    const views = activeChannels.reduce((s, c) => s + (c.totalViews || 0), 0);
+    const todayUploads = activeChannels.reduce((s, c) => s + (c.todayUploads || 0), 0);
+    const yesterdayUploads = activeChannels.reduce((s, c) => s + (c.yesterdayUploads || 0), 0);
+    const dailyTarget = activeChannels.reduce((s, c) => s + (c.dailyUploadTarget || 1), 0);
+    const subsGained = activeChannels.reduce((s, c) => s + (c.subsGainedToday || 0), 0);
+    const viewsGained = activeChannels.reduce((s, c) => s + (c.viewsGainedToday || 0), 0);
+
+    return {
+      channels: activeChannels,
+      channelCount: activeChannels.length,
+      subs,
+      views,
+      todayUploads,
+      yesterdayUploads,
+      dailyTarget,
+      remaining: Math.max(0, dailyTarget - todayUploads),
+      progressPercent:
+        dailyTarget > 0 ? Math.min(100, Math.round((todayUploads / dailyTarget) * 100)) : 100,
+      subsGained,
+      viewsGained,
+    };
+  }, [data?.channels, selectedChannelId]);
+
+  // Filtered & sorted videos
+  const filteredVideos = useMemo(() => {
+    let list = [...(data?.recentVideos || [])];
+
+    if (selectedChannelId !== 'ALL') {
+      list = list.filter((v) => v.channel.id === selectedChannelId);
+    }
+    if (dateFilter === 'TODAY') {
+      list = list.filter((v) => v.uploadDateLocal === todayStr);
+    } else if (dateFilter === 'YESTERDAY') {
+      list = list.filter((v) => v.uploadDateLocal === yesterdayStr);
+    } else if (dateFilter === '7D') {
+      list = list.filter((v) => v.uploadDateLocal >= sevenDaysAgoStr);
+    } else if (dateFilter === 'CUSTOM' && customDate) {
+      list = list.filter((v) => v.uploadDateLocal === customDate);
+    }
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(
+        (v) =>
+          v.title.toLowerCase().includes(q) ||
+          v.channel.title.toLowerCase().includes(q)
+      );
+    }
+
+    list.sort((a, b) => {
+      if (sortBy === 'VIEWS') return (b.viewCount || 0) - (a.viewCount || 0);
+      if (sortBy === 'LIKES') return (b.likeCount || 0) - (a.likeCount || 0);
+      if (sortBy === 'SUBS') {
+        return (b.channel.subscriberCount || 0) - (a.channel.subscriberCount || 0);
+      }
+      return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+    });
+
+    return list;
+  }, [
+    data?.recentVideos,
+    selectedChannelId,
+    dateFilter,
+    customDate,
+    searchQuery,
+    sortBy,
+    todayStr,
+    yesterdayStr,
+    sevenDaysAgoStr,
+  ]);
+
+  // Dynamic 7-day chart based on selected channel
+  const chartData = useMemo(() => {
+    const videos = data?.recentVideos || [];
+    const scopedVideos =
+      selectedChannelId === 'ALL'
+        ? videos
+        : videos.filter((v) => v.channel.id === selectedChannelId);
+
+    const days: string[] = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      days.push(getLocalDateString(d, 'Asia/Kolkata'));
+    }
+
+    return days.map((date) => {
+      const dayVids = scopedVideos.filter((v) => v.uploadDateLocal === date);
+      const label = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
+        weekday: 'short',
+        timeZone: 'UTC',
+      });
+      return {
+        date,
+        day: label.toUpperCase(),
+        uploads: dayVids.length,
+        views: dayVids.reduce((acc, v) => acc + (v.viewCount || 0), 0),
+      };
+    });
+  }, [data?.recentVideos, selectedChannelId]);
+
   const ringRadius = 42;
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringOffset =
-    ringCircumference - ((kpis?.progressPercent ?? 0) / 100) * ringCircumference;
+    ringCircumference - (scopedStats.progressPercent / 100) * ringCircumference;
 
   return (
     <MissionShell
       unreadAlerts={data?.unreadAlertsCount ?? 0}
-      activeChannelsCount={kpis?.totalChannels ?? 0}
+      activeChannelsCount={data?.kpis?.totalChannels ?? 0}
       onSyncAll={handleSyncAll}
       isSyncing={isSyncing}
     >
@@ -141,12 +298,12 @@ export default function CommandDashboardPage() {
         {/* HEADER */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <span className="font-mono text-[11px] bg-primary-container/10 text-primary-container px-2.5 py-0.5 rounded border border-primary-container/30">
-                TELEMETRY ACTIVE
+                AUTO-SYNC 3H ACTIVE
               </span>
               <span className="font-mono text-[11px] text-on-surface-variant">
-                NO-API RSS + PUBLIC SYNC
+                CLOUD HISTORY + NO-API TRACKING
               </span>
             </div>
             <h1 className="font-display text-3xl font-bold text-on-surface mt-1">
@@ -154,17 +311,130 @@ export default function CommandDashboardPage() {
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setAddOpen(true)}
-              className="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-2.5 rounded-xl font-mono text-xs font-semibold hover:brightness-110 transition-all shadow-lg shadow-primary-container/20"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add Channel</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setAddOpen(true)}
+            className="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-2.5 rounded-xl font-mono text-xs font-semibold hover:brightness-110 transition-all shadow-lg shadow-primary-container/20 self-start md:self-auto"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Channel</span>
+          </button>
         </div>
+
+        {/* DYNAMIC FILTER BAR */}
+        <GlassCard className="p-4">
+          <div className="flex items-center gap-2 mb-3 font-mono text-xs text-primary-container">
+            <Filter className="w-3.5 h-3.5" />
+            <span>DYNAMIC TELEMETRY FILTERS</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {/* Channel Selector */}
+            <div>
+              <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
+                CHANNEL
+              </label>
+              <select
+                value={selectedChannelId}
+                onChange={(e) => setSelectedChannelId(e.target.value)}
+                className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl px-3 py-2 text-xs font-mono text-on-surface outline-none"
+              >
+                <option value="ALL">All Channels ({data?.channels?.length ?? 0})</option>
+                {(data?.channels || []).map((ch) => (
+                  <option key={ch.id} value={ch.id}>
+                    {ch.title} ({ch.todayUploads}/{ch.dailyUploadTarget})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Date Filter */}
+            <div>
+              <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
+                UPLOAD DATE
+              </label>
+              <select
+                value={dateFilter}
+                onChange={(e) => setDateFilter(e.target.value as typeof dateFilter)}
+                className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl px-3 py-2 text-xs font-mono text-on-surface outline-none"
+              >
+                <option value="ALL">All Tracked Dates</option>
+                <option value="TODAY">Today ({todayStr})</option>
+                <option value="YESTERDAY">Yesterday ({yesterdayStr})</option>
+                <option value="7D">Last 7 Days</option>
+                <option value="CUSTOM">Custom Date...</option>
+              </select>
+            </div>
+
+            {/* Custom Date or Sort */}
+            {dateFilter === 'CUSTOM' ? (
+              <div>
+                <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
+                  PICK DATE
+                </label>
+                <input
+                  type="date"
+                  value={customDate}
+                  onChange={(e) => setCustomDate(e.target.value)}
+                  className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl px-3 py-2 text-xs font-mono text-on-surface outline-none"
+                />
+              </div>
+            ) : (
+              <div>
+                <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
+                  SORT VIDEOS BY
+                </label>
+                <div className="relative">
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                    className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl px-3 py-2 text-xs font-mono text-on-surface outline-none"
+                  >
+                    <option value="NEWEST">Newest Upload Time</option>
+                    <option value="VIEWS">Most Views</option>
+                    <option value="LIKES">Most Likes</option>
+                    <option value="SUBS">Channel Subscribers</option>
+                  </select>
+                </div>
+              </div>
+            )}
+
+            {/* Sort By when custom date is active */}
+            {dateFilter === 'CUSTOM' && (
+              <div>
+                <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
+                  SORT BY
+                </label>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                  className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl px-3 py-2 text-xs font-mono text-on-surface outline-none"
+                >
+                  <option value="NEWEST">Newest Upload Time</option>
+                  <option value="VIEWS">Most Views</option>
+                  <option value="LIKES">Most Likes</option>
+                  <option value="SUBS">Channel Subscribers</option>
+                </select>
+              </div>
+            )}
+
+            {/* Search */}
+            <div className={dateFilter === 'CUSTOM' ? '' : 'lg:col-span-2'}>
+              <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
+                SEARCH TITLE / CHANNEL
+              </label>
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-on-surface-variant absolute left-3 top-2.5" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search videos..."
+                  className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl pl-8 pr-3 py-2 text-xs text-on-surface outline-none"
+                />
+              </div>
+            </div>
+          </div>
+        </GlassCard>
 
         {error && (
           <div className="p-4 rounded-xl bg-error-container/40 border border-error/40 text-error font-mono text-xs">
@@ -172,16 +442,20 @@ export default function CommandDashboardPage() {
           </div>
         )}
 
-        {/* TOP KPI BENTO ROW */}
+        {/* TOP KPI BENTO ROW (DYNAMICALLY SCOPED) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <GlassCard glow>
             <div className="flex justify-between items-start">
               <div>
                 <div className="font-mono text-[11px] text-on-surface-variant uppercase tracking-wider">
-                  Total Channels
+                  {selectedChannelId === 'ALL' ? 'Total Channels' : 'Selected Node'}
                 </div>
                 <div className="font-display text-3xl font-bold text-on-surface mt-1">
-                  {loading ? '—' : kpis?.totalChannels ?? 0}
+                  {loading
+                    ? '—'
+                    : selectedChannelId === 'ALL'
+                    ? scopedStats.channelCount
+                    : scopedStats.channels[0]?.title || '—'}
                 </div>
               </div>
               <div className="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container">
@@ -189,7 +463,7 @@ export default function CommandDashboardPage() {
               </div>
             </div>
             <div className="mt-3 font-mono text-xs text-tertiary-fixed-dim">
-              Active tracked nodes
+              {selectedChannelId === 'ALL' ? 'Active tracked nodes' : scopedStats.channels[0]?.handle || ''}
             </div>
           </GlassCard>
 
@@ -197,18 +471,18 @@ export default function CommandDashboardPage() {
             <div className="flex justify-between items-start">
               <div>
                 <div className="font-mono text-[11px] text-on-surface-variant uppercase tracking-wider">
-                  Total Subscribers
+                  Subscribers
                 </div>
                 <div className="font-display text-3xl font-bold text-on-surface mt-1">
-                  {loading ? '—' : formatCompactNumber(kpis?.totalSubscribers)}
+                  {loading ? '—' : formatCompactNumber(scopedStats.subs)}
                 </div>
               </div>
               <div className="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container">
                 <Users className="w-5 h-5" />
               </div>
             </div>
-            <div className="mt-3 font-mono text-xs text-on-surface-variant">
-              Across all connected channels
+            <div className="mt-3 font-mono text-xs text-tertiary-fixed-dim">
+              {scopedStats.subsGained >= 0 ? `+${scopedStats.subsGained}` : scopedStats.subsGained} today
             </div>
           </GlassCard>
 
@@ -219,15 +493,15 @@ export default function CommandDashboardPage() {
                   Total Views
                 </div>
                 <div className="font-display text-3xl font-bold text-on-surface mt-1">
-                  {loading ? '—' : formatCompactNumber(kpis?.totalViews)}
+                  {loading ? '—' : formatCompactNumber(scopedStats.views)}
                 </div>
               </div>
               <div className="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container">
                 <Eye className="w-5 h-5" />
               </div>
             </div>
-            <div className="mt-3 font-mono text-xs text-on-surface-variant">
-              Cumulative channel views
+            <div className="mt-3 font-mono text-xs text-tertiary-fixed-dim">
+              +{formatCompactNumber(scopedStats.viewsGained)} today
             </div>
           </GlassCard>
 
@@ -235,25 +509,24 @@ export default function CommandDashboardPage() {
             <div className="flex justify-between items-start">
               <div>
                 <div className="font-mono text-[11px] text-on-surface-variant uppercase tracking-wider">
-                  Tracked Videos
+                  Today vs Yesterday
                 </div>
                 <div className="font-display text-3xl font-bold text-on-surface mt-1">
-                  {loading ? '—' : kpis?.totalTrackedVideos ?? 0}
+                  {loading ? '—' : `${scopedStats.todayUploads} / ${scopedStats.yesterdayUploads}`}
                 </div>
               </div>
               <div className="w-10 h-10 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-container">
-                <VideoIcon className="w-5 h-5" />
+                <Calendar className="w-5 h-5" />
               </div>
             </div>
-            <div className="mt-3 font-mono text-xs text-tertiary-fixed-dim">
-              Stored in local database
+            <div className="mt-3 font-mono text-xs text-on-surface-variant">
+              Today: {scopedStats.todayUploads} • Yesterday: {scopedStats.yesterdayUploads}
             </div>
           </GlassCard>
         </div>
 
         {/* MIDDLE ROW: DAILY UPLOAD TARGET + CHANNEL TIMERS */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {/* Daily Upload Target Donut */}
           <GlassCard className="flex flex-col justify-between">
             <div className="flex items-center justify-between mb-3">
               <h2 className="font-display text-lg font-semibold text-on-surface">
@@ -265,14 +538,7 @@ export default function CommandDashboardPage() {
             <div className="flex items-center gap-6 my-2">
               <div className="relative w-28 h-28 flex-shrink-0">
                 <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r={ringRadius}
-                    fill="none"
-                    stroke="#242a3a"
-                    strokeWidth="9"
-                  />
+                  <circle cx="50" cy="50" r={ringRadius} fill="none" stroke="#242a3a" strokeWidth="9" />
                   <circle
                     cx="50"
                     cy="50"
@@ -287,10 +553,10 @@ export default function CommandDashboardPage() {
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   <span className="font-display text-xl font-bold text-on-surface">
-                    {kpis?.progressPercent ?? 0}%
+                    {scopedStats.progressPercent}%
                   </span>
                   <span className="font-mono text-[10px] text-on-surface-variant">
-                    {kpis?.totalTodayUploads ?? 0}/{kpis?.totalDailyTarget ?? 0}
+                    {scopedStats.todayUploads}/{scopedStats.dailyTarget}
                   </span>
                 </div>
               </div>
@@ -298,17 +564,17 @@ export default function CommandDashboardPage() {
               <div className="space-y-2 font-mono text-xs">
                 <div className="flex items-center gap-2 text-tertiary-fixed-dim">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Completed: {kpis?.totalTodayUploads ?? 0}</span>
+                  <span>Completed: {scopedStats.todayUploads}</span>
                 </div>
                 <div className="flex items-center gap-2 text-on-surface-variant">
                   <AlertTriangle className="w-4 h-4 text-amber-300" />
-                  <span>Remaining: {kpis?.remainingUploads ?? 0}</span>
+                  <span>Remaining: {scopedStats.remaining}</span>
                 </div>
                 <div className="text-[11px] text-on-surface-variant pt-1">
                   Last Sync:{' '}
-                  {kpis?.lastSyncedAt
-                    ? formatLocalTime(kpis.lastSyncedAt)
-                    : 'Not synced yet'}
+                  {data?.kpis?.lastSyncedAt
+                    ? formatLocalTime(data.kpis.lastSyncedAt)
+                    : 'Not synced'}
                 </div>
               </div>
             </div>
@@ -316,12 +582,11 @@ export default function CommandDashboardPage() {
             <div className="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden mt-3">
               <div
                 className="h-full bg-primary-container transition-all duration-500"
-                style={{ width: `${kpis?.progressPercent ?? 0}%` }}
+                style={{ width: `${scopedStats.progressPercent}%` }}
               />
             </div>
           </GlassCard>
 
-          {/* Channel Timers & Today Progress */}
           <GlassCard className="lg:col-span-2">
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -329,90 +594,72 @@ export default function CommandDashboardPage() {
                   Channel Upload Control & Timers
                 </h2>
                 <p className="text-xs text-on-surface-variant">
-                  Live countdown to each channel&apos;s daily upload deadline
+                  Click any channel to filter or open its Control Room
                 </p>
               </div>
-              <Link
-                href="/targets"
-                className="font-mono text-xs text-primary-container hover:underline"
-              >
+              <Link href="/targets" className="font-mono text-xs text-primary-container hover:underline">
                 Configure Targets →
               </Link>
             </div>
 
-            {!data?.channels?.length ? (
-              <div className="text-center py-8 border border-dashed border-outline-variant rounded-xl">
-                <p className="text-sm text-on-surface-variant mb-3">
-                  No channels connected yet. Add your first YouTube channel!
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setAddOpen(true)}
-                  className="inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container px-4 py-2 rounded-xl font-mono text-xs font-semibold"
-                >
-                  <Plus className="w-4 h-4" /> Add Channel
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {data.channels.map((ch) => {
-                  const pct = Math.min(
-                    100,
-                    Math.round((ch.todayUploads / Math.max(1, ch.dailyUploadTarget)) * 100)
-                  );
-                  return (
-                    <div
-                      key={ch.id}
-                      className="bg-surface-container-low border border-outline-variant/70 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <img
-                          src={
-                            ch.avatarUrl ||
-                            `https://ui-avatars.com/api/?name=${encodeURIComponent(ch.title)}&background=080e1d&color=00f3ff`
-                          }
-                          alt={ch.title}
-                          className="w-10 h-10 rounded-xl object-cover border border-outline-variant flex-shrink-0"
-                        />
-                        <div className="min-w-0">
-                          <Link
-                            href={`/channels/view?id=${ch.id}`}
-                            className="font-display font-semibold text-sm text-on-surface hover:text-primary-container truncate block"
-                          >
-                            {ch.title}
-                          </Link>
-                          <div className="font-mono text-[11px] text-on-surface-variant">
-                            {formatCompactNumber(ch.subscriberCount)} subs • Target{' '}
-                            {ch.todayUploads}/{ch.dailyUploadTarget} @ {ch.targetUploadTime}
-                          </div>
+            <div className="space-y-3">
+              {scopedStats.channels.map((ch) => {
+                const pct = Math.min(
+                  100,
+                  Math.round((ch.todayUploads / Math.max(1, ch.dailyUploadTarget)) * 100)
+                );
+                return (
+                  <div
+                    key={ch.id}
+                    className="bg-surface-container-low border border-outline-variant/70 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img
+                        src={
+                          ch.avatarUrl ||
+                          `https://ui-avatars.com/api/?name=${encodeURIComponent(ch.title)}&background=080e1d&color=00f3ff`
+                        }
+                        alt={ch.title}
+                        className="w-10 h-10 rounded-xl object-cover border border-outline-variant flex-shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <Link
+                          href={`/channels/view?id=${ch.id}`}
+                          className="font-display font-semibold text-sm text-on-surface hover:text-primary-container truncate block"
+                        >
+                          {ch.title}
+                        </Link>
+                        <div className="font-mono text-[11px] text-on-surface-variant">
+                          {formatCompactNumber(ch.subscriberCount)} subs • Today{' '}
+                          {ch.todayUploads}/{ch.dailyUploadTarget} • Yesterday {ch.yesterdayUploads ?? 0}
                         </div>
-                      </div>
-
-                      <div className="flex items-center gap-3 flex-shrink-0">
-                        <div className="w-24 hidden md:block">
-                          <div className="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
-                            <div
-                              className="h-full bg-tertiary-fixed-dim rounded-full transition-all"
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                        </div>
-                        <CountdownBadge
-                          targetUploadTime={ch.targetUploadTime}
-                          todayUploads={ch.todayUploads}
-                          dailyUploadTarget={ch.dailyUploadTarget}
-                          timezone={ch.timezone}
-                        />
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            )}
+
+                    <div className="flex items-center gap-3 flex-shrink-0">
+                      <div className="w-24 hidden md:block">
+                        <div className="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-tertiary-fixed-dim rounded-full transition-all"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                      </div>
+                      <CountdownBadge
+                        targetUploadTime={ch.targetUploadTime}
+                        todayUploads={ch.todayUploads}
+                        dailyUploadTarget={ch.dailyUploadTarget}
+                        timezone={ch.timezone}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </GlassCard>
         </div>
 
-        {/* WEEKLY CHART + ALERTS / RECENT UPLOADS */}
+        {/* WEEKLY CHART + DAILY MATRIX */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <GlassCard className="lg:col-span-2">
             <div className="flex items-center justify-between mb-4">
@@ -421,15 +668,15 @@ export default function CommandDashboardPage() {
                   7-Day Upload Velocity
                 </h2>
                 <p className="text-xs text-on-surface-variant">
-                  Total videos published per day across all tracked channels
+                  Daily uploads for {selectedChannelId === 'ALL' ? 'all channels' : scopedStats.channels[0]?.title}
                 </p>
               </div>
               <Activity className="w-5 h-5 text-primary-container" />
             </div>
 
-            <div className="h-64 w-full">
+            <div className="h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={data?.weeklyChart || []}>
+                <BarChart data={chartData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#242a3a" vertical={false} />
                   <XAxis
                     dataKey="day"
@@ -464,7 +711,7 @@ export default function CommandDashboardPage() {
               <Bell className="w-4 h-4 text-primary-container" />
             </div>
 
-            <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
               {!data?.alerts?.length ? (
                 <p className="text-xs text-on-surface-variant py-6 text-center">
                   No alerts yet. Everything is nominal.
@@ -502,14 +749,87 @@ export default function CommandDashboardPage() {
           </GlassCard>
         </div>
 
-        {/* RECENT VIDEOS TABLE */}
+        {/* DAILY UPLOAD & GROWTH MATRIX */}
+        {data?.dailyMatrix && data.dailyMatrix.length > 0 && (
+          <GlassCard>
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h2 className="font-display text-lg font-semibold text-on-surface">
+                  Daily Upload & Growth History (Cloud Matrix)
+                </h2>
+                <p className="text-xs text-on-surface-variant">
+                  Date-wise uploads per channel + daily subscriber & view gains
+                </p>
+              </div>
+              <Calendar className="w-5 h-5 text-primary-container" />
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-outline-variant font-mono text-[11px] text-on-surface-variant uppercase">
+                    <th className="py-2.5 px-3">Date</th>
+                    {scopedStats.channels.map((ch) => (
+                      <th key={ch.id} className="py-2.5 px-3">
+                        {ch.title}
+                      </th>
+                    ))}
+                    <th className="py-2.5 px-3">Total Uploads</th>
+                    <th className="py-2.5 px-3">Subs Gained</th>
+                    <th className="py-2.5 px-3">Views Gained</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-outline-variant/40 font-mono text-xs">
+                  {data.dailyMatrix.slice(0, 10).map((row) => {
+                    const scopedTotal = scopedStats.channels.reduce(
+                      (s, c) => s + (row.byChannel[c.id] || 0),
+                      0
+                    );
+                    return (
+                      <tr key={row.date} className="hover:bg-surface-container-low/60">
+                        <td className="py-2 px-3 text-on-surface">
+                          {row.date}{' '}
+                          {row.date === todayStr && (
+                            <span className="ml-1 text-[10px] text-primary-container">(TODAY)</span>
+                          )}
+                          {row.date === yesterdayStr && (
+                            <span className="ml-1 text-[10px] text-on-surface-variant">(YEST)</span>
+                          )}
+                        </td>
+                        {scopedStats.channels.map((ch) => (
+                          <td key={ch.id} className="py-2 px-3 text-on-surface">
+                            {row.byChannel[ch.id] || 0} / {ch.dailyUploadTarget}
+                          </td>
+                        ))}
+                        <td className="py-2 px-3 text-primary-container font-semibold">
+                          {scopedTotal}
+                        </td>
+                        <td className="py-2 px-3 text-tertiary-fixed-dim">
+                          {row.totalSubsGained >= 0 ? `+${row.totalSubsGained}` : row.totalSubsGained}
+                        </td>
+                        <td className="py-2 px-3 text-on-surface">
+                          +{formatCompactNumber(row.totalViewsGained)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </GlassCard>
+        )}
+
+        {/* FILTERED VIDEOS TABLE */}
         <GlassCard>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-lg font-semibold text-on-surface">
-              Recent Channel Uploads
-            </h2>
+            <div className="flex items-center gap-2">
+              <ArrowUpDown className="w-4 h-4 text-primary-container" />
+              <h2 className="font-display text-lg font-semibold text-on-surface">
+                Tracked Videos ({filteredVideos.length})
+              </h2>
+            </div>
             <span className="font-mono text-xs text-on-surface-variant">
-              Latest {data?.recentVideos?.length ?? 0} videos
+              Sorted by {sortBy}
             </span>
           </div>
 
@@ -519,49 +839,64 @@ export default function CommandDashboardPage() {
                 <tr className="border-b border-outline-variant font-mono text-[11px] text-on-surface-variant uppercase">
                   <th className="py-2.5 px-3">Video</th>
                   <th className="py-2.5 px-3">Channel</th>
-                  <th className="py-2.5 px-3">Published (IST)</th>
+                  <th className="py-2.5 px-3">Upload Date & Time (IST)</th>
                   <th className="py-2.5 px-3">Views</th>
+                  <th className="py-2.5 px-3">Likes</th>
                   <th className="py-2.5 px-3 text-right">Link</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/40 text-sm">
-                {data?.recentVideos?.map((v) => (
-                  <tr key={v.id} className="hover:bg-surface-container-low/60">
-                    <td className="py-2.5 px-3">
-                      <div className="flex items-center gap-3">
-                        {v.thumbnailUrl && (
-                          <img
-                            src={v.thumbnailUrl}
-                            alt={v.title}
-                            className="w-14 h-8 rounded object-cover border border-outline-variant flex-shrink-0"
-                          />
-                        )}
-                        <span className="font-medium text-on-surface line-clamp-1">
-                          {v.title}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="py-2.5 px-3 font-mono text-xs text-primary">
-                      {v.channel.title}
-                    </td>
-                    <td className="py-2.5 px-3 font-mono text-xs text-on-surface-variant">
-                      {formatLocalTime(v.publishedAt, v.channel.timezone)}
-                    </td>
-                    <td className="py-2.5 px-3 font-mono text-xs text-on-surface">
-                      {formatCompactNumber(v.viewCount)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right">
-                      <a
-                        href={v.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-xs text-primary-container hover:underline"
-                      >
-                        Watch <ExternalLink className="w-3 h-3" />
-                      </a>
+                {filteredVideos.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="py-8 text-center text-xs font-mono text-on-surface-variant">
+                      No videos match the current filter.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  filteredVideos.map((v) => (
+                    <tr key={v.id} className="hover:bg-surface-container-low/60">
+                      <td className="py-2.5 px-3">
+                        <div className="flex items-center gap-3">
+                          {v.thumbnailUrl && (
+                            <img
+                              src={v.thumbnailUrl}
+                              alt={v.title}
+                              className="w-14 h-8 rounded object-cover border border-outline-variant flex-shrink-0"
+                            />
+                          )}
+                          <span className="font-medium text-on-surface line-clamp-1">
+                            {v.title}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-2.5 px-3 font-mono text-xs text-primary">
+                        {v.channel.title}
+                      </td>
+                      <td className="py-2.5 px-3 font-mono text-xs text-on-surface-variant">
+                        {v.uploadDateLocal} • {formatLocalTime(v.publishedAt, v.channel.timezone)}
+                      </td>
+                      <td className="py-2.5 px-3 font-mono text-xs text-on-surface">
+                        {formatCompactNumber(v.viewCount)}
+                      </td>
+                      <td className="py-2.5 px-3 font-mono text-xs text-tertiary-fixed-dim">
+                        <span className="inline-flex items-center gap-1">
+                          <ThumbsUp className="w-3 h-3" />
+                          {formatCompactNumber(v.likeCount ?? 0)}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3 text-right">
+                        <a
+                          href={v.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-primary-container hover:underline"
+                        >
+                          Watch <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>

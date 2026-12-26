@@ -1,10 +1,10 @@
-name: Sync YouTube & Deploy to GitHub Pages
+name: Sync YouTube (3h) & Deploy to GitHub Pages
 
 on:
   push:
     branches: ['main']
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 */3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -35,8 +35,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Sync public YouTube channel & RSS data
+      - name: Sync public YouTube channel, history & RSS data
+        env:
+          GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
         run: node scripts/sync-static.mjs
+
+      - name: Persist cloud history & dashboard snapshot in GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/history.json public/data/dashboard.json
+          git diff --cached --quiet || (git commit -m "chore(sync): update 3h YouTube telemetry [skip ci]" && git push)
 
       - name: Build static Next.js site for GitHub Pages
         env:

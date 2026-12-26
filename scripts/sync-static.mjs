@@ -118,9 +118,17 @@ async function fetchRssVideos(youtubeChannelId, timeZone) {
 async function main() {
   const root = process.cwd();
   const channelsConfigPath = path.join(root, 'data', 'channels.json');
+  const historyPath = path.join(root, 'data', 'history.json');
   const outPath = path.join(root, 'public', 'data', 'dashboard.json');
 
   const config = JSON.parse(await fs.readFile(channelsConfigPath, 'utf8'));
+  let history = {};
+  try {
+    history = JSON.parse(await fs.readFile(historyPath, 'utf8'));
+  } catch {
+    history = {};
+  }
+
   const channels = [];
   const allVideos = [];
 
@@ -141,8 +149,42 @@ async function main() {
     }
 
     const todayLocal = getLocalDateString(new Date(), tz);
+    const yestDate = new Date();
+    yestDate.setDate(yestDate.getDate() - 1);
+    const yesterdayLocal = getLocalDateString(yestDate, tz);
+
     const todayUploads = videos.filter((v) => v.uploadDateLocal === todayLocal).length;
+    const yesterdayUploads = videos.filter((v) => v.uploadDateLocal === yesterdayLocal).length;
     const chId = meta?.youtubeChannelId || item.youtubeChannelId;
+
+    // Preserve historical daily snapshots in data/history.json
+    if (!history[chId]) history[chId] = {};
+    const prevDates = Object.keys(history[chId])
+      .filter((d) => d < todayLocal)
+      .sort();
+    const lastPrevDate = prevDates[prevDates.length - 1];
+    const prevSnap = lastPrevDate ? history[chId][lastPrevDate] : null;
+
+    const currentSubs = meta?.subscriberCount ?? null;
+    const currentViews = meta?.totalViews ?? null;
+    const subsGainedToday =
+      currentSubs !== null && prevSnap?.subscriberCount != null
+        ? currentSubs - prevSnap.subscriberCount
+        : 0;
+    const viewsGainedToday =
+      currentViews !== null && prevSnap?.totalViews != null
+        ? currentViews - prevSnap.totalViews
+        : 0;
+
+    history[chId][todayLocal] = {
+      uploadsCount: todayUploads,
+      targetCount: Number(item.dailyUploadTarget || 1),
+      subscriberCount: currentSubs,
+      totalViews: currentViews,
+      subsGained: subsGainedToday,
+      viewsGained: viewsGainedToday,
+      updatedAt: new Date().toISOString(),
+    };
 
     const channelRecord = {
       id: chId,
@@ -151,9 +193,9 @@ async function main() {
       title: meta?.title || item.handle || chId,
       avatarUrl: meta?.avatarUrl || null,
       nicheTag: item.nicheTag || 'Creator Channel',
-      subscriberCount: meta?.subscriberCount ?? null,
+      subscriberCount: currentSubs,
       subscriberText: meta?.subscriberText ?? null,
-      totalViews: meta?.totalViews ?? null,
+      totalViews: currentViews,
       videoCount: meta?.videoCount ?? 0,
       dailyUploadTarget: Number(item.dailyUploadTarget || 1),
       targetUploadTime: item.targetUploadTime || '18:00',
@@ -163,6 +205,9 @@ async function main() {
       lastSyncedAt: new Date().toISOString(),
       lastSyncError,
       todayUploads,
+      yesterdayUploads,
+      subsGainedToday,
+      viewsGainedToday,
       latestVideo: videos[0] || null,
       videos,
     };
@@ -176,6 +221,7 @@ async function main() {
           title: channelRecord.title,
           handle: channelRecord.handle,
           avatarUrl: channelRecord.avatarUrl,
+          subscriberCount: currentSubs,
           timezone: tz,
         },
       });
@@ -184,14 +230,42 @@ async function main() {
 
   allVideos.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-  const days = [];
-  for (let i = 6; i >= 0; i--) {
+  // Build 14-day daily matrix (uploads, views gained, subs gained)
+  const days14 = [];
+  for (let i = 13; i >= 0; i--) {
     const d = new Date();
     d.setDate(d.getDate() - i);
-    days.push(getLocalDateString(d, 'Asia/Kolkata'));
+    days14.push(getLocalDateString(d, 'Asia/Kolkata'));
   }
 
-  const weeklyChart = days.map((date) => {
+  const dailyMatrix = [...days14].reverse().map((date) => {
+    const byChannel = {};
+    let totalUploads = 0;
+    let totalSubsGained = 0;
+    let totalViewsGained = 0;
+
+    for (const ch of channels) {
+      const vidCount = allVideos.filter(
+        (v) => v.channel.id === ch.id && v.uploadDateLocal === date
+      ).length;
+      const snap = history[ch.id]?.[date];
+      const count = Math.max(vidCount, snap?.uploadsCount || 0);
+      byChannel[ch.id] = count;
+      totalUploads += count;
+      totalSubsGained += snap?.subsGained || 0;
+      totalViewsGained += snap?.viewsGained || 0;
+    }
+
+    return {
+      date,
+      totalUploads,
+      totalSubsGained,
+      totalViewsGained,
+      byChannel,
+    };
+  });
+
+  const weeklyChart = days14.slice(-7).map((date) => {
     const dayVids = allVideos.filter((v) => v.uploadDateLocal === date);
     const label = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
       weekday: 'short',
@@ -206,9 +280,12 @@ async function main() {
   });
 
   const totalTodayUploads = channels.reduce((s, c) => s + c.todayUploads, 0);
+  const totalYesterdayUploads = channels.reduce((s, c) => s + c.yesterdayUploads, 0);
   const totalDailyTarget = channels.reduce((s, c) => s + c.dailyUploadTarget, 0);
   const totalSubscribers = channels.reduce((s, c) => s + (c.subscriberCount || 0), 0);
   const totalViews = channels.reduce((s, c) => s + (c.totalViews || 0), 0);
+  const totalSubsGainedToday = channels.reduce((s, c) => s + (c.subsGainedToday || 0), 0);
+  const totalViewsGainedToday = channels.reduce((s, c) => s + (c.viewsGainedToday || 0), 0);
 
   const payload = {
     kpis: {
@@ -217,6 +294,9 @@ async function main() {
       totalViews,
       totalTrackedVideos: allVideos.length,
       totalTodayUploads,
+      totalYesterdayUploads,
+      totalSubsGainedToday,
+      totalViewsGainedToday,
       totalDailyTarget,
       remainingUploads: Math.max(0, totalDailyTarget - totalTodayUploads),
       progressPercent:
@@ -227,19 +307,59 @@ async function main() {
     },
     channels,
     weeklyChart,
-    recentVideos: allVideos.slice(0, 30),
+    dailyMatrix,
+    recentVideos: allVideos,
     alerts: [],
     unreadAlertsCount: 0,
     settings: {
-      autoSyncIntervalMinutes: 30,
+      autoSyncIntervalMinutes: 180,
       defaultTimezone: 'Asia/Kolkata',
       soundAlertsEnabled: true,
       browserNotificationsEnabled: false,
     },
   };
 
+  await fs.mkdir(path.dirname(historyPath), { recursive: true });
+  await fs.writeFile(historyPath, JSON.stringify(history, null, 2));
   await fs.mkdir(path.dirname(outPath), { recursive: true });
   await fs.writeFile(outPath, JSON.stringify(payload, null, 2));
+
+  // Optional Google Sheet Webhook Push
+  const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  if (webhookUrl) {
+    try {
+      await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          syncedAt: payload.kpis.lastSyncedAt,
+          channels: channels.map((c) => ({
+            title: c.title,
+            handle: c.handle,
+            subscribers: c.subscriberCount,
+            totalViews: c.totalViews,
+            todayUploads: c.todayUploads,
+            dailyTarget: c.dailyUploadTarget,
+            subsGainedToday: c.subsGainedToday,
+            viewsGainedToday: c.viewsGainedToday,
+          })),
+          videos: allVideos.slice(0, 30).map((v) => ({
+            channel: v.channel.title,
+            title: v.title,
+            url: v.url,
+            uploadDateLocal: v.uploadDateLocal,
+            publishedAt: v.publishedAt,
+            views: v.viewCount,
+            likes: v.likeCount,
+          })),
+        }),
+      });
+      console.log('Pushed telemetry to Google Sheet Webhook.');
+    } catch (err) {
+      console.warn('Google Sheet webhook push failed:', err);
+    }
+  }
+
   console.log(`Synced ${channels.length} channels and ${allVideos.length} videos to public/data/dashboard.json`);
 }
 
