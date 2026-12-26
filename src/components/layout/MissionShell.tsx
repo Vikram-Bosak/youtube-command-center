@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -15,6 +15,12 @@ import {
   X,
   Clock,
   Download,
+  Wrench,
+  ChevronDown,
+  ExternalLink,
+  BarChart3,
+  Film,
+  Puzzle,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { downloadCsvExport } from '@/lib/client-api';
@@ -35,6 +41,32 @@ const NAV_ITEMS = [
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
+const TOOLS_CATEGORIES = [
+  {
+    category: 'Ranking',
+    items: [
+      {
+        name: 'Ranking Tracker',
+        desc: 'Track top ranking channels & keywords',
+        href: 'https://vikram-bosak.github.io/yt-ranking-tracker/',
+        icon: BarChart3,
+      },
+      {
+        name: 'Ranking Shorts Studio',
+        desc: 'Create & edit ranking shorts',
+        href: 'https://vikram-bosak.github.io/ranking-shorts-studio/',
+        icon: Film,
+      },
+      {
+        name: 'Ranking Shorts Extension',
+        desc: 'Browser extension for clip capture',
+        href: 'https://vikram-bosak.github.io/ranking-shorts-studio/extension.html',
+        icon: Puzzle,
+      },
+    ],
+  },
+];
+
 export function MissionShell({
   children,
   unreadAlerts = 0,
@@ -44,7 +76,19 @@ export function MissionShell({
 }: MissionShellProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsRef = useRef<HTMLDivElement>(null);
   const [clockText, setClockText] = useState('--:--:-- IST');
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (toolsRef.current && !toolsRef.current.contains(e.target as Node)) {
+        setToolsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const updateClock = () => {
@@ -81,6 +125,64 @@ export function MissionShell({
         </div>
 
         <div className="flex items-center gap-2.5 md:gap-3">
+          {/* TOOLS DROPDOWN */}
+          <div className="relative" ref={toolsRef}>
+            <button
+              type="button"
+              onClick={() => setToolsOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 bg-surface-container-low border border-outline-variant hover:border-primary-container/70 text-on-surface px-3 py-1.5 rounded-xl font-mono text-xs transition-all"
+            >
+              <Wrench className="w-3.5 h-3.5 text-primary-container" />
+              <span>Tools</span>
+              <ChevronDown
+                className={cn(
+                  'w-3.5 h-3.5 text-on-surface-variant transition-transform',
+                  toolsOpen && 'rotate-180'
+                )}
+              />
+            </button>
+
+            {toolsOpen && (
+              <div className="absolute right-0 mt-2 w-72 bg-surface-container-lowest/95 backdrop-blur-xl border border-primary-container/40 rounded-2xl shadow-2xl p-3 z-50">
+                {TOOLS_CATEGORIES.map((group) => (
+                  <div key={group.category} className="space-y-1.5">
+                    <div className="px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-primary-container border-b border-outline-variant/50">
+                      {group.category}
+                    </div>
+                    {group.items.map((tool) => {
+                      const ToolIcon = tool.icon;
+                      return (
+                        <a
+                          key={tool.href}
+                          href={tool.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setToolsOpen(false)}
+                          className="flex items-start justify-between gap-2.5 p-2.5 rounded-xl hover:bg-surface-container-high border border-transparent hover:border-primary-container/30 transition-all group"
+                        >
+                          <div className="flex items-start gap-2.5 min-w-0">
+                            <div className="w-8 h-8 rounded-lg bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container flex-shrink-0 mt-0.5">
+                              <ToolIcon className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="font-display text-xs font-semibold text-on-surface group-hover:text-primary-container">
+                                {tool.name}
+                              </div>
+                              <div className="text-[11px] text-on-surface-variant line-clamp-1">
+                                {tool.desc}
+                              </div>
+                            </div>
+                          </div>
+                          <ExternalLink className="w-3.5 h-3.5 text-on-surface-variant group-hover:text-primary-container flex-shrink-0 mt-1" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           <div className="hidden sm:flex items-center gap-1.5 bg-surface-container-low border border-outline-variant px-3 py-1.5 rounded-xl font-mono text-xs text-primary">
             <Clock className="w-3.5 h-3.5 text-primary-container animate-pulse" />
             <span>{clockText}</span>
