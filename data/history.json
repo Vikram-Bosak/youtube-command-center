@@ -8,6 +8,15 @@
       "subsGained": 0,
       "viewsGained": 0,
       "updatedAt": "2026-12-26T17:03:26.481Z"
+    },
+    "2026-12-27": {
+      "uploadsCount": 1,
+      "targetCount": 5,
+      "subscriberCount": 117,
+      "totalViews": 180362,
+      "subsGained": 0,
+      "viewsGained": 0,
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     }
   },
   "UCHXH2Zm2iy-ETcnnD1tm37Q": {
@@ -19,88 +28,105 @@
       "subsGained": 0,
       "viewsGained": 0,
       "updatedAt": "2026-12-26T17:03:26.749Z"
+    },
+    "2026-12-27": {
+      "uploadsCount": 1,
+      "targetCount": 5,
+      "subscriberCount": 63,
+      "totalViews": 135769,
+      "subsGained": 1,
+      "viewsGained": 0,
+      "updatedAt": "2026-12-26T21:10:22.418Z"
     }
   },
   "_videoViews": {
     "0qr2fZz-Ot4": {
       "views": 1,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "PlCgjd2YC-M": {
       "views": 1,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "whZzDWZBrc4": {
       "views": 2,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "wG60q9Py83c": {
       "views": 1,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "eVetojMgkaU": {
       "views": 2,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "8X0L8ocFLvc": {
       "views": 8,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "D9gI12xurfo": {
       "views": 4,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "E_K1FF9U7Eo": {
       "views": 1,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "XYwBswHmD4k": {
       "views": 6,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "UO5E3mAYUBc": {
       "views": 0,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "vb1hTsg6M74": {
       "views": 1,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "O0_KQpAbHvk": {
       "views": 5,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "sIYA2nXcujk": {
       "views": 3,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "GBFqlXUYnZc": {
       "views": 2,
-      "updatedAt": "2026-12-26T17:03:26.481Z"
+      "updatedAt": "2026-12-26T21:10:22.128Z"
     },
     "Q4zUrp6muDU": {
       "views": 3,
       "updatedAt": "2026-12-26T17:03:26.481Z"
     },
     "2YKwN0jmWiI": {
-      "views": 41285,
-      "updatedAt": "2026-12-26T17:03:26.749Z"
+      "views": 50809,
+      "updatedAt": "2026-12-26T21:10:22.418Z"
     },
     "DmQ-ZY3fuXg": {
-      "views": 4403,
-      "updatedAt": "2026-12-26T17:03:26.749Z"
+      "views": 4817,
+      "updatedAt": "2026-12-26T21:10:22.418Z"
     },
     "kpQxei6CURc": {
-      "views": 28442,
-      "updatedAt": "2026-12-26T17:03:26.749Z"
+      "views": 28433,
+      "updatedAt": "2026-12-26T21:10:22.418Z"
     },
     "x_Ioh3SPMr4": {
-      "views": 36710,
-      "updatedAt": "2026-12-26T17:03:26.749Z"
+      "views": 39008,
+      "updatedAt": "2026-12-26T21:10:22.418Z"
     },
     "X7Edtp_SIcA": {
-      "views": 38297,
-      "updatedAt": "2026-12-26T17:03:26.749Z"
+      "views": 39942,
+      "updatedAt": "2026-12-26T21:10:22.418Z"
+    },
+    "pHuIJlJ4_7o": {
+      "views": 0,
+      "updatedAt": "2026-12-26T21:10:22.128Z"
+    },
+    "_wNSx7l2yng": {
+      "views": 0,
+      "updatedAt": "2026-12-26T21:10:22.418Z"
     }
   },
   "_videoMeta": {
@@ -300,6 +326,15 @@
       "subsGained": 0,
       "viewsGained": 0,
       "updatedAt": "2026-12-26T17:03:27.028Z"
+    },
+    "2026-12-27": {
+      "uploadsCount": 0,
+      "targetCount": 5,
+      "subscriberCount": null,
+      "totalViews": null,
+      "subsGained": 0,
+      "viewsGained": 0,
+      "updatedAt": "2026-12-26T21:10:22.692Z"
     }
   }
 }
