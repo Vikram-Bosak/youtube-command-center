@@ -7,7 +7,7 @@ const USER_AGENT =
 
 function parseCompactNumber(text) {
   if (!text) return null;
-  const cleaned = text.replace(/,/g, '').trim();
+  const cleaned = String(text).replace(/,/g, '').trim();
   const match = cleaned.match(/([\d.]+)\s*([KMB])?/i);
   if (!match) return null;
   const value = parseFloat(match[1]);
@@ -94,50 +94,168 @@ async function resolveChannelMeta(handleOrId) {
 
 async function fetchRssVideos(youtubeChannelId, timeZone) {
   const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(youtubeChannelId)}`;
-  const res = await fetch(feedUrl, { headers: { 'User-Agent': USER_AGENT } });
-  if (!res.ok) throw new Error(`RSS HTTP ${res.status}`);
-  const xml = await res.text();
-  const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' });
-  const parsed = parser.parse(xml);
-  const raw = parsed?.feed?.entry;
-  if (!raw) return [];
-  const entries = Array.isArray(raw) ? raw : [raw];
-  return entries
-    .map((e) => {
-      const videoId = String(e['yt:videoId'] || '');
-      if (!videoId) return null;
-      const mg = e['media:group'] || {};
-      const thumb = mg['media:thumbnail'] || {};
-      const stats = mg['media:community']?.['media:statistics'] || {};
-      const rating = mg['media:community']?.['media:starRating'] || {};
-      const publishedAt = new Date(String(e.published || new Date().toISOString()));
-      const url = String(e.link?.['@_href'] || `https://www.youtube.com/watch?v=${videoId}`);
-      const title = String(e.title || 'Untitled');
-      const isShort =
-        url.includes('/shorts/') ||
-        /#shorts\b/i.test(title) ||
-        /\bshorts\b/i.test(title);
-      return {
-        id: videoId,
-        youtubeVideoId: videoId,
-        title,
-        url,
-        thumbnailUrl: String(thumb['@_url'] || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`),
-        publishedAt: publishedAt.toISOString(),
-        uploadDateLocal: getLocalDateString(publishedAt, timeZone),
-        uploadHourLocal: getLocalHour(publishedAt, timeZone),
-        viewCount: Number(stats['@_views'] || 0) || 0,
-        likeCount: Number(rating['@_count'] || 0) || 0,
-        isShort,
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch(feedUrl, { headers: { 'User-Agent': USER_AGENT } });
+    lastStatus = res.status;
+    if (res.ok) {
+      const xml = await res.text();
+      const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' });
+      const parsed = parser.parse(xml);
+      const raw = parsed?.feed?.entry;
+      if (!raw) return [];
+      const entries = Array.isArray(raw) ? raw : [raw];
+      return entries
+        .map((e) => {
+          const videoId = String(e['yt:videoId'] || '');
+          if (!videoId) return null;
+          const mg = e['media:group'] || {};
+          const thumb = mg['media:thumbnail'] || {};
+          const stats = mg['media:community']?.['media:statistics'] || {};
+          const rating = mg['media:community']?.['media:starRating'] || {};
+          const publishedAt = new Date(String(e.published || new Date().toISOString()));
+          const url = String(e.link?.['@_href'] || `https://www.youtube.com/watch?v=${videoId}`);
+          const title = String(e.title || 'Untitled');
+          const isShort =
+            url.includes('/shorts/') ||
+            /#shorts\b/i.test(title) ||
+            /\bshorts\b/i.test(title);
+          return {
+            id: videoId,
+            youtubeVideoId: videoId,
+            title,
+            url,
+            thumbnailUrl: String(thumb['@_url'] || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`),
+            publishedAt: publishedAt.toISOString(),
+            uploadDateLocal: getLocalDateString(publishedAt, timeZone),
+            uploadHourLocal: getLocalHour(publishedAt, timeZone),
+            viewCount: Number(stats['@_views'] || 0) || 0,
+            likeCount: Number(rating['@_count'] || 0) || 0,
+            isShort,
+          };
+        })
+        .filter(Boolean);
+    }
+    await new Promise((r) => setTimeout(r, 800));
+  }
+  throw new Error(`RSS HTTP ${lastStatus}`);
+}
+
+async function fetchWatchMeta(videoId, cachedMeta) {
+  if (cachedMeta?.publishedAt) {
+    return cachedMeta;
+  }
+  try {
+    const res = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
+      headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'en-US,en;q=0.9' },
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const pubMatch =
+      html.match(/"uploadDate":"([^"]+)"/) ||
+      html.match(/"publishDate":"([^"]+)"/) ||
+      html.match(/itemprop="uploadDate" content="([^"]+)"/);
+    const viewMatch = html.match(/"viewCount":"(\d+)"/);
+    const likeMatch = html.match(/"factoidRenderer":\{"value":\{"simpleText":"([\d.,KMB]+)"\},"label":\{"simpleText":"Likes"\}/);
+    return {
+      publishedAt: pubMatch?.[1] ? new Date(pubMatch[1]).toISOString() : new Date().toISOString(),
+      viewCount: viewMatch?.[1] ? Number(viewMatch[1]) : null,
+      likeCount: likeMatch?.[1] ? parseCompactNumber(likeMatch[1]) : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchChannelPageVideos(youtubeChannelId, timeZone, videoMetaCache, maxItems = 12) {
+  const results = [];
+  const seen = new Set();
+
+  for (const tab of ['shorts', 'videos']) {
+    try {
+      const res = await fetch(`https://www.youtube.com/channel/${youtubeChannelId}/${tab}`, {
+        headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'en-US,en;q=0.9' },
+      });
+      if (!res.ok) continue;
+      const html = await res.text();
+      const match = html.match(/var ytInitialData = (\{.*?\});<\/script>/);
+      if (!match) continue;
+      const data = JSON.parse(match[1]);
+      const tabs = data?.contents?.twoColumnBrowseResultsRenderer?.tabs || [];
+      const activeTab = tabs.find((t) => t.tabRenderer?.selected);
+      const contents = activeTab?.tabRenderer?.content?.richGridRenderer?.contents || [];
+
+      for (const item of contents) {
+        if (results.length >= maxItems) break;
+        const sl = item?.richItemRenderer?.content?.shortsLockupViewModel;
+        const vr = item?.richItemRenderer?.content?.videoRenderer;
+
+        if (sl) {
+          const videoId = sl?.onTap?.innertubeCommand?.reelWatchEndpoint?.videoId;
+          if (!videoId || seen.has(videoId)) continue;
+          seen.add(videoId);
+          const acc = String(sl.accessibilityText || '');
+          const title = acc.split(',')[0]?.trim() || sl?.overlayMetadata?.primaryText?.content || 'Short';
+          const viewsText = sl?.overlayMetadata?.secondaryText?.content || acc;
+          const viewCount = parseCompactNumber(viewsText) ?? 0;
+          results.push({
+            videoId,
+            title,
+            url: `https://www.youtube.com/shorts/${videoId}`,
+            viewCount,
+            isShort: true,
+          });
+        } else if (vr) {
+          const videoId = vr.videoId;
+          if (!videoId || seen.has(videoId)) continue;
+          seen.add(videoId);
+          const title = vr.title?.runs?.[0]?.text || 'Video';
+          const viewCount = parseCompactNumber(vr.viewCountText?.simpleText) ?? 0;
+          results.push({
+            videoId,
+            title,
+            url: `https://www.youtube.com/watch?v=${videoId}`,
+            viewCount,
+            isShort: false,
+          });
+        }
+      }
+    } catch {
+      // Ignore tab errors
+    }
+  }
+
+  const enriched = [];
+  for (const v of results.slice(0, maxItems)) {
+    const watch = await fetchWatchMeta(v.videoId, videoMetaCache[v.videoId]);
+    if (watch?.publishedAt) {
+      videoMetaCache[v.videoId] = {
+        publishedAt: watch.publishedAt,
+        likeCount: watch.likeCount ?? 0,
       };
-    })
-    .filter(Boolean);
+    }
+    const pubDate = new Date(watch?.publishedAt || new Date().toISOString());
+    enriched.push({
+      id: v.videoId,
+      youtubeVideoId: v.videoId,
+      title: v.title,
+      url: v.url,
+      thumbnailUrl: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`,
+      publishedAt: pubDate.toISOString(),
+      uploadDateLocal: getLocalDateString(pubDate, timeZone),
+      uploadHourLocal: getLocalHour(pubDate, timeZone),
+      viewCount: watch?.viewCount ?? v.viewCount ?? 0,
+      likeCount: watch?.likeCount ?? 0,
+      isShort: v.isShort,
+    });
+  }
+
+  return enriched;
 }
 
 function computeStreak(channelHistory, todayLocal, target) {
   let streak = 0;
   const cursor = new Date(`${todayLocal}T00:00:00Z`);
-  // Check today first; if today is not met yet, start checking from yesterday
   const todayCount = channelHistory?.[todayLocal]?.uploadsCount || 0;
   if (todayCount >= target) {
     streak += 1;
@@ -199,6 +317,14 @@ async function main() {
     history = {};
   }
   if (!history._videoViews) history._videoViews = {};
+  if (!history._videoMeta) history._videoMeta = {};
+
+  let previousDashboard = null;
+  try {
+    previousDashboard = JSON.parse(await fs.readFile(outPath, 'utf8'));
+  } catch {
+    previousDashboard = null;
+  }
 
   const channels = [];
   const allVideos = [];
@@ -213,7 +339,15 @@ async function main() {
     try {
       meta = await resolveChannelMeta(item.handle || item.youtubeChannelId);
       const resolvedId = meta?.youtubeChannelId || item.youtubeChannelId;
-      videos = await fetchRssVideos(resolvedId, tz);
+      try {
+        videos = await fetchRssVideos(resolvedId, tz);
+      } catch {
+        videos = await fetchChannelPageVideos(resolvedId, tz, history._videoMeta, 15);
+      }
+      if (videos.length === 0) {
+        const prevCh = previousDashboard?.channels?.find((c) => c.id === resolvedId);
+        if (prevCh?.videos?.length) videos = prevCh.videos;
+      }
     } catch (err) {
       syncStatus = 'ERROR';
       lastSyncError = err instanceof Error ? err.message : 'Sync failed';
@@ -229,7 +363,6 @@ async function main() {
     const chId = meta?.youtubeChannelId || item.youtubeChannelId;
     const target = Number(item.dailyUploadTarget || 1);
 
-    // Outlier & 3h Velocity calculation per video
     const avgViews =
       videos.length > 0
         ? videos.reduce((s, v) => s + (v.viewCount || 0), 0) / videos.length
@@ -331,7 +464,7 @@ async function main() {
 
   allVideos.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-  // Best Upload Time Analysis (hour slots 0..23 IST)
+  // Best Upload Time Analysis
   const hourBuckets = {};
   for (const v of allVideos) {
     const h = v.uploadHourLocal ?? 0;
@@ -348,14 +481,45 @@ async function main() {
     }))
     .sort((a, b) => b.avgViews - a.avgViews);
 
-  // Sync Competitor Radar channels (strictly separate from user channels)
+  // Sync Competitor Radar channels (with RSS -> Page -> Tracker fallback)
+  let trackerFallbackMap = {};
+  try {
+    const tr = await fetch('https://vikram-bosak.github.io/yt-ranking-tracker/data/dashboard.json');
+    if (tr.ok) {
+      const td = await tr.json();
+      for (const tc of td.channels || []) {
+        trackerFallbackMap[tc.channel_id] = tc;
+      }
+    }
+  } catch {
+    // Ignore
+  }
+
   const competitors = [];
   for (const comp of competitorsConfig) {
     const tz = comp.timezone || 'Asia/Kolkata';
     try {
       const meta = await resolveChannelMeta(comp.handle || comp.youtubeChannelId);
       const resolvedId = meta?.youtubeChannelId || comp.youtubeChannelId;
-      const vids = await fetchRssVideos(resolvedId, tz);
+      let vids = [];
+      try {
+        vids = await fetchRssVideos(resolvedId, tz);
+      } catch {
+        vids = await fetchChannelPageVideos(resolvedId, tz, history._videoMeta, 6);
+      }
+      if (vids.length === 0 && trackerFallbackMap[resolvedId]?.videos?.length) {
+        vids = trackerFallbackMap[resolvedId].videos.slice(0, 6).map((tv) => ({
+          id: tv.video_id,
+          youtubeVideoId: tv.video_id,
+          title: tv.title,
+          url: tv.url,
+          thumbnailUrl: `https://i.ytimg.com/vi/${tv.video_id}/hqdefault.jpg`,
+          publishedAt: tv.published_utc,
+          uploadDateLocal: tv.upload_date,
+          viewCount: 0,
+          isShort: true,
+        }));
+      }
       const todayLocal = getLocalDateString(new Date(), tz);
       competitors.push({
         id: resolvedId,
@@ -371,7 +535,31 @@ async function main() {
         lastSyncedAt: new Date().toISOString(),
       });
     } catch {
-      // Non-fatal for competitor radar
+      const fb = trackerFallbackMap[comp.youtubeChannelId];
+      if (fb) {
+        competitors.push({
+          id: comp.youtubeChannelId,
+          youtubeChannelId: comp.youtubeChannelId,
+          handle: fb.handle || comp.handle || null,
+          title: fb.title || comp.handle || comp.youtubeChannelId,
+          avatarUrl: null,
+          nicheTag: comp.nicheTag || 'Competitor',
+          subscriberCount: fb.subscribers_count ?? null,
+          totalViews: null,
+          todayUploads: fb.today_uploads_count ?? 0,
+          latestVideos: (fb.videos || []).slice(0, 6).map((tv) => ({
+            id: tv.video_id,
+            title: tv.title,
+            url: tv.url,
+            thumbnailUrl: `https://i.ytimg.com/vi/${tv.video_id}/hqdefault.jpg`,
+            publishedAt: tv.published_utc,
+            uploadDateLocal: tv.upload_date,
+            viewCount: 0,
+            isShort: true,
+          })),
+          lastSyncedAt: new Date().toISOString(),
+        });
+      }
     }
   }
 
@@ -480,7 +668,6 @@ async function main() {
   await fs.mkdir(path.dirname(outPath), { recursive: true });
   await fs.writeFile(outPath, JSON.stringify(payload, null, 2));
 
-  // Optional Telegram Bot Alert / 3h Summary
   if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
     const lines = channels.map(
       (c) =>
@@ -490,7 +677,6 @@ async function main() {
     await sendTelegramMessage(msg);
   }
 
-  // Optional Google Sheet Webhook Push
   const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
   if (webhookUrl) {
     try {
