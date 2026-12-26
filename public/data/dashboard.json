@@ -11,7 +11,7 @@
     "totalDailyTarget": 10,
     "remainingUploads": 10,
     "progressPercent": 0,
-    "lastSyncedAt": "2026-12-26T05:00:51.522Z"
+    "lastSyncedAt": "2026-12-26T05:05:11.031Z"
   },
   "channels": [
     {
@@ -30,7 +30,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "ERROR",
-      "lastSyncedAt": "2026-12-26T05:00:49.000Z",
+      "lastSyncedAt": "2026-12-26T05:05:08.695Z",
       "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
       "yesterdayUploads": 0,
@@ -57,7 +57,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "ERROR",
-      "lastSyncedAt": "2026-12-26T05:00:49.293Z",
+      "lastSyncedAt": "2026-12-26T05:05:08.920Z",
       "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
       "yesterdayUploads": 0,
@@ -69,7 +69,192 @@
       "videos": []
     }
   ],
-  "competitors": [],
+  "competitors": [
+    {
+      "id": "UC3Q8cQ3oCGIqb0LDnTgdHoQ",
+      "youtubeChannelId": "UC3Q8cQ3oCGIqb0LDnTgdHoQ",
+      "handle": "@CallMeRanks",
+      "title": "CallMeRanks",
+      "avatarUrl": "https://yt3.googleusercontent.com/Zslv-1emi9iaTeE_9UltASVomLBCk0LkVa4fi8PFu4X1x47jB9s-mCeR6ax55NUULjf2BSh2=s900-c-k-c0x00ffffff-no-rj",
+      "nicheTag": "Competitor • Ranking Shorts",
+      "subscriberCount": 1680000,
+      "totalViews": 214178823,
+      "todayUploads": 0,
+      "latestVideos": [
+        {
+          "id": "cS-Wgx6dMsM",
+          "youtubeVideoId": "cS-Wgx6dMsM",
+          "title": "Ranking Insane Claw Machine Clips! 😀 #usa",
+          "url": "https://www.youtube.com/shorts/cS-Wgx6dMsM",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/cS-Wgx6dMsM/hqdefault.jpg",
+          "publishedAt": "2026-08-24T21:37:12.000Z",
+          "uploadDateLocal": "2026-08-25",
+          "uploadHourLocal": 3,
+          "viewCount": 322295,
+          "likeCount": 3330,
+          "isShort": true
+        },
+        {
+          "id": "mfSrLvjFFRw",
+          "youtubeVideoId": "mfSrLvjFFRw",
+          "title": "Ranking Best Mochie Making Moments! 😛😋😁 #usa",
+          "url": "https://www.youtube.com/shorts/mfSrLvjFFRw",
+          "thumbnailUrl": "https://i2.ytimg.com/vi/mfSrLvjFFRw/hqdefault.jpg",
+          "publishedAt": "2026-08-23T18:51:55.000Z",
+          "uploadDateLocal": "2026-08-24",
+          "uploadHourLocal": 0,
+          "viewCount": 44692,
+          "likeCount": 0,
+          "isShort": true
+        },
+        {
+          "id": "7VK5GgN7msc",
+          "youtubeVideoId": "7VK5GgN7msc",
+          "title": "Ranking Best Fast Drinks Moments! 🤪😅 #usa",
+          "url": "https://www.youtube.com/shorts/7VK5GgN7msc",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/7VK5GgN7msc/hqdefault.jpg",
+          "publishedAt": "2026-08-22T19:08:41.000Z",
+          "uploadDateLocal": "2026-08-23",
+          "uploadHourLocal": 0,
+          "viewCount": 44346,
+          "likeCount": 1985,
+          "isShort": true
+        },
+        {
+          "id": "lc06toJmjts",
+          "youtubeVideoId": "lc06toJmjts",
+          "title": "Ranking The Best Random Sounds! 🔊😂 #usa",
+          "url": "https://www.youtube.com/shorts/lc06toJmjts",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/lc06toJmjts/hqdefault.jpg",
+          "publishedAt": "2026-08-21T21:00:15.000Z",
+          "uploadDateLocal": "2026-08-22",
+          "uploadHourLocal": 2,
+          "viewCount": 301318,
+          "likeCount": 4129,
+          "isShort": true
+        },
+        {
+          "id": "t1VJYWMTLM8",
+          "youtubeVideoId": "t1VJYWMTLM8",
+          "title": "Ranking Best Miles Morales Trend! 🤪😅 #usa",
+          "url": "https://www.youtube.com/shorts/t1VJYWMTLM8",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/t1VJYWMTLM8/hqdefault.jpg",
+          "publishedAt": "2026-08-20T21:26:37.000Z",
+          "uploadDateLocal": "2026-08-21",
+          "uploadHourLocal": 2,
+          "viewCount": 41376,
+          "likeCount": 725,
+          "isShort": true
+        },
+        {
+          "id": "OIaw26bp9VM",
+          "youtubeVideoId": "OIaw26bp9VM",
+          "title": "Ranking Fastest Drinks Moments! 😥😂 #usa",
+          "url": "https://www.youtube.com/shorts/OIaw26bp9VM",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/OIaw26bp9VM/hqdefault.jpg",
+          "publishedAt": "2026-08-19T19:39:21.000Z",
+          "uploadDateLocal": "2026-08-20",
+          "uploadHourLocal": 1,
+          "viewCount": 246821,
+          "likeCount": 7840,
+          "isShort": true
+        }
+      ],
+      "lastSyncedAt": "2026-12-26T05:05:09.563Z"
+    },
+    {
+      "id": "UCyP1Jqi_XBqHYUfOmaI14jw",
+      "youtubeChannelId": "UCyP1Jqi_XBqHYUfOmaI14jw",
+      "handle": "@mugiranks",
+      "title": "Mugi Ranks",
+      "avatarUrl": "https://yt3.googleusercontent.com/tv4T0fl1bW2BrcUU4d0Kz_kQf6knpJfbRCyjNI1BtpQJy5ydKLG-olKAKkBoTiCG4YVU4Rsb=s900-c-k-c0x00ffffff-no-rj",
+      "nicheTag": "Competitor • Ranking Shorts",
+      "subscriberCount": 1010000,
+      "totalViews": 15487988,
+      "todayUploads": 1,
+      "latestVideos": [
+        {
+          "id": "BTGkYHT2QgQ",
+          "youtubeVideoId": "BTGkYHT2QgQ",
+          "title": "Ranking Best Dogs Chasing Moments",
+          "url": "https://www.youtube.com/shorts/BTGkYHT2QgQ",
+          "thumbnailUrl": "https://i3.ytimg.com/vi/BTGkYHT2QgQ/hqdefault.jpg",
+          "publishedAt": "2026-12-26T02:32:56.000Z",
+          "uploadDateLocal": "2026-12-26",
+          "uploadHourLocal": 8,
+          "viewCount": 653,
+          "likeCount": 17,
+          "isShort": true
+        },
+        {
+          "id": "GL3kWjDlGzY",
+          "youtubeVideoId": "GL3kWjDlGzY",
+          "title": "Ranking Best Animals When Wet",
+          "url": "https://www.youtube.com/shorts/GL3kWjDlGzY",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/GL3kWjDlGzY/hqdefault.jpg",
+          "publishedAt": "2026-12-23T01:27:53.000Z",
+          "uploadDateLocal": "2026-12-23",
+          "uploadHourLocal": 6,
+          "viewCount": 1062,
+          "likeCount": 26,
+          "isShort": true
+        },
+        {
+          "id": "skNC3Fe8_xU",
+          "youtubeVideoId": "skNC3Fe8_xU",
+          "title": "Ranking Best Baby Goat Moments",
+          "url": "https://www.youtube.com/shorts/skNC3Fe8_xU",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/skNC3Fe8_xU/hqdefault.jpg",
+          "publishedAt": "2026-12-21T23:43:52.000Z",
+          "uploadDateLocal": "2026-12-22",
+          "uploadHourLocal": 5,
+          "viewCount": 5111,
+          "likeCount": 96,
+          "isShort": true
+        },
+        {
+          "id": "_zBHYQmiVL4",
+          "youtubeVideoId": "_zBHYQmiVL4",
+          "title": "Ranking Best Underwater Moments",
+          "url": "https://www.youtube.com/shorts/_zBHYQmiVL4",
+          "thumbnailUrl": "https://i4.ytimg.com/vi/_zBHYQmiVL4/hqdefault.jpg",
+          "publishedAt": "2026-12-20T19:25:59.000Z",
+          "uploadDateLocal": "2026-12-21",
+          "uploadHourLocal": 0,
+          "viewCount": 12574,
+          "likeCount": 139,
+          "isShort": true
+        },
+        {
+          "id": "pyBPSgAaHbE",
+          "youtubeVideoId": "pyBPSgAaHbE",
+          "title": "Ranking Best Fat Cat Moments",
+          "url": "https://www.youtube.com/shorts/pyBPSgAaHbE",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/pyBPSgAaHbE/hqdefault.jpg",
+          "publishedAt": "2026-12-10T23:49:22.000Z",
+          "uploadDateLocal": "2026-12-11",
+          "uploadHourLocal": 5,
+          "viewCount": 1984,
+          "likeCount": 31,
+          "isShort": true
+        },
+        {
+          "id": "XglytUbNbBE",
+          "youtubeVideoId": "XglytUbNbBE",
+          "title": "Ranking Best Horse Moments",
+          "url": "https://www.youtube.com/shorts/XglytUbNbBE",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/XglytUbNbBE/hqdefault.jpg",
+          "publishedAt": "2026-12-10T01:45:21.000Z",
+          "uploadDateLocal": "2026-12-10",
+          "uploadHourLocal": 7,
+          "viewCount": 1445,
+          "likeCount": 38,
+          "isShort": true
+        }
+      ],
+      "lastSyncedAt": "2026-12-26T05:05:09.884Z"
+    }
+  ],
   "bestUploadHours": [],
   "weeklyChart": [
     {
