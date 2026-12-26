@@ -145,6 +145,7 @@ export default function CommandDashboardPage() {
   const [error, setError] = useState<string | null>(null);
 
   // Dynamic Filter States
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [selectedChannelId, setSelectedChannelId] = useState<string>('ALL');
   const [dateFilter, setDateFilter] = useState<'ALL' | 'TODAY' | 'YESTERDAY' | '7D' | 'CUSTOM'>('ALL');
   const [formatFilter, setFormatFilter] = useState<'ALL' | 'SHORTS' | 'LONG'>('ALL');
@@ -198,13 +199,25 @@ export default function CommandDashboardPage() {
     return getLocalDateString(d, 'Asia/Kolkata');
   }, []);
 
-  // Active channel-filtered + date-filtered KPIs
+  const categories = useMemo(() => {
+    const set = new Set<string>();
+    (data?.channels || []).forEach((c) => {
+      if (c.nicheTag) set.add(c.nicheTag);
+    });
+    return Array.from(set);
+  }, [data?.channels]);
+
+  // Active channel-filtered + category-filtered + date-filtered KPIs
   const scopedStats = useMemo(() => {
     const channels = data?.channels || [];
+    const categoryChannels =
+      selectedCategory === 'ALL'
+        ? channels
+        : channels.filter((c) => c.nicheTag === selectedCategory);
     const activeChannels =
       selectedChannelId === 'ALL'
-        ? channels
-        : channels.filter((c) => c.id === selectedChannelId);
+        ? categoryChannels
+        : categoryChannels.filter((c) => c.id === selectedChannelId);
 
     const targetDate =
       dateFilter === 'TODAY'
@@ -264,11 +277,20 @@ export default function CommandDashboardPage() {
       subsGained,
       viewsGained,
     };
-  }, [data?.channels, data?.dailyMatrix, selectedChannelId, dateFilter, customDate, todayStr, yesterdayStr]);
+  }, [data?.channels, data?.dailyMatrix, selectedCategory, selectedChannelId, dateFilter, customDate, todayStr, yesterdayStr]);
 
   // Filtered & sorted videos
   const filteredVideos = useMemo(() => {
     let list = [...(data?.recentVideos || [])];
+
+    if (selectedCategory !== 'ALL') {
+      const allowedIds = new Set(
+        (data?.channels || [])
+          .filter((c) => c.nicheTag === selectedCategory)
+          .map((c) => c.id)
+      );
+      list = list.filter((v) => allowedIds.has(v.channel.id));
+    }
 
     if (selectedChannelId !== 'ALL') {
       list = list.filter((v) => v.channel.id === selectedChannelId);
@@ -321,6 +343,8 @@ export default function CommandDashboardPage() {
     todayStr,
     yesterdayStr,
     sevenDaysAgoStr,
+    selectedCategory,
+    data?.channels,
   ]);
 
   // Dynamic 7-day chart based on selected channel
@@ -398,7 +422,29 @@ export default function CommandDashboardPage() {
             <Filter className="w-3.5 h-3.5" />
             <span>DYNAMIC TELEMETRY FILTERS</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            {/* Category Selector */}
+            <div>
+              <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
+                CATEGORY
+              </label>
+              <select
+                value={selectedCategory}
+                onChange={(e) => {
+                  setSelectedCategory(e.target.value);
+                  setSelectedChannelId('ALL');
+                }}
+                className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl px-3 py-2 text-xs font-mono text-on-surface outline-none"
+              >
+                <option value="ALL">All Categories ({categories.length})</option>
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             {/* Channel Selector */}
             <div>
               <label className="block font-mono text-[10px] text-on-surface-variant mb-1">
@@ -409,8 +455,11 @@ export default function CommandDashboardPage() {
                 onChange={(e) => setSelectedChannelId(e.target.value)}
                 className="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container rounded-xl px-3 py-2 text-xs font-mono text-on-surface outline-none"
               >
-                <option value="ALL">All Channels ({data?.channels?.length ?? 0})</option>
-                {(data?.channels || []).map((ch) => (
+                <option value="ALL">All Channels ({scopedStats.channels.length})</option>
+                {(selectedCategory === 'ALL'
+                  ? data?.channels || []
+                  : (data?.channels || []).filter((c) => c.nicheTag === selectedCategory)
+                ).map((ch) => (
                   <option key={ch.id} value={ch.id}>
                     {ch.title} ({ch.todayUploads}/{ch.dailyUploadTarget})
                   </option>

@@ -38,6 +38,7 @@ export default function MyChannelsPage() {
   const [loading, setLoading] = useState(true);
   const [isSyncing, setIsSyncing] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
   const loadChannels = useCallback(async () => {
     try {
@@ -78,6 +79,12 @@ export default function MyChannelsPage() {
     await loadChannels();
   };
 
+  const categories = Array.from(new Set(channels.map((c) => c.nicheTag).filter(Boolean)));
+  const visibleChannels =
+    selectedCategory === 'ALL'
+      ? channels
+      : channels.filter((c) => c.nicheTag === selectedCategory);
+
   return (
     <MissionShell
       activeChannelsCount={channels.length}
@@ -104,6 +111,36 @@ export default function MyChannelsPage() {
           </button>
         </GlassCard>
 
+        {categories.length > 0 && (
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('ALL')}
+              className={`px-3 py-1.5 rounded-xl font-mono text-xs border transition-all ${
+                selectedCategory === 'ALL'
+                  ? 'bg-primary-container text-on-primary-container border-primary-container font-semibold'
+                  : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-primary-container/50'
+              }`}
+            >
+              All Categories ({channels.length})
+            </button>
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3 py-1.5 rounded-xl font-mono text-xs border transition-all ${
+                  selectedCategory === cat
+                    ? 'bg-primary-container text-on-primary-container border-primary-container font-semibold'
+                    : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-primary-container/50'
+                }`}
+              >
+                {cat} ({channels.filter((c) => c.nicheTag === cat).length})
+              </button>
+            ))}
+          </div>
+        )}
+
         {loading ? (
           <div className="text-center py-12 font-mono text-sm text-on-surface-variant">
             Loading channel nodes...
@@ -123,14 +160,20 @@ export default function MyChannelsPage() {
           </GlassCard>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {channels.map((ch) => {
+            {visibleChannels.map((ch) => {
               const pct = Math.min(
                 100,
                 Math.round((ch.todayUploads / Math.max(1, ch.dailyUploadTarget)) * 100)
               );
               const remaining = Math.max(0, ch.dailyUploadTarget - ch.todayUploads);
 
-              return (
+              const categories = Array.from(new Set(channels.map((c) => c.nicheTag).filter(Boolean)));
+  const visibleChannels =
+    selectedCategory === 'ALL'
+      ? channels
+      : channels.filter((c) => c.nicheTag === selectedCategory);
+
+  return (
                 <GlassCard key={ch.id} glow className="space-y-4">
                   {/* Top row */}
                   <div className="flex items-start justify-between gap-3">

@@ -14,5 +14,13 @@
     "dailyUploadTarget": 5,
     "targetUploadTime": "04:00",
     "timezone": "Asia/Kolkata"
+  },
+  {
+    "youtubeChannelId": "UCUCKNkFPgWZ8CMJJdXqAGKQ",
+    "handle": "@isospeedshortss",
+    "nicheTag": "IShowSpeed",
+    "dailyUploadTarget": 5,
+    "targetUploadTime": "04:00",
+    "timezone": "Asia/Kolkata"
   }
 ]

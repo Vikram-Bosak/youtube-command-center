@@ -49,7 +49,7 @@ const NAV_ITEMS = [
 
 const TOOLS_CATEGORIES = [
   {
-    category: 'Ranking',
+    category: 'Ranking Tools',
     items: [
       {
         name: 'Ranking Tracker',
@@ -68,6 +68,17 @@ const TOOLS_CATEGORIES = [
         desc: 'Browser extension for clip capture',
         href: 'https://vikram-bosak.github.io/ranking-shorts-studio/extension.html',
         icon: Puzzle,
+      },
+    ],
+  },
+  {
+    category: 'IShowSpeed Tools',
+    items: [
+      {
+        name: 'Speed Shorts Studio',
+        desc: 'Create & edit IShowSpeed viral clips',
+        href: 'https://vikram-bosak.github.io/speed-shorts-studio/index.html',
+        icon: Film,
       },
     ],
   },
@@ -186,7 +197,7 @@ export function MissionShell({
             </button>
 
             {toolsOpen && (
-              <div className="absolute right-0 mt-2 w-72 bg-surface-container-lowest/95 backdrop-blur-xl border border-primary-container/40 rounded-2xl shadow-2xl p-3 z-50">
+              <div className="absolute right-0 mt-2 w-72 bg-surface-container-lowest/95 backdrop-blur-xl border border-primary-container/40 rounded-2xl shadow-2xl p-3 z-50 space-y-3 max-h-[80vh] overflow-y-auto">
                 {TOOLS_CATEGORIES.map((group) => (
                   <div key={group.category} className="space-y-1.5">
                     <div className="px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-primary-container border-b border-outline-variant/50">
