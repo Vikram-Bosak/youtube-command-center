@@ -11,7 +11,7 @@
     "totalDailyTarget": 10,
     "remainingUploads": 10,
     "progressPercent": 0,
-    "lastSyncedAt": "2026-12-26T03:52:35.723Z"
+    "lastSyncedAt": "2026-12-26T03:57:13.012Z"
   },
   "channels": [
     {
@@ -30,7 +30,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "ERROR",
-      "lastSyncedAt": "2026-12-26T03:52:35.431Z",
+      "lastSyncedAt": "2026-12-26T03:57:12.754Z",
       "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
       "yesterdayUploads": 0,
@@ -55,7 +55,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "ERROR",
-      "lastSyncedAt": "2026-12-26T03:52:35.720Z",
+      "lastSyncedAt": "2026-12-26T03:57:13.010Z",
       "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
       "yesterdayUploads": 0,
