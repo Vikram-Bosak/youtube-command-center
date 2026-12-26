@@ -3,15 +3,15 @@
     "totalChannels": 2,
     "totalSubscribers": 153,
     "totalViews": 257500,
-    "totalTrackedVideos": 5,
+    "totalTrackedVideos": 0,
     "totalTodayUploads": 0,
-    "totalYesterdayUploads": 2,
+    "totalYesterdayUploads": 0,
     "totalSubsGainedToday": 0,
     "totalViewsGainedToday": 0,
     "totalDailyTarget": 10,
     "remainingUploads": 10,
     "progressPercent": 0,
-    "lastSyncedAt": "2026-12-26T03:22:45.032Z"
+    "lastSyncedAt": "2026-12-26T03:34:07.564Z"
   },
   "channels": [
     {
@@ -30,7 +30,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "ERROR",
-      "lastSyncedAt": "2026-12-26T03:22:44.571Z",
+      "lastSyncedAt": "2026-12-26T03:34:07.295Z",
       "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
       "yesterdayUploads": 0,
@@ -54,87 +54,15 @@
       "targetUploadTime": "20:00",
       "timezone": "Asia/Kolkata",
       "isActive": true,
-      "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-26T03:22:45.030Z",
-      "lastSyncError": null,
+      "syncStatus": "ERROR",
+      "lastSyncedAt": "2026-12-26T03:34:07.562Z",
+      "lastSyncError": "RSS HTTP 503",
       "todayUploads": 0,
-      "yesterdayUploads": 2,
+      "yesterdayUploads": 0,
       "subsGainedToday": 0,
       "viewsGainedToday": 0,
-      "latestVideo": {
-        "id": "2YKwN0jmWiI",
-        "youtubeVideoId": "2YKwN0jmWiI",
-        "title": "Ranking the Funniest Horse Moments Ever! 🐴😂",
-        "url": "https://www.youtube.com/shorts/2YKwN0jmWiI",
-        "thumbnailUrl": "https://i3.ytimg.com/vi/2YKwN0jmWiI/hqdefault.jpg",
-        "publishedAt": "2026-12-25T16:17:12.000Z",
-        "uploadDateLocal": "2026-12-25",
-        "viewCount": 5617,
-        "likeCount": 144,
-        "isShort": true
-      },
-      "videos": [
-        {
-          "id": "2YKwN0jmWiI",
-          "youtubeVideoId": "2YKwN0jmWiI",
-          "title": "Ranking the Funniest Horse Moments Ever! 🐴😂",
-          "url": "https://www.youtube.com/shorts/2YKwN0jmWiI",
-          "thumbnailUrl": "https://i3.ytimg.com/vi/2YKwN0jmWiI/hqdefault.jpg",
-          "publishedAt": "2026-12-25T16:17:12.000Z",
-          "uploadDateLocal": "2026-12-25",
-          "viewCount": 5617,
-          "likeCount": 144,
-          "isShort": true
-        },
-        {
-          "id": "DmQ-ZY3fuXg",
-          "youtubeVideoId": "DmQ-ZY3fuXg",
-          "title": "Who Else Played With This Excavator? 😍",
-          "url": "https://www.youtube.com/shorts/DmQ-ZY3fuXg",
-          "thumbnailUrl": "https://i1.ytimg.com/vi/DmQ-ZY3fuXg/hqdefault.jpg",
-          "publishedAt": "2026-12-25T09:50:26.000Z",
-          "uploadDateLocal": "2026-12-25",
-          "viewCount": 1266,
-          "likeCount": 4,
-          "isShort": true
-        },
-        {
-          "id": "kpQxei6CURc",
-          "youtubeVideoId": "kpQxei6CURc",
-          "title": "Football but Every Miss Means Elimination! 😱",
-          "url": "https://www.youtube.com/shorts/kpQxei6CURc",
-          "thumbnailUrl": "https://i4.ytimg.com/vi/kpQxei6CURc/hqdefault.jpg",
-          "publishedAt": "2026-12-24T16:46:49.000Z",
-          "uploadDateLocal": "2026-12-24",
-          "viewCount": 27801,
-          "likeCount": 131,
-          "isShort": true
-        },
-        {
-          "id": "x_Ioh3SPMr4",
-          "youtubeVideoId": "x_Ioh3SPMr4",
-          "title": "iPhone Durability Test 😱📱 | Which iPhone Is the Strongest? #USA",
-          "url": "https://www.youtube.com/shorts/x_Ioh3SPMr4",
-          "thumbnailUrl": "https://i1.ytimg.com/vi/x_Ioh3SPMr4/hqdefault.jpg",
-          "publishedAt": "2026-12-24T13:36:47.000Z",
-          "uploadDateLocal": "2026-12-24",
-          "viewCount": 35185,
-          "likeCount": 348,
-          "isShort": true
-        },
-        {
-          "id": "X7Edtp_SIcA",
-          "youtubeVideoId": "X7Edtp_SIcA",
-          "title": "RANKING FUNNIEST AMUSEMENT PARK🎢😂#usa",
-          "url": "https://www.youtube.com/shorts/X7Edtp_SIcA",
-          "thumbnailUrl": "https://i1.ytimg.com/vi/X7Edtp_SIcA/hqdefault.jpg",
-          "publishedAt": "2026-12-24T03:38:04.000Z",
-          "uploadDateLocal": "2026-12-24",
-          "viewCount": 38240,
-          "likeCount": 167,
-          "isShort": true
-        }
-      ]
+      "latestVideo": null,
+      "videos": []
     }
   ],
   "weeklyChart": [
@@ -165,14 +93,14 @@
     {
       "date": "2026-12-24",
       "day": "THU",
-      "uploads": 3,
-      "views": 101226
+      "uploads": 0,
+      "views": 0
     },
     {
       "date": "2026-12-25",
       "day": "FRI",
-      "uploads": 2,
-      "views": 6883
+      "uploads": 0,
+      "views": 0
     },
     {
       "date": "2026-12-26",
@@ -210,12 +138,12 @@
     },
     {
       "date": "2026-12-25",
-      "totalUploads": 2,
+      "totalUploads": 0,
       "totalSubsGained": 0,
       "totalViewsGained": 0,
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
-        "UCHXH2Zm2iy-ETcnnD1tm37Q": 2
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
       },
       "channelSnapshots": {
         "UCnYq4lOL8_7djJC_Q87hwAg": {
@@ -226,7 +154,7 @@
           "viewsGained": 0
         },
         "UCHXH2Zm2iy-ETcnnD1tm37Q": {
-          "uploadsCount": 2,
+          "uploadsCount": 0,
           "subscriberCount": null,
           "totalViews": null,
           "subsGained": 0,
@@ -236,12 +164,12 @@
     },
     {
       "date": "2026-12-24",
-      "totalUploads": 3,
+      "totalUploads": 0,
       "totalSubsGained": 0,
       "totalViewsGained": 0,
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 0,
-        "UCHXH2Zm2iy-ETcnnD1tm37Q": 3
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": 0
       },
       "channelSnapshots": {
         "UCnYq4lOL8_7djJC_Q87hwAg": {
@@ -252,7 +180,7 @@
           "viewsGained": 0
         },
         "UCHXH2Zm2iy-ETcnnD1tm37Q": {
-          "uploadsCount": 3,
+          "uploadsCount": 0,
           "subscriberCount": null,
           "totalViews": null,
           "subsGained": 0,
@@ -547,108 +475,7 @@
       }
     }
   ],
-  "recentVideos": [
-    {
-      "id": "2YKwN0jmWiI",
-      "youtubeVideoId": "2YKwN0jmWiI",
-      "title": "Ranking the Funniest Horse Moments Ever! 🐴😂",
-      "url": "https://www.youtube.com/shorts/2YKwN0jmWiI",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/2YKwN0jmWiI/hqdefault.jpg",
-      "publishedAt": "2026-12-25T16:17:12.000Z",
-      "uploadDateLocal": "2026-12-25",
-      "viewCount": 5617,
-      "likeCount": 144,
-      "isShort": true,
-      "channel": {
-        "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
-        "title": "ViralVibe",
-        "handle": "@ViralVibeShorts-f4d",
-        "avatarUrl": "https://yt3.googleusercontent.com/BYOBGnRU0nuEKkgXTKrZQ7r8wo2vM94p3S5KUkp99wo4plm_9WMHkzz_cZu--TbsDIpoURVoUA=s900-c-k-c0x00ffffff-no-rj",
-        "subscriberCount": 36,
-        "timezone": "Asia/Kolkata"
-      }
-    },
-    {
-      "id": "DmQ-ZY3fuXg",
-      "youtubeVideoId": "DmQ-ZY3fuXg",
-      "title": "Who Else Played With This Excavator? 😍",
-      "url": "https://www.youtube.com/shorts/DmQ-ZY3fuXg",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/DmQ-ZY3fuXg/hqdefault.jpg",
-      "publishedAt": "2026-12-25T09:50:26.000Z",
-      "uploadDateLocal": "2026-12-25",
-      "viewCount": 1266,
-      "likeCount": 4,
-      "isShort": true,
-      "channel": {
-        "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
-        "title": "ViralVibe",
-        "handle": "@ViralVibeShorts-f4d",
-        "avatarUrl": "https://yt3.googleusercontent.com/BYOBGnRU0nuEKkgXTKrZQ7r8wo2vM94p3S5KUkp99wo4plm_9WMHkzz_cZu--TbsDIpoURVoUA=s900-c-k-c0x00ffffff-no-rj",
-        "subscriberCount": 36,
-        "timezone": "Asia/Kolkata"
-      }
-    },
-    {
-      "id": "kpQxei6CURc",
-      "youtubeVideoId": "kpQxei6CURc",
-      "title": "Football but Every Miss Means Elimination! 😱",
-      "url": "https://www.youtube.com/shorts/kpQxei6CURc",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/kpQxei6CURc/hqdefault.jpg",
-      "publishedAt": "2026-12-24T16:46:49.000Z",
-      "uploadDateLocal": "2026-12-24",
-      "viewCount": 27801,
-      "likeCount": 131,
-      "isShort": true,
-      "channel": {
-        "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
-        "title": "ViralVibe",
-        "handle": "@ViralVibeShorts-f4d",
-        "avatarUrl": "https://yt3.googleusercontent.com/BYOBGnRU0nuEKkgXTKrZQ7r8wo2vM94p3S5KUkp99wo4plm_9WMHkzz_cZu--TbsDIpoURVoUA=s900-c-k-c0x00ffffff-no-rj",
-        "subscriberCount": 36,
-        "timezone": "Asia/Kolkata"
-      }
-    },
-    {
-      "id": "x_Ioh3SPMr4",
-      "youtubeVideoId": "x_Ioh3SPMr4",
-      "title": "iPhone Durability Test 😱📱 | Which iPhone Is the Strongest? #USA",
-      "url": "https://www.youtube.com/shorts/x_Ioh3SPMr4",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/x_Ioh3SPMr4/hqdefault.jpg",
-      "publishedAt": "2026-12-24T13:36:47.000Z",
-      "uploadDateLocal": "2026-12-24",
-      "viewCount": 35185,
-      "likeCount": 348,
-      "isShort": true,
-      "channel": {
-        "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
-        "title": "ViralVibe",
-        "handle": "@ViralVibeShorts-f4d",
-        "avatarUrl": "https://yt3.googleusercontent.com/BYOBGnRU0nuEKkgXTKrZQ7r8wo2vM94p3S5KUkp99wo4plm_9WMHkzz_cZu--TbsDIpoURVoUA=s900-c-k-c0x00ffffff-no-rj",
-        "subscriberCount": 36,
-        "timezone": "Asia/Kolkata"
-      }
-    },
-    {
-      "id": "X7Edtp_SIcA",
-      "youtubeVideoId": "X7Edtp_SIcA",
-      "title": "RANKING FUNNIEST AMUSEMENT PARK🎢😂#usa",
-      "url": "https://www.youtube.com/shorts/X7Edtp_SIcA",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/X7Edtp_SIcA/hqdefault.jpg",
-      "publishedAt": "2026-12-24T03:38:04.000Z",
-      "uploadDateLocal": "2026-12-24",
-      "viewCount": 38240,
-      "likeCount": 167,
-      "isShort": true,
-      "channel": {
-        "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
-        "title": "ViralVibe",
-        "handle": "@ViralVibeShorts-f4d",
-        "avatarUrl": "https://yt3.googleusercontent.com/BYOBGnRU0nuEKkgXTKrZQ7r8wo2vM94p3S5KUkp99wo4plm_9WMHkzz_cZu--TbsDIpoURVoUA=s900-c-k-c0x00ffffff-no-rj",
-        "subscriberCount": 36,
-        "timezone": "Asia/Kolkata"
-      }
-    }
-  ],
+  "recentVideos": [],
   "alerts": [],
   "unreadAlertsCount": 0,
   "settings": {
