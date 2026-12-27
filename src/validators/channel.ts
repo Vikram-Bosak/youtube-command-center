@@ -9,8 +9,8 @@ export const createChannelSchema = z.object({
   dailyUploadTarget: z.coerce.number().int().min(1).max(50).default(1),
   targetUploadTime: z
     .string()
-    .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Use 24h HH:mm format (e.g. 18:00)')
-    .default('18:00'),
+    .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Use 24h HH:mm format (e.g. 07:00)')
+    .default('07:00'),
   timezone: z.string().trim().min(2).default('Asia/Kolkata'),
 });
 

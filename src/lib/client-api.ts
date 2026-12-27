@@ -77,7 +77,7 @@ async function fetchStaticDashboard() {
   for (const ch of channels) {
     const todayUploads = Number(ch.todayUploads || 0);
     const target = Number(ch.dailyUploadTarget || 1);
-    const targetTime = String(ch.targetUploadTime || '18:00');
+    const targetTime = String(ch.targetUploadTime || '07:00');
     const tz = String(ch.timezone || 'Asia/Kolkata');
 
     if (todayUploads >= target) {
@@ -94,14 +94,26 @@ async function fetchStaticDashboard() {
       });
     } else {
       const cd = computeTargetCountdown(targetTime, todayUploads, target, tz);
-      if (cd.isOverdue) {
+      if (cd.isPartialDone) {
+        const id = `${ch.id}:PARTIAL`;
+        alerts.push({
+          id,
+          type: 'WINDOW_PARTIAL',
+          severity: 'INFO',
+          title: `Uploaded in Window: ${ch.title}`,
+          message: `${todayUploads}/${target} uploaded in today's 02:00–${targetTime} AM IST window. Next window starts at 02:00 AM IST.`,
+          isRead: readAlerts.has(id),
+          createdAt: String(ch.lastSyncedAt || new Date().toISOString()),
+          channel: { id: String(ch.id), title: String(ch.title) },
+        });
+      } else if (cd.isOverdue) {
         const id = `${ch.id}:OVERDUE`;
         alerts.push({
           id,
           type: 'TARGET_OVERDUE',
           severity: 'CRITICAL',
           title: `Upload Overdue: ${ch.title}`,
-          message: `${todayUploads}/${target} uploaded. Target time ${targetTime} has passed (${cd.label}).`,
+          message: `${todayUploads}/${target} uploaded. Window (02:00–${targetTime} IST) has passed (${cd.label}).`,
           isRead: readAlerts.has(id),
           createdAt: new Date().toISOString(),
           channel: { id: String(ch.id), title: String(ch.title) },
@@ -113,7 +125,7 @@ async function fetchStaticDashboard() {
           type: 'TARGET_APPROACHING',
           severity: 'WARNING',
           title: `Upload Deadline Approaching: ${ch.title}`,
-          message: `${target - todayUploads} upload(s) remaining before ${targetTime} (${cd.label}).`,
+          message: `${target - todayUploads} upload(s) remaining before ${targetTime} IST (${cd.label}).`,
           isRead: readAlerts.has(id),
           createdAt: new Date().toISOString(),
           channel: { id: String(ch.id), title: String(ch.title) },

@@ -202,13 +202,22 @@ async function evaluateChannelAlert(
     channel.timezone
   );
 
-  if (countdown.isOverdue) {
+  if (countdown.isPartialDone) {
+    await createDedupedAlert({
+      channelId: channel.id,
+      type: 'WINDOW_PARTIAL',
+      severity: 'INFO',
+      title: `Uploaded in Window: ${channel.title}`,
+      message: `${todayUploads}/${channel.dailyUploadTarget} uploaded in today's 02:00–${channel.targetUploadTime} window. Next window starts at 02:00.`,
+      dedupeKey: `${channel.id}:${todayLocal}:PARTIAL:${todayUploads}`,
+    });
+  } else if (countdown.isOverdue) {
     await createDedupedAlert({
       channelId: channel.id,
       type: 'TARGET_OVERDUE',
       severity: 'CRITICAL',
       title: `Upload Overdue: ${channel.title}`,
-      message: `${todayUploads}/${channel.dailyUploadTarget} uploaded. Target time ${channel.targetUploadTime} has passed (${countdown.label}).`,
+      message: `${todayUploads}/${channel.dailyUploadTarget} uploaded. Window (02:00–${channel.targetUploadTime}) has passed (${countdown.label}).`,
       dedupeKey: `${channel.id}:${todayLocal}:OVERDUE`,
     });
   } else if (countdown.isApproaching) {

@@ -5,6 +5,13 @@ on:
     branches: ['main']
   schedule:
     - cron: '0 */3 * * *'
+    # Extra syncs during & right after the 02:00 AM - 07:00 AM IST USA upload window
+    - cron: '45 20 * * *'  # 02:15 AM IST
+    - cron: '15 21 * * *'  # 02:45 AM IST
+    - cron: '0 22 * * *'   # 03:30 AM IST
+    - cron: '0 23 * * *'   # 04:30 AM IST
+    - cron: '0 1 * * *'    # 06:30 AM IST
+    - cron: '45 1 * * *'   # 07:15 AM IST (post-window final check)
   workflow_dispatch:
 
 permissions:

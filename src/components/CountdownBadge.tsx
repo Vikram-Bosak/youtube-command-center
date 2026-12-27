@@ -38,6 +38,15 @@ export function CountdownBadge({
     );
   }
 
+  if (state.isPartialDone) {
+    return (
+      <span className="inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded-lg bg-tertiary-fixed-dim/10 text-tertiary-fixed-dim border border-tertiary-fixed-dim/30">
+        <CheckCircle2 className="w-3.5 h-3.5" />
+        {state.label}
+      </span>
+    );
+  }
+
   if (state.isOverdue) {
     return (
       <span className="inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded-lg bg-error-container/40 text-error border border-error/40 animate-pulse">
@@ -52,7 +61,9 @@ export function CountdownBadge({
       className={`inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1 rounded-lg border ${
         state.isApproaching
           ? 'bg-amber-500/15 text-amber-300 border-amber-400/40'
-          : 'bg-primary-container/10 text-primary-container border-primary-container/30'
+          : state.isWindowOpen
+          ? 'bg-primary-container/15 text-primary-container border-primary-container/50'
+          : 'bg-surface-container-high text-on-surface-variant border-outline-variant'
       }`}
     >
       <Clock className="w-3.5 h-3.5" />

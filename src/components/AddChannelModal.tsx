@@ -14,7 +14,7 @@ export function AddChannelModal({ open, onClose, onCreated }: AddChannelModalPro
   const [input, setInput] = useState('');
   const [nicheTag, setNicheTag] = useState('Ranking Shorts');
   const [dailyUploadTarget, setDailyUploadTarget] = useState(2);
-  const [targetUploadTime, setTargetUploadTime] = useState('18:00');
+  const [targetUploadTime, setTargetUploadTime] = useState('07:00');
   const [timezone, setTimezone] = useState('Asia/Kolkata');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -438,7 +438,7 @@ async function main() {
       totalViews: currentViews,
       videoCount: meta?.videoCount ?? 0,
       dailyUploadTarget: target,
-      targetUploadTime: item.targetUploadTime || '18:00',
+      targetUploadTime: item.targetUploadTime || '07:00',
       timezone: tz,
       isActive: true,
       syncStatus,

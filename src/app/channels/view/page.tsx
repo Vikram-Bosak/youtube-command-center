@@ -42,7 +42,7 @@ function ChannelControlRoomInner() {
   const id = searchParams.get('id') || '';
   const [channel, setChannel] = useState<ChannelDetail | null>(null);
   const [target, setTarget] = useState(1);
-  const [targetTime, setTargetTime] = useState('18:00');
+  const [targetTime, setTargetTime] = useState('07:00');
   const [nicheTag, setNicheTag] = useState('');
   const [saving, setSaving] = useState(false);
   const [syncing, setSyncing] = useState(false);

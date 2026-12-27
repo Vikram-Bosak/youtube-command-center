@@ -61,6 +61,9 @@ export function formatLocalTime(date: Date | string, timeZone = 'Asia/Kolkata'):
   }
 }
 
+export const UPLOAD_WINDOW_START = '02:00'; // 02:00 AM IST
+export const UPLOAD_WINDOW_END = '07:00'; // 07:00 AM IST
+
 export interface UsaUploadSlot {
   slot: number;
   istTime24: string;
@@ -100,10 +103,10 @@ export const USA_UPLOAD_SLOTS: UsaUploadSlot[] = [
   },
   {
     slot: 5,
-    istTime24: '07:30',
-    istLabel: '07:30 AM IST',
-    estLabel: '09:00 PM EST',
-    note: 'Bonus Slot (Sat AM IST / Fri PM EST)',
+    istTime24: '06:30',
+    istLabel: '06:30 AM IST',
+    estLabel: '08:00 PM EST',
+    note: 'Final USA Slot (within 2–7 AM)',
   },
 ];
 
@@ -153,30 +156,50 @@ export function formatIstAndEstHour(istHour24: number): { ist: string; est: stri
 
 export interface TargetCountdown {
   label: string;
+  status: 'MET' | 'UPCOMING' | 'OPEN' | 'PARTIAL' | 'OVERDUE';
   isOverdue: boolean;
   isApproaching: boolean;
+  isWindowOpen: boolean;
+  isPartialDone: boolean;
   secondsRemaining: number;
 }
 
+function parseTimeToSeconds(hhmm: string, fallbackH: number, fallbackM = 0): number {
+  const parts = (hhmm || '').split(':').map(Number);
+  const h = Number.isFinite(parts[0]) && parts[0] >= 0 && parts[0] < 24 ? parts[0] : fallbackH;
+  const m = Number.isFinite(parts[1]) && parts[1] >= 0 && parts[1] < 60 ? parts[1] : fallbackM;
+  return h * 3600 + m * 60;
+}
+
 /**
- * Computes countdown to today's targetUploadTime (HH:mm) in the channel's timezone.
+ * Computes countdown against the channel's USA upload window (default 02:00–07:00 AM IST).
+ * - Never shows overdue before the window ends (targetUploadTime).
+ * - After the window closes:
+ *   - If target met -> TARGET MET (green)
+ *   - If some videos were uploaded during the window (0 < todayUploads < dailyTarget) -> PARTIAL / NEXT window (amber, not red overdue)
+ *   - If 0 videos were uploaded -> OVERDUE
  */
 export function computeTargetCountdown(
   targetUploadTime: string,
   todayUploads: number,
   dailyTarget: number,
-  timeZone = 'Asia/Kolkata'
+  timeZone = 'Asia/Kolkata',
+  windowStart = UPLOAD_WINDOW_START,
+  nowInput?: Date
 ): TargetCountdown {
   if (todayUploads >= dailyTarget) {
     return {
       label: 'TARGET MET',
+      status: 'MET',
       isOverdue: false,
       isApproaching: false,
+      isWindowOpen: false,
+      isPartialDone: false,
       secondsRemaining: 0,
     };
   }
 
-  const now = new Date();
+  const now = nowInput || new Date();
   const localNowStr = new Intl.DateTimeFormat('en-GB', {
     timeZone,
     hour: '2-digit',
@@ -185,32 +208,75 @@ export function computeTargetCountdown(
     hour12: false,
   }).format(now);
 
-  const [nowH, nowM, nowS] = localNowStr.split(':').map(Number);
-  const [targetH, targetM] = (targetUploadTime || '18:00').split(':').map(Number);
+  const [rawH, rawM, rawS] = localNowStr.split(':').map(Number);
+  const nowH = rawH % 24;
+  const nowSeconds = nowH * 3600 + (rawM || 0) * 60 + (rawS || 0);
 
-  const nowSeconds = nowH * 3600 + nowM * 60 + nowS;
-  const targetSeconds = (targetH || 18) * 3600 + (targetM || 0) * 60;
+  const targetSeconds = parseTimeToSeconds(targetUploadTime || UPLOAD_WINDOW_END, 7, 0);
+  const windowStartSeconds = parseTimeToSeconds(windowStart, 2, 0);
+  const hasValidWindow = targetSeconds > windowStartSeconds;
+
+  // Before the night upload window opens (e.g., 00:00–01:59 AM IST)
+  if (hasValidWindow && nowSeconds < windowStartSeconds) {
+    const untilOpen = windowStartSeconds - nowSeconds;
+    const h = Math.floor(untilOpen / 3600);
+    const m = Math.floor((untilOpen % 3600) / 60);
+    const s = untilOpen % 60;
+    return {
+      label: `OPENS ${windowStart} • ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`,
+      status: 'UPCOMING',
+      isOverdue: false,
+      isApproaching: false,
+      isWindowOpen: false,
+      isPartialDone: false,
+      secondsRemaining: targetSeconds - nowSeconds,
+    };
+  }
+
   const diff = targetSeconds - nowSeconds;
 
+  // After the upload window deadline (e.g., after 07:00 AM IST)
   if (diff <= 0) {
+    if (todayUploads > 0) {
+      const nextStartSec = (86400 - nowSeconds) + (hasValidWindow ? windowStartSeconds : 0);
+      const nh = Math.floor(nextStartSec / 3600);
+      const nm = Math.floor((nextStartSec % 3600) / 60);
+      return {
+        label: `${todayUploads}/${dailyTarget} DONE • NEXT ${String(nh).padStart(2, '0')}h ${String(nm).padStart(2, '0')}m`,
+        status: 'PARTIAL',
+        isOverdue: false,
+        isApproaching: false,
+        isWindowOpen: false,
+        isPartialDone: true,
+        secondsRemaining: nextStartSec,
+      };
+    }
+
     const overdueSec = Math.abs(diff);
     const h = Math.floor(overdueSec / 3600);
     const m = Math.floor((overdueSec % 3600) / 60);
     return {
       label: `OVERDUE +${h}h ${m}m`,
+      status: 'OVERDUE',
       isOverdue: true,
       isApproaching: false,
+      isWindowOpen: false,
+      isPartialDone: false,
       secondsRemaining: diff,
     };
   }
 
+  // Inside the live upload window (e.g., 02:00–07:00 AM IST)
   const h = Math.floor(diff / 3600);
   const m = Math.floor((diff % 3600) / 60);
   const s = diff % 60;
   return {
-    label: `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`,
+    label: `LIVE • ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`,
+    status: 'OPEN',
     isOverdue: false,
-    isApproaching: diff <= 3600, // within 1 hour
+    isApproaching: diff <= 3600, // within 1 hour of closing
+    isWindowOpen: true,
+    isPartialDone: false,
     secondsRemaining: diff,
   };
 }

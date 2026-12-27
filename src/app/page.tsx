@@ -675,7 +675,7 @@ export default function CommandDashboardPage() {
                 USA Target Upload Schedule (5 Daily Slots)
               </h2>
               <p className="text-xs text-on-surface-variant">
-                India (IST) upload windows targeting USA peak evening (EST)
+                Upload Window: 02:00 AM – 07:00 AM IST (USA Peak Evening: 03:30 PM – 08:30 PM EST)
               </p>
             </div>
             <span className="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-primary-container/10 text-primary-container border border-primary-container/30 self-start sm:self-auto">
@@ -762,7 +762,7 @@ export default function CommandDashboardPage() {
                 <div className="text-[11px] text-on-surface-variant pt-1">
                   Last Sync:{' '}
                   {data?.kpis?.lastSyncedAt
-                    ? formatLocalTime(data.kpis.lastSyncedAt)
+                    ? `${formatLocalTime(data.kpis.lastSyncedAt, 'Asia/Kolkata')} IST`
                     : 'Not synced'}
                 </div>
               </div>
@@ -783,7 +783,7 @@ export default function CommandDashboardPage() {
                   Channel Upload Control & Timers
                 </h2>
                 <p className="text-xs text-on-surface-variant">
-                  Click any channel to filter or open its Control Room
+                  USA window: 02:00 AM – 07:00 AM IST • Click any channel to filter or open its Control Room
                 </p>
               </div>
               <Link href="/targets" className="font-mono text-xs text-primary-container hover:underline">

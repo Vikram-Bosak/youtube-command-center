@@ -57,7 +57,7 @@ export default function UploadTargetsPage() {
             Upload Targets & Countdown Timers
           </h1>
           <p className="text-sm text-on-surface-variant mt-1">
-            Set each channel&apos;s daily upload quota and target upload time. Live timers alert you before deadlines.
+            USA upload window: <span className="font-mono text-primary-container">02:00 AM – 07:00 AM IST</span> (03:30 PM – 08:30 PM EST). Channels are never marked overdue inside the active window.
           </p>
         </div>
 
