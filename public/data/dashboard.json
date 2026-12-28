@@ -11,7 +11,7 @@
     "totalDailyTarget": 15,
     "remainingUploads": 15,
     "progressPercent": 0,
-    "lastSyncedAt": "2026-12-28T08:52:44.129Z"
+    "lastSyncedAt": "2026-12-28T10:31:54.119Z"
   },
   "channels": [
     {
@@ -30,7 +30,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-28T08:52:41.907Z",
+      "lastSyncedAt": "2026-12-28T10:31:49.152Z",
       "lastSyncError": null,
       "todayUploads": 0,
       "yesterdayUploads": 3,
@@ -100,7 +100,7 @@
           "likeCount": 0,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 0.43,
+          "outlierScore": 0.42,
           "isOutlier": false
         },
         {
@@ -116,7 +116,7 @@
           "likeCount": 0,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 0.86,
+          "outlierScore": 0.83,
           "isOutlier": false
         },
         {
@@ -132,7 +132,7 @@
           "likeCount": 0,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 0.43,
+          "outlierScore": 0.42,
           "isOutlier": false
         },
         {
@@ -144,11 +144,11 @@
           "publishedAt": "2026-12-24T16:20:48.000Z",
           "uploadDateLocal": "2026-12-24",
           "uploadHourLocal": 21,
-          "viewCount": 2,
+          "viewCount": 3,
           "likeCount": 1,
           "isShort": true,
-          "viewsVelocity3h": 0,
-          "outlierScore": 0.86,
+          "viewsVelocity3h": 1,
+          "outlierScore": 1.25,
           "isOutlier": false
         },
         {
@@ -164,7 +164,7 @@
           "likeCount": 0,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 0.43,
+          "outlierScore": 0.42,
           "isOutlier": false
         },
         {
@@ -180,7 +180,7 @@
           "likeCount": 1,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 1.29,
+          "outlierScore": 1.25,
           "isOutlier": false
         },
         {
@@ -196,7 +196,7 @@
           "likeCount": 0,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 3.43,
+          "outlierScore": 3.33,
           "isOutlier": false
         },
         {
@@ -212,7 +212,7 @@
           "likeCount": 1,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 1.71,
+          "outlierScore": 1.67,
           "isOutlier": false
         },
         {
@@ -228,7 +228,7 @@
           "likeCount": 0,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 0.43,
+          "outlierScore": 0.42,
           "isOutlier": false
         },
         {
@@ -244,7 +244,7 @@
           "likeCount": 1,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 2.57,
+          "outlierScore": 2.5,
           "isOutlier": false
         },
         {
@@ -276,7 +276,7 @@
           "likeCount": 1,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 0.43,
+          "outlierScore": 0.42,
           "isOutlier": false
         },
         {
@@ -292,7 +292,7 @@
           "likeCount": 0,
           "isShort": true,
           "viewsVelocity3h": 0,
-          "outlierScore": 2.14,
+          "outlierScore": 2.08,
           "isOutlier": false
         }
       ]
@@ -313,14 +313,14 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-28T08:52:42.074Z",
+      "lastSyncedAt": "2026-12-28T10:31:49.635Z",
       "lastSyncError": null,
       "todayUploads": 0,
       "yesterdayUploads": 3,
       "subsGainedToday": 9,
       "viewsGainedToday": 61168,
       "streakDays": 0,
-      "avgVideoViews": 29113,
+      "avgVideoViews": 29137,
       "latestVideo": {
         "id": "5_REWvnG-Dc",
         "youtubeVideoId": "5_REWvnG-Dc",
@@ -330,10 +330,10 @@
         "publishedAt": "2026-12-26T22:45:34.000Z",
         "uploadDateLocal": "2026-12-27",
         "uploadHourLocal": 4,
-        "viewCount": 28800,
+        "viewCount": 28807,
         "likeCount": 311,
         "isShort": true,
-        "viewsVelocity3h": 0,
+        "viewsVelocity3h": 7,
         "outlierScore": 0.99,
         "isOutlier": false
       },
@@ -347,10 +347,10 @@
           "publishedAt": "2026-12-26T22:45:34.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 4,
-          "viewCount": 28800,
+          "viewCount": 28807,
           "likeCount": 311,
           "isShort": true,
-          "viewsVelocity3h": 0,
+          "viewsVelocity3h": 7,
           "outlierScore": 0.99,
           "isOutlier": false
         },
@@ -363,10 +363,10 @@
           "publishedAt": "2026-12-26T21:45:27.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 3,
-          "viewCount": 29453,
+          "viewCount": 29464,
           "likeCount": 457,
           "isShort": true,
-          "viewsVelocity3h": 0,
+          "viewsVelocity3h": 11,
           "outlierScore": 1.01,
           "isOutlier": false
         },
@@ -379,10 +379,10 @@
           "publishedAt": "2026-12-26T21:00:30.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 2,
-          "viewCount": 156,
+          "viewCount": 157,
           "likeCount": 1,
           "isShort": true,
-          "viewsVelocity3h": 0,
+          "viewsVelocity3h": 1,
           "outlierScore": 0.01,
           "isOutlier": false
         },
@@ -395,11 +395,11 @@
           "publishedAt": "2026-12-25T16:17:12.000Z",
           "uploadDateLocal": "2026-12-25",
           "uploadHourLocal": 21,
-          "viewCount": 59493,
-          "likeCount": 615,
+          "viewCount": 59641,
+          "likeCount": 617,
           "isShort": true,
-          "viewsVelocity3h": 0,
-          "outlierScore": 2.04,
+          "viewsVelocity3h": 148,
+          "outlierScore": 2.05,
           "isOutlier": true
         },
         {
@@ -411,10 +411,10 @@
           "publishedAt": "2026-12-25T09:50:26.000Z",
           "uploadDateLocal": "2026-12-25",
           "uploadHourLocal": 15,
-          "viewCount": 5545,
+          "viewCount": 5549,
           "likeCount": 25,
           "isShort": true,
-          "viewsVelocity3h": 0,
+          "viewsVelocity3h": 4,
           "outlierScore": 0.19,
           "isOutlier": false
         },
@@ -443,10 +443,10 @@
           "publishedAt": "2026-12-24T13:36:47.000Z",
           "uploadDateLocal": "2026-12-24",
           "uploadHourLocal": 19,
-          "viewCount": 40882,
+          "viewCount": 40898,
           "likeCount": 375,
           "isShort": true,
-          "viewsVelocity3h": 0,
+          "viewsVelocity3h": 16,
           "outlierScore": 1.4,
           "isOutlier": false
         },
@@ -459,10 +459,10 @@
           "publishedAt": "2026-12-24T03:38:04.000Z",
           "uploadDateLocal": "2026-12-24",
           "uploadHourLocal": 9,
-          "viewCount": 40103,
+          "viewCount": 40104,
           "likeCount": 173,
           "isShort": true,
-          "viewsVelocity3h": 0,
+          "viewsVelocity3h": 1,
           "outlierScore": 1.38,
           "isOutlier": false
         }
@@ -484,7 +484,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-28T08:52:42.291Z",
+      "lastSyncedAt": "2026-12-28T10:31:50.164Z",
       "lastSyncError": null,
       "todayUploads": 0,
       "yesterdayUploads": 0,
@@ -517,8 +517,8 @@
           "publishedAt": "2026-12-27T20:58:22.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 2,
-          "viewCount": 82888,
-          "likeCount": 643,
+          "viewCount": 95118,
+          "likeCount": 722,
           "isShort": true
         },
         {
@@ -530,8 +530,8 @@
           "publishedAt": "2026-12-26T22:24:29.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 3,
-          "viewCount": 131591,
-          "likeCount": 1139,
+          "viewCount": 132950,
+          "likeCount": 1150,
           "isShort": true
         },
         {
@@ -543,8 +543,8 @@
           "publishedAt": "2026-12-26T02:00:05.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 7,
-          "viewCount": 53043,
-          "likeCount": 544,
+          "viewCount": 53401,
+          "likeCount": 550,
           "isShort": true
         },
         {
@@ -556,8 +556,8 @@
           "publishedAt": "2026-12-25T21:39:29.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 3,
-          "viewCount": 25348,
-          "likeCount": 237,
+          "viewCount": 25618,
+          "likeCount": 241,
           "isShort": true
         },
         {
@@ -569,8 +569,8 @@
           "publishedAt": "2026-12-24T20:38:30.000Z",
           "uploadDateLocal": "2026-12-25",
           "uploadHourLocal": 2,
-          "viewCount": 95022,
-          "likeCount": 1008,
+          "viewCount": 96286,
+          "likeCount": 1014,
           "isShort": true
         },
         {
@@ -582,12 +582,12 @@
           "publishedAt": "2026-12-23T23:35:20.000Z",
           "uploadDateLocal": "2026-12-24",
           "uploadHourLocal": 5,
-          "viewCount": 390058,
-          "likeCount": 2256,
+          "viewCount": 398857,
+          "likeCount": 2295,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T08:52:42.641Z"
+      "lastSyncedAt": "2026-12-28T10:31:50.941Z"
     },
     {
       "id": "UC3Q8cQ3oCGIqb0LDnTgdHoQ",
@@ -609,7 +609,7 @@
           "publishedAt": "2026-08-24T21:37:12.000Z",
           "uploadDateLocal": "2026-08-25",
           "uploadHourLocal": 3,
-          "viewCount": 322373,
+          "viewCount": 322376,
           "likeCount": 3326,
           "isShort": true
         },
@@ -622,7 +622,7 @@
           "publishedAt": "2026-08-23T18:51:55.000Z",
           "uploadDateLocal": "2026-08-24",
           "uploadHourLocal": 0,
-          "viewCount": 44782,
+          "viewCount": 44783,
           "likeCount": 0,
           "isShort": true
         },
@@ -635,7 +635,7 @@
           "publishedAt": "2026-08-22T19:08:41.000Z",
           "uploadDateLocal": "2026-08-23",
           "uploadHourLocal": 0,
-          "viewCount": 44399,
+          "viewCount": 44402,
           "likeCount": 1987,
           "isShort": true
         },
@@ -648,7 +648,7 @@
           "publishedAt": "2026-08-21T21:00:15.000Z",
           "uploadDateLocal": "2026-08-22",
           "uploadHourLocal": 2,
-          "viewCount": 301379,
+          "viewCount": 301381,
           "likeCount": 4129,
           "isShort": true
         },
@@ -674,12 +674,12 @@
           "publishedAt": "2026-08-19T19:39:21.000Z",
           "uploadDateLocal": "2026-08-20",
           "uploadHourLocal": 1,
-          "viewCount": 246864,
+          "viewCount": 246862,
           "likeCount": 7837,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T08:52:42.907Z"
+      "lastSyncedAt": "2026-12-28T10:31:51.525Z"
     },
     {
       "id": "UCyP1Jqi_XBqHYUfOmaI14jw",
@@ -701,8 +701,8 @@
           "publishedAt": "2026-12-27T03:07:57.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 8,
-          "viewCount": 2531,
-          "likeCount": 75,
+          "viewCount": 2610,
+          "likeCount": 79,
           "isShort": true
         },
         {
@@ -714,7 +714,7 @@
           "publishedAt": "2026-12-26T02:32:56.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 8,
-          "viewCount": 1493,
+          "viewCount": 1504,
           "likeCount": 26,
           "isShort": true
         },
@@ -740,7 +740,7 @@
           "publishedAt": "2026-12-21T23:43:52.000Z",
           "uploadDateLocal": "2026-12-22",
           "uploadHourLocal": 5,
-          "viewCount": 5320,
+          "viewCount": 5322,
           "likeCount": 100,
           "isShort": true
         },
@@ -753,7 +753,7 @@
           "publishedAt": "2026-12-20T19:25:59.000Z",
           "uploadDateLocal": "2026-12-21",
           "uploadHourLocal": 0,
-          "viewCount": 12675,
+          "viewCount": 12676,
           "likeCount": 140,
           "isShort": true
         },
@@ -771,7 +771,7 @@
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T08:52:43.092Z"
+      "lastSyncedAt": "2026-12-28T10:31:52.114Z"
     },
     {
       "id": "UCs3WjlPBcUb0MFDLXmNKX7A",
@@ -793,7 +793,7 @@
           "publishedAt": "2026-12-27T22:00:39.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 3,
-          "viewCount": 2840,
+          "viewCount": 2964,
           "likeCount": 0,
           "isShort": true
         },
@@ -806,7 +806,7 @@
           "publishedAt": "2026-12-27T20:00:38.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 1,
-          "viewCount": 5536,
+          "viewCount": 5672,
           "likeCount": 0,
           "isShort": true
         },
@@ -819,7 +819,7 @@
           "publishedAt": "2026-12-27T18:00:21.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 23,
-          "viewCount": 23325,
+          "viewCount": 24549,
           "likeCount": 0,
           "isShort": true
         },
@@ -832,7 +832,7 @@
           "publishedAt": "2026-12-27T16:00:35.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 21,
-          "viewCount": 24251,
+          "viewCount": 24853,
           "likeCount": 0,
           "isShort": true
         },
@@ -845,7 +845,7 @@
           "publishedAt": "2026-12-27T14:00:11.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 19,
-          "viewCount": 113185,
+          "viewCount": 123471,
           "likeCount": 0,
           "isShort": true
         },
@@ -858,12 +858,12 @@
           "publishedAt": "2026-12-26T22:00:11.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 3,
-          "viewCount": 6653,
+          "viewCount": 6660,
           "likeCount": 0,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T08:52:43.394Z"
+      "lastSyncedAt": "2026-12-28T10:31:52.567Z"
     },
     {
       "id": "UCA1eKcNc14rzY2yv6nWfEUw",
@@ -885,8 +885,8 @@
           "publishedAt": "2026-12-27T17:07:30.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 22,
-          "viewCount": 37014,
-          "likeCount": 2523,
+          "viewCount": 40804,
+          "likeCount": 2778,
           "isShort": true
         },
         {
@@ -898,8 +898,8 @@
           "publishedAt": "2026-12-26T22:30:54.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 4,
-          "viewCount": 73235,
-          "likeCount": 1592,
+          "viewCount": 76903,
+          "likeCount": 1655,
           "isShort": false
         },
         {
@@ -911,8 +911,8 @@
           "publishedAt": "2026-12-26T15:37:07.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 21,
-          "viewCount": 172298,
-          "likeCount": 10354,
+          "viewCount": 175094,
+          "likeCount": 10495,
           "isShort": true
         },
         {
@@ -924,8 +924,8 @@
           "publishedAt": "2026-12-25T21:05:17.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 2,
-          "viewCount": 91424,
-          "likeCount": 5228,
+          "viewCount": 92395,
+          "likeCount": 5266,
           "isShort": true
         },
         {
@@ -937,8 +937,8 @@
           "publishedAt": "2026-12-25T15:17:55.000Z",
           "uploadDateLocal": "2026-12-25",
           "uploadHourLocal": 20,
-          "viewCount": 242831,
-          "likeCount": 12312,
+          "viewCount": 245165,
+          "likeCount": 12395,
           "isShort": true
         },
         {
@@ -950,12 +950,12 @@
           "publishedAt": "2026-12-23T16:40:29.000Z",
           "uploadDateLocal": "2026-12-23",
           "uploadHourLocal": 22,
-          "viewCount": 203753,
-          "likeCount": 9181,
+          "viewCount": 204865,
+          "likeCount": 9203,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T08:52:43.652Z"
+      "lastSyncedAt": "2026-12-28T10:31:53.092Z"
     },
     {
       "id": "UCrVKjyaxfIOps6f1xV5D1nQ",
@@ -977,8 +977,8 @@
           "publishedAt": "2026-12-26T18:00:27.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 23,
-          "viewCount": 45095,
-          "likeCount": 695,
+          "viewCount": 45355,
+          "likeCount": 708,
           "isShort": true
         },
         {
@@ -990,8 +990,8 @@
           "publishedAt": "2026-12-25T07:31:32.000Z",
           "uploadDateLocal": "2026-12-25",
           "uploadHourLocal": 13,
-          "viewCount": 75837,
-          "likeCount": 972,
+          "viewCount": 76735,
+          "likeCount": 981,
           "isShort": true
         },
         {
@@ -1003,8 +1003,8 @@
           "publishedAt": "2026-12-22T16:30:32.000Z",
           "uploadDateLocal": "2026-12-22",
           "uploadHourLocal": 22,
-          "viewCount": 329713,
-          "likeCount": 3968,
+          "viewCount": 332318,
+          "likeCount": 4019,
           "isShort": true
         },
         {
@@ -1016,8 +1016,8 @@
           "publishedAt": "2026-12-19T15:58:04.000Z",
           "uploadDateLocal": "2026-12-19",
           "uploadHourLocal": 21,
-          "viewCount": 241898,
-          "likeCount": 2543,
+          "viewCount": 242101,
+          "likeCount": 2548,
           "isShort": true
         },
         {
@@ -1029,8 +1029,8 @@
           "publishedAt": "2026-12-15T07:57:38.000Z",
           "uploadDateLocal": "2026-12-15",
           "uploadHourLocal": 13,
-          "viewCount": 547383,
-          "likeCount": 5404,
+          "viewCount": 548073,
+          "likeCount": 5410,
           "isShort": true
         },
         {
@@ -1042,12 +1042,12 @@
           "publishedAt": "2026-12-12T13:40:37.000Z",
           "uploadDateLocal": "2026-12-12",
           "uploadHourLocal": 19,
-          "viewCount": 166834,
-          "likeCount": 2381,
+          "viewCount": 166893,
+          "likeCount": 2383,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T08:52:43.917Z"
+      "lastSyncedAt": "2026-12-28T10:31:53.572Z"
     },
     {
       "id": "UCoUDBpfO9OdQA6GaFq2ozfw",
@@ -1069,7 +1069,7 @@
           "publishedAt": "2026-12-28T02:44:52.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 8,
-          "viewCount": 2018,
+          "viewCount": 2498,
           "likeCount": 32,
           "isShort": true
         },
@@ -1082,8 +1082,8 @@
           "publishedAt": "2026-12-27T21:00:27.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 2,
-          "viewCount": 2893,
-          "likeCount": 34,
+          "viewCount": 3166,
+          "likeCount": 36,
           "isShort": true
         },
         {
@@ -1095,8 +1095,8 @@
           "publishedAt": "2026-12-27T18:18:46.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 23,
-          "viewCount": 5353,
-          "likeCount": 83,
+          "viewCount": 5509,
+          "likeCount": 86,
           "isShort": true
         },
         {
@@ -1108,7 +1108,7 @@
           "publishedAt": "2026-12-27T15:49:45.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 21,
-          "viewCount": 7341,
+          "viewCount": 7548,
           "likeCount": 137,
           "isShort": true
         },
@@ -1121,8 +1121,8 @@
           "publishedAt": "2026-12-27T12:00:02.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 17,
-          "viewCount": 4015,
-          "likeCount": 96,
+          "viewCount": 4117,
+          "likeCount": 98,
           "isShort": true
         },
         {
@@ -1139,7 +1139,7 @@
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T08:52:44.127Z"
+      "lastSyncedAt": "2026-12-28T10:31:54.117Z"
     }
   ],
   "bestUploadHours": [
@@ -1153,7 +1153,7 @@
       "hour": 19,
       "label": "19:00 IST",
       "uploads": 2,
-      "avgViews": 20444
+      "avgViews": 20452
     },
     {
       "hour": 9,
@@ -1165,25 +1165,25 @@
       "hour": 21,
       "label": "21:00 IST",
       "uploads": 3,
-      "avgViews": 19832
+      "avgViews": 19882
     },
     {
       "hour": 3,
       "label": "03:00 IST",
       "uploads": 2,
-      "avgViews": 14727
+      "avgViews": 14732
     },
     {
       "hour": 4,
       "label": "04:00 IST",
       "uploads": 2,
-      "avgViews": 14400
+      "avgViews": 14404
     },
     {
       "hour": 15,
       "label": "15:00 IST",
       "uploads": 2,
-      "avgViews": 2773
+      "avgViews": 2775
     },
     {
       "hour": 2,
@@ -1239,13 +1239,13 @@
       "date": "2026-12-24",
       "day": "THU",
       "uploads": 5,
-      "views": 109463
+      "views": 109481
     },
     {
       "date": "2026-12-25",
       "day": "FRI",
       "uploads": 4,
-      "views": 65041
+      "views": 65193
     },
     {
       "date": "2026-12-26",
@@ -1257,7 +1257,7 @@
       "date": "2026-12-27",
       "day": "SUN",
       "uploads": 6,
-      "views": 58410
+      "views": 58429
     },
     {
       "date": "2026-12-28",
@@ -1778,10 +1778,10 @@
       "publishedAt": "2026-12-26T22:45:34.000Z",
       "uploadDateLocal": "2026-12-27",
       "uploadHourLocal": 4,
-      "viewCount": 28800,
+      "viewCount": 28807,
       "likeCount": 311,
       "isShort": true,
-      "viewsVelocity3h": 0,
+      "viewsVelocity3h": 7,
       "outlierScore": 0.99,
       "isOutlier": false,
       "channel": {
@@ -1802,10 +1802,10 @@
       "publishedAt": "2026-12-26T21:45:27.000Z",
       "uploadDateLocal": "2026-12-27",
       "uploadHourLocal": 3,
-      "viewCount": 29453,
+      "viewCount": 29464,
       "likeCount": 457,
       "isShort": true,
-      "viewsVelocity3h": 0,
+      "viewsVelocity3h": 11,
       "outlierScore": 1.01,
       "isOutlier": false,
       "channel": {
@@ -1850,10 +1850,10 @@
       "publishedAt": "2026-12-26T21:00:30.000Z",
       "uploadDateLocal": "2026-12-27",
       "uploadHourLocal": 2,
-      "viewCount": 156,
+      "viewCount": 157,
       "likeCount": 1,
       "isShort": true,
-      "viewsVelocity3h": 0,
+      "viewsVelocity3h": 1,
       "outlierScore": 0.01,
       "isOutlier": false,
       "channel": {
@@ -1878,7 +1878,7 @@
       "likeCount": 0,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 0.43,
+      "outlierScore": 0.42,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -1902,7 +1902,7 @@
       "likeCount": 0,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 0.86,
+      "outlierScore": 0.83,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -1922,11 +1922,11 @@
       "publishedAt": "2026-12-25T16:17:12.000Z",
       "uploadDateLocal": "2026-12-25",
       "uploadHourLocal": 21,
-      "viewCount": 59493,
-      "likeCount": 615,
+      "viewCount": 59641,
+      "likeCount": 617,
       "isShort": true,
-      "viewsVelocity3h": 0,
-      "outlierScore": 2.04,
+      "viewsVelocity3h": 148,
+      "outlierScore": 2.05,
       "isOutlier": true,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
@@ -1950,7 +1950,7 @@
       "likeCount": 0,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 0.43,
+      "outlierScore": 0.42,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -1970,10 +1970,10 @@
       "publishedAt": "2026-12-25T09:50:26.000Z",
       "uploadDateLocal": "2026-12-25",
       "uploadHourLocal": 15,
-      "viewCount": 5545,
+      "viewCount": 5549,
       "likeCount": 25,
       "isShort": true,
-      "viewsVelocity3h": 0,
+      "viewsVelocity3h": 4,
       "outlierScore": 0.19,
       "isOutlier": false,
       "channel": {
@@ -2018,11 +2018,11 @@
       "publishedAt": "2026-12-24T16:20:48.000Z",
       "uploadDateLocal": "2026-12-24",
       "uploadHourLocal": 21,
-      "viewCount": 2,
+      "viewCount": 3,
       "likeCount": 1,
       "isShort": true,
-      "viewsVelocity3h": 0,
-      "outlierScore": 0.86,
+      "viewsVelocity3h": 1,
+      "outlierScore": 1.25,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -2042,10 +2042,10 @@
       "publishedAt": "2026-12-24T13:36:47.000Z",
       "uploadDateLocal": "2026-12-24",
       "uploadHourLocal": 19,
-      "viewCount": 40882,
+      "viewCount": 40898,
       "likeCount": 375,
       "isShort": true,
-      "viewsVelocity3h": 0,
+      "viewsVelocity3h": 16,
       "outlierScore": 1.4,
       "isOutlier": false,
       "channel": {
@@ -2070,7 +2070,7 @@
       "likeCount": 0,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 0.43,
+      "outlierScore": 0.42,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -2090,10 +2090,10 @@
       "publishedAt": "2026-12-24T03:38:04.000Z",
       "uploadDateLocal": "2026-12-24",
       "uploadHourLocal": 9,
-      "viewCount": 40103,
+      "viewCount": 40104,
       "likeCount": 173,
       "isShort": true,
-      "viewsVelocity3h": 0,
+      "viewsVelocity3h": 1,
       "outlierScore": 1.38,
       "isOutlier": false,
       "channel": {
@@ -2118,7 +2118,7 @@
       "likeCount": 1,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 1.29,
+      "outlierScore": 1.25,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -2142,7 +2142,7 @@
       "likeCount": 0,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 3.43,
+      "outlierScore": 3.33,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -2166,7 +2166,7 @@
       "likeCount": 1,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 1.71,
+      "outlierScore": 1.67,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -2190,7 +2190,7 @@
       "likeCount": 0,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 0.43,
+      "outlierScore": 0.42,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -2214,7 +2214,7 @@
       "likeCount": 1,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 2.57,
+      "outlierScore": 2.5,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -2262,7 +2262,7 @@
       "likeCount": 1,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 0.43,
+      "outlierScore": 0.42,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
@@ -2286,7 +2286,7 @@
       "likeCount": 0,
       "isShort": true,
       "viewsVelocity3h": 0,
-      "outlierScore": 2.14,
+      "outlierScore": 2.08,
       "isOutlier": false,
       "channel": {
         "id": "UCnYq4lOL8_7djJC_Q87hwAg",
