@@ -1,17 +1,17 @@
 {
   "kpis": {
     "totalChannels": 3,
-    "totalSubscribers": 228,
-    "totalViews": 413635,
-    "totalTrackedVideos": 25,
-    "totalTodayUploads": 3,
+    "totalSubscribers": 229,
+    "totalViews": 417105,
+    "totalTrackedVideos": 26,
+    "totalTodayUploads": 4,
     "totalYesterdayUploads": 0,
     "totalSubsGainedToday": -1,
-    "totalViewsGainedToday": 5858,
+    "totalViewsGainedToday": 9328,
     "totalDailyTarget": 15,
-    "remainingUploads": 12,
-    "progressPercent": 20,
-    "lastSyncedAt": "2026-12-28T21:45:55.925Z"
+    "remainingUploads": 11,
+    "progressPercent": 27,
+    "lastSyncedAt": "2026-12-29T03:15:50.291Z"
   },
   "channels": [
     {
@@ -30,7 +30,7 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-28T21:45:50.560Z",
+      "lastSyncedAt": "2026-12-29T03:15:36.859Z",
       "lastSyncError": null,
       "todayUploads": 1,
       "yesterdayUploads": 0,
@@ -306,31 +306,31 @@
       "nicheTag": "Ranking Shorts",
       "subscriberCount": 111,
       "subscriberText": "111 subscribers",
-      "totalViews": 233269,
-      "videoCount": 9,
+      "totalViews": 236739,
+      "videoCount": 10,
       "dailyUploadTarget": 5,
       "targetUploadTime": "07:00",
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-28T21:45:51.158Z",
+      "lastSyncedAt": "2026-12-29T03:15:37.217Z",
       "lastSyncError": null,
-      "todayUploads": 1,
+      "todayUploads": 2,
       "yesterdayUploads": 0,
       "subsGainedToday": -1,
-      "viewsGainedToday": 5857,
+      "viewsGainedToday": 9327,
       "streakDays": 0,
-      "avgVideoViews": 26296,
+      "avgVideoViews": 23776,
       "latestVideo": {
-        "id": "rsPhCm4B3x8",
-        "youtubeVideoId": "rsPhCm4B3x8",
-        "title": "When Trampoline Jumps Go WRONG! 😭 #usa",
-        "url": "https://www.youtube.com/shorts/rsPhCm4B3x8",
-        "thumbnailUrl": "https://i3.ytimg.com/vi/rsPhCm4B3x8/hqdefault.jpg",
-        "publishedAt": "2026-12-28T20:45:14.000Z",
+        "id": "ReX8ppIOwg8",
+        "youtubeVideoId": "ReX8ppIOwg8",
+        "title": "Instant Regret After This Prank! 💀 #usa",
+        "url": "https://www.youtube.com/shorts/ReX8ppIOwg8",
+        "thumbnailUrl": "https://i3.ytimg.com/vi/ReX8ppIOwg8/hqdefault.jpg",
+        "publishedAt": "2026-12-28T22:00:32.000Z",
         "uploadDateLocal": "2026-12-29",
-        "uploadHourLocal": 2,
-        "viewCount": 1,
+        "uploadHourLocal": 3,
+        "viewCount": 2,
         "likeCount": 0,
         "isShort": true,
         "viewsVelocity3h": 0,
@@ -338,6 +338,22 @@
         "isOutlier": false
       },
       "videos": [
+        {
+          "id": "ReX8ppIOwg8",
+          "youtubeVideoId": "ReX8ppIOwg8",
+          "title": "Instant Regret After This Prank! 💀 #usa",
+          "url": "https://www.youtube.com/shorts/ReX8ppIOwg8",
+          "thumbnailUrl": "https://i3.ytimg.com/vi/ReX8ppIOwg8/hqdefault.jpg",
+          "publishedAt": "2026-12-28T22:00:32.000Z",
+          "uploadDateLocal": "2026-12-29",
+          "uploadHourLocal": 3,
+          "viewCount": 2,
+          "likeCount": 0,
+          "isShort": true,
+          "viewsVelocity3h": 0,
+          "outlierScore": 0,
+          "isOutlier": false
+        },
         {
           "id": "rsPhCm4B3x8",
           "youtubeVideoId": "rsPhCm4B3x8",
@@ -347,11 +363,11 @@
           "publishedAt": "2026-12-28T20:45:14.000Z",
           "uploadDateLocal": "2026-12-29",
           "uploadHourLocal": 2,
-          "viewCount": 1,
-          "likeCount": 0,
+          "viewCount": 997,
+          "likeCount": 4,
           "isShort": true,
-          "viewsVelocity3h": 0,
-          "outlierScore": 0,
+          "viewsVelocity3h": 996,
+          "outlierScore": 0.04,
           "isOutlier": false
         },
         {
@@ -363,11 +379,11 @@
           "publishedAt": "2026-12-26T22:45:34.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 4,
-          "viewCount": 29210,
+          "viewCount": 29264,
           "likeCount": 312,
           "isShort": true,
-          "viewsVelocity3h": 351,
-          "outlierScore": 1.11,
+          "viewsVelocity3h": 54,
+          "outlierScore": 1.23,
           "isOutlier": false
         },
         {
@@ -379,11 +395,11 @@
           "publishedAt": "2026-12-26T21:45:27.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 3,
-          "viewCount": 29926,
+          "viewCount": 29939,
           "likeCount": 458,
           "isShort": true,
-          "viewsVelocity3h": 451,
-          "outlierScore": 1.14,
+          "viewsVelocity3h": 13,
+          "outlierScore": 1.26,
           "isOutlier": false
         },
         {
@@ -398,7 +414,7 @@
           "viewCount": 1189,
           "likeCount": 7,
           "isShort": true,
-          "viewsVelocity3h": 1032,
+          "viewsVelocity3h": 0,
           "outlierScore": 0.05,
           "isOutlier": false
         },
@@ -411,11 +427,11 @@
           "publishedAt": "2026-12-25T16:17:12.000Z",
           "uploadDateLocal": "2026-12-25",
           "uploadHourLocal": 21,
-          "viewCount": 60767,
+          "viewCount": 60803,
           "likeCount": 619,
           "isShort": true,
-          "viewsVelocity3h": 599,
-          "outlierScore": 2.31,
+          "viewsVelocity3h": 36,
+          "outlierScore": 2.56,
           "isOutlier": true
         },
         {
@@ -430,8 +446,8 @@
           "viewCount": 5559,
           "likeCount": 25,
           "isShort": true,
-          "viewsVelocity3h": 5,
-          "outlierScore": 0.21,
+          "viewsVelocity3h": 0,
+          "outlierScore": 0.23,
           "isOutlier": false
         },
         {
@@ -446,8 +462,8 @@
           "viewCount": 28483,
           "likeCount": 131,
           "isShort": true,
-          "viewsVelocity3h": 3,
-          "outlierScore": 1.08,
+          "viewsVelocity3h": 0,
+          "outlierScore": 1.2,
           "isOutlier": false
         },
         {
@@ -459,11 +475,11 @@
           "publishedAt": "2026-12-24T13:36:47.000Z",
           "uploadDateLocal": "2026-12-24",
           "uploadHourLocal": 19,
-          "viewCount": 41399,
-          "likeCount": 381,
+          "viewCount": 41397,
+          "likeCount": 380,
           "isShort": true,
-          "viewsVelocity3h": 358,
-          "outlierScore": 1.57,
+          "viewsVelocity3h": 0,
+          "outlierScore": 1.74,
           "isOutlier": false
         },
         {
@@ -475,11 +491,11 @@
           "publishedAt": "2026-12-24T03:38:04.000Z",
           "uploadDateLocal": "2026-12-24",
           "uploadHourLocal": 9,
-          "viewCount": 40126,
+          "viewCount": 40128,
           "likeCount": 173,
           "isShort": true,
-          "viewsVelocity3h": 3,
-          "outlierScore": 1.53,
+          "viewsVelocity3h": 2,
+          "outlierScore": 1.69,
           "isOutlier": false
         }
       ]
@@ -491,8 +507,8 @@
       "title": "isospeed shorts ",
       "avatarUrl": "https://yt3.googleusercontent.com/JJfIwyHxt1jlHWIJHRmhcXTgY1pRh9mIpFIJVxDkQCT79qRk40JoZIC8ZbImFwclOiE7lxxvRg=s900-c-k-c0x00ffffff-no-rj",
       "nicheTag": "IShowSpeed",
-      "subscriberCount": null,
-      "subscriberText": null,
+      "subscriberCount": 1,
+      "subscriberText": "1 subscriber",
       "totalViews": null,
       "videoCount": 1,
       "dailyUploadTarget": 5,
@@ -500,14 +516,14 @@
       "timezone": "Asia/Kolkata",
       "isActive": true,
       "syncStatus": "LIVE_SYNC",
-      "lastSyncedAt": "2026-12-28T21:45:51.628Z",
+      "lastSyncedAt": "2026-12-29T03:15:37.489Z",
       "lastSyncError": null,
       "todayUploads": 1,
       "yesterdayUploads": 0,
       "subsGainedToday": 0,
       "viewsGainedToday": 0,
       "streakDays": 0,
-      "avgVideoViews": 213,
+      "avgVideoViews": 1703,
       "latestVideo": {
         "id": "K8jzWUYANbM",
         "youtubeVideoId": "K8jzWUYANbM",
@@ -517,10 +533,10 @@
         "publishedAt": "2026-12-28T21:00:18.000Z",
         "uploadDateLocal": "2026-12-29",
         "uploadHourLocal": 2,
-        "viewCount": 213,
-        "likeCount": 7,
+        "viewCount": 1703,
+        "likeCount": 49,
         "isShort": true,
-        "viewsVelocity3h": 0,
+        "viewsVelocity3h": 1490,
         "outlierScore": 1,
         "isOutlier": false
       },
@@ -534,10 +550,10 @@
           "publishedAt": "2026-12-28T21:00:18.000Z",
           "uploadDateLocal": "2026-12-29",
           "uploadHourLocal": 2,
-          "viewCount": 213,
-          "likeCount": 7,
+          "viewCount": 1703,
+          "likeCount": 49,
           "isShort": true,
-          "viewsVelocity3h": 0,
+          "viewsVelocity3h": 1490,
           "outlierScore": 1,
           "isOutlier": false
         }
@@ -553,20 +569,20 @@
       "avatarUrl": "https://yt3.googleusercontent.com/_StqXAx9plo504I-2RM2PujIHKVrnJm-W_rXWiaMGLjNQJc3bhtfHAncL6RYC8Ti_cPixleO=s900-c-k-c0x00ffffff-no-rj",
       "nicheTag": "Competitor • Ranking Shorts",
       "subscriberCount": 3160000,
-      "totalViews": 7962102098,
-      "todayUploads": 1,
+      "totalViews": 7963930332,
+      "todayUploads": 2,
       "latestVideos": [
         {
           "id": "8AiUyHpEzlc",
           "youtubeVideoId": "8AiUyHpEzlc",
           "title": "Ranking Funniest Cat Prank Moments",
           "url": "https://www.youtube.com/shorts/8AiUyHpEzlc",
-          "thumbnailUrl": "https://i1.ytimg.com/vi/8AiUyHpEzlc/hqdefault.jpg",
-          "publishedAt": "2026-12-28T21:43:08.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/8AiUyHpEzlc/hqdefault.jpg",
+          "publishedAt": "2026-12-29T03:15:40.472Z",
           "uploadDateLocal": "2026-12-29",
-          "uploadHourLocal": 3,
-          "viewCount": 8,
-          "likeCount": 2,
+          "uploadHourLocal": 8,
+          "viewCount": 8700,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -574,12 +590,12 @@
           "youtubeVideoId": "Kioj0RsspKY",
           "title": "Ranking Funniest Spider Moments",
           "url": "https://www.youtube.com/shorts/Kioj0RsspKY",
-          "thumbnailUrl": "https://i4.ytimg.com/vi/Kioj0RsspKY/hqdefault.jpg",
-          "publishedAt": "2026-12-27T20:58:22.000Z",
-          "uploadDateLocal": "2026-12-28",
-          "uploadHourLocal": 2,
-          "viewCount": 216858,
-          "likeCount": 1344,
+          "thumbnailUrl": "https://i.ytimg.com/vi/Kioj0RsspKY/hqdefault.jpg",
+          "publishedAt": "2026-12-29T03:15:40.472Z",
+          "uploadDateLocal": "2026-12-29",
+          "uploadHourLocal": 8,
+          "viewCount": 267000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -587,12 +603,12 @@
           "youtubeVideoId": "byDzSwhivUU",
           "title": "Ranking Best Tiktok Filter Moments",
           "url": "https://www.youtube.com/shorts/byDzSwhivUU",
-          "thumbnailUrl": "https://i3.ytimg.com/vi/byDzSwhivUU/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/byDzSwhivUU/hqdefault.jpg",
           "publishedAt": "2026-12-26T22:24:29.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 3,
-          "viewCount": 141758,
-          "likeCount": 1225,
+          "viewCount": 149000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -600,12 +616,12 @@
           "youtubeVideoId": "YxU-963on0Y",
           "title": "Ranking Best Bird Call Moments",
           "url": "https://www.youtube.com/shorts/YxU-963on0Y",
-          "thumbnailUrl": "https://i2.ytimg.com/vi/YxU-963on0Y/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/YxU-963on0Y/hqdefault.jpg",
           "publishedAt": "2026-12-26T02:00:05.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 7,
-          "viewCount": 55564,
-          "likeCount": 576,
+          "viewCount": 56000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -613,12 +629,12 @@
           "youtubeVideoId": "PcyblBRqX6Q",
           "title": "Ranking The Best Christmas Party Game Moments 🎅✨",
           "url": "https://www.youtube.com/shorts/PcyblBRqX6Q",
-          "thumbnailUrl": "https://i1.ytimg.com/vi/PcyblBRqX6Q/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/PcyblBRqX6Q/hqdefault.jpg",
           "publishedAt": "2026-12-25T21:39:29.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 3,
-          "viewCount": 27741,
-          "likeCount": 265,
+          "viewCount": 29000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -626,16 +642,16 @@
           "youtubeVideoId": "nUtBJMzTsIg",
           "title": "Ranking Weird Bird Sounds",
           "url": "https://www.youtube.com/shorts/nUtBJMzTsIg",
-          "thumbnailUrl": "https://i3.ytimg.com/vi/nUtBJMzTsIg/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/nUtBJMzTsIg/hqdefault.jpg",
           "publishedAt": "2026-12-24T20:38:30.000Z",
           "uploadDateLocal": "2026-12-25",
           "uploadHourLocal": 2,
-          "viewCount": 103640,
-          "likeCount": 1061,
+          "viewCount": 104000,
+          "likeCount": 0,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T21:45:52.455Z"
+      "lastSyncedAt": "2026-12-29T03:15:40.907Z"
     },
     {
       "id": "UC3Q8cQ3oCGIqb0LDnTgdHoQ",
@@ -645,7 +661,7 @@
       "avatarUrl": "https://yt3.googleusercontent.com/Zslv-1emi9iaTeE_9UltASVomLBCk0LkVa4fi8PFu4X1x47jB9s-mCeR6ax55NUULjf2BSh2=s900-c-k-c0x00ffffff-no-rj",
       "nicheTag": "Competitor • Ranking Shorts",
       "subscriberCount": 1680000,
-      "totalViews": 214182925,
+      "totalViews": 214183881,
       "todayUploads": 0,
       "latestVideos": [
         {
@@ -657,7 +673,7 @@
           "publishedAt": "2026-08-24T21:37:12.000Z",
           "uploadDateLocal": "2026-08-25",
           "uploadHourLocal": 3,
-          "viewCount": 322382,
+          "viewCount": 322392,
           "likeCount": 3326,
           "isShort": true
         },
@@ -670,7 +686,7 @@
           "publishedAt": "2026-08-23T18:51:55.000Z",
           "uploadDateLocal": "2026-08-24",
           "uploadHourLocal": 0,
-          "viewCount": 44795,
+          "viewCount": 44811,
           "likeCount": 0,
           "isShort": true
         },
@@ -683,7 +699,7 @@
           "publishedAt": "2026-08-22T19:08:41.000Z",
           "uploadDateLocal": "2026-08-23",
           "uploadHourLocal": 0,
-          "viewCount": 44409,
+          "viewCount": 44420,
           "likeCount": 1987,
           "isShort": true
         },
@@ -696,7 +712,7 @@
           "publishedAt": "2026-08-21T21:00:15.000Z",
           "uploadDateLocal": "2026-08-22",
           "uploadHourLocal": 2,
-          "viewCount": 301380,
+          "viewCount": 301387,
           "likeCount": 4129,
           "isShort": true
         },
@@ -722,12 +738,12 @@
           "publishedAt": "2026-08-19T19:39:21.000Z",
           "uploadDateLocal": "2026-08-20",
           "uploadHourLocal": 1,
-          "viewCount": 246866,
+          "viewCount": 246868,
           "likeCount": 7837,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T21:45:53.066Z"
+      "lastSyncedAt": "2026-12-29T03:15:41.266Z"
     },
     {
       "id": "UCyP1Jqi_XBqHYUfOmaI14jw",
@@ -749,8 +765,8 @@
           "publishedAt": "2026-12-27T03:07:57.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 8,
-          "viewCount": 2862,
-          "likeCount": 88,
+          "viewCount": 2909,
+          "likeCount": 90,
           "isShort": true
         },
         {
@@ -762,7 +778,7 @@
           "publishedAt": "2026-12-26T02:32:56.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 8,
-          "viewCount": 1523,
+          "viewCount": 1535,
           "likeCount": 26,
           "isShort": true
         },
@@ -775,7 +791,7 @@
           "publishedAt": "2026-12-23T01:27:53.000Z",
           "uploadDateLocal": "2026-12-23",
           "uploadHourLocal": 6,
-          "viewCount": 1256,
+          "viewCount": 1269,
           "likeCount": 28,
           "isShort": true
         },
@@ -788,8 +804,8 @@
           "publishedAt": "2026-12-21T23:43:52.000Z",
           "uploadDateLocal": "2026-12-22",
           "uploadHourLocal": 5,
-          "viewCount": 5330,
-          "likeCount": 101,
+          "viewCount": 5344,
+          "likeCount": 102,
           "isShort": true
         },
         {
@@ -801,7 +817,7 @@
           "publishedAt": "2026-12-20T19:25:59.000Z",
           "uploadDateLocal": "2026-12-21",
           "uploadHourLocal": 0,
-          "viewCount": 12688,
+          "viewCount": 12697,
           "likeCount": 140,
           "isShort": true
         },
@@ -814,12 +830,12 @@
           "publishedAt": "2026-12-10T23:49:22.000Z",
           "uploadDateLocal": "2026-12-11",
           "uploadHourLocal": 5,
-          "viewCount": 2008,
+          "viewCount": 2010,
           "likeCount": 31,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T21:45:53.542Z"
+      "lastSyncedAt": "2026-12-29T03:15:42.367Z"
     },
     {
       "id": "UCs3WjlPBcUb0MFDLXmNKX7A",
@@ -829,7 +845,7 @@
       "avatarUrl": "https://yt3.googleusercontent.com/UIQEMTj463C7NjC2DhQookxSW9qxddiOU-SB8-VZo4Cm8VzoMsLXQ9FfVV1sNmqEeHIwQEfQNw=s900-c-k-c0x00ffffff-no-rj",
       "nicheTag": "Competitor • Ranking Shorts",
       "subscriberCount": 951000,
-      "totalViews": 580708554,
+      "totalViews": 581105675,
       "todayUploads": 0,
       "latestVideos": [
         {
@@ -841,7 +857,7 @@
           "publishedAt": "2026-12-28T18:00:02.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 23,
-          "viewCount": 6606,
+          "viewCount": 12865,
           "likeCount": 0,
           "isShort": true
         },
@@ -854,7 +870,7 @@
           "publishedAt": "2026-12-28T16:00:37.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 21,
-          "viewCount": 16713,
+          "viewCount": 26173,
           "likeCount": 0,
           "isShort": true
         },
@@ -867,7 +883,7 @@
           "publishedAt": "2026-12-28T14:00:08.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 19,
-          "viewCount": 10562,
+          "viewCount": 20983,
           "likeCount": 0,
           "isShort": true
         },
@@ -880,7 +896,7 @@
           "publishedAt": "2026-12-27T22:00:39.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 3,
-          "viewCount": 3396,
+          "viewCount": 3543,
           "likeCount": 0,
           "isShort": true
         },
@@ -893,7 +909,7 @@
           "publishedAt": "2026-12-27T20:00:38.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 1,
-          "viewCount": 6930,
+          "viewCount": 8131,
           "likeCount": 0,
           "isShort": true
         },
@@ -906,12 +922,12 @@
           "publishedAt": "2026-12-27T18:00:21.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 23,
-          "viewCount": 29245,
+          "viewCount": 29437,
           "likeCount": 0,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T21:45:54.134Z"
+      "lastSyncedAt": "2026-12-29T03:15:43.463Z"
     },
     {
       "id": "UCA1eKcNc14rzY2yv6nWfEUw",
@@ -922,8 +938,21 @@
       "nicheTag": "Competitor • Ranking Shorts",
       "subscriberCount": 6950000,
       "totalViews": 4266791053,
-      "todayUploads": 0,
+      "todayUploads": 1,
       "latestVideos": [
+        {
+          "id": "xbfvldXuIQY",
+          "youtubeVideoId": "xbfvldXuIQY",
+          "title": "Only HE Can Understand BABIES’ SECRETS!",
+          "url": "https://www.youtube.com/watch?v=xbfvldXuIQY",
+          "thumbnailUrl": "https://i1.ytimg.com/vi/xbfvldXuIQY/hqdefault.jpg",
+          "publishedAt": "2026-12-29T00:14:56.000Z",
+          "uploadDateLocal": "2026-12-29",
+          "uploadHourLocal": 5,
+          "viewCount": 7085,
+          "likeCount": 436,
+          "isShort": false
+        },
         {
           "id": "rXnDKxCjfeg",
           "youtubeVideoId": "rXnDKxCjfeg",
@@ -933,8 +962,8 @@
           "publishedAt": "2026-12-27T17:07:30.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 22,
-          "viewCount": 82896,
-          "likeCount": 5106,
+          "viewCount": 93174,
+          "likeCount": 5503,
           "isShort": true
         },
         {
@@ -946,8 +975,8 @@
           "publishedAt": "2026-12-26T22:30:54.000Z",
           "uploadDateLocal": "2026-12-27",
           "uploadHourLocal": 4,
-          "viewCount": 104426,
-          "likeCount": 2140,
+          "viewCount": 121839,
+          "likeCount": 2363,
           "isShort": false
         },
         {
@@ -959,8 +988,8 @@
           "publishedAt": "2026-12-26T15:37:07.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 21,
-          "viewCount": 194472,
-          "likeCount": 11590,
+          "viewCount": 203289,
+          "likeCount": 12077,
           "isShort": true
         },
         {
@@ -972,8 +1001,8 @@
           "publishedAt": "2026-12-25T21:05:17.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 2,
-          "viewCount": 100989,
-          "likeCount": 5650,
+          "viewCount": 105972,
+          "likeCount": 5830,
           "isShort": true
         },
         {
@@ -985,25 +1014,12 @@
           "publishedAt": "2026-12-25T15:17:55.000Z",
           "uploadDateLocal": "2026-12-25",
           "uploadHourLocal": 20,
-          "viewCount": 258281,
-          "likeCount": 12913,
-          "isShort": true
-        },
-        {
-          "id": "rVMxN240E28",
-          "youtubeVideoId": "rVMxN240E28",
-          "title": "ranking iphone durability tests #usa",
-          "url": "https://www.youtube.com/shorts/rVMxN240E28",
-          "thumbnailUrl": "https://i3.ytimg.com/vi/rVMxN240E28/hqdefault.jpg",
-          "publishedAt": "2026-12-23T16:40:29.000Z",
-          "uploadDateLocal": "2026-12-23",
-          "uploadHourLocal": 22,
-          "viewCount": 212247,
-          "likeCount": 9450,
+          "viewCount": 265346,
+          "likeCount": 13126,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T21:45:54.729Z"
+      "lastSyncedAt": "2026-12-29T03:15:43.839Z"
     },
     {
       "id": "UCrVKjyaxfIOps6f1xV5D1nQ",
@@ -1013,7 +1029,7 @@
       "avatarUrl": "https://yt3.googleusercontent.com/0g_uXlm6bSnP9du9CdeJPf5I6Q28LxRJKp693IEq17UXP8mG-dUhgTrwG4gZeFSOVObRI1rW3A=s900-c-k-c0x00ffffff-no-rj",
       "nicheTag": "Competitor • Ranking Shorts",
       "subscriberCount": 3220000,
-      "totalViews": 7757981469,
+      "totalViews": 7758060449,
       "todayUploads": 0,
       "latestVideos": [
         {
@@ -1021,12 +1037,12 @@
           "youtubeVideoId": "GpWkLjLE4rs",
           "title": "DON'T CHECK THE SOUND 😭😭",
           "url": "https://www.youtube.com/shorts/GpWkLjLE4rs",
-          "thumbnailUrl": "https://i4.ytimg.com/vi/GpWkLjLE4rs/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/GpWkLjLE4rs/hqdefault.jpg",
           "publishedAt": "2026-12-26T18:00:27.000Z",
           "uploadDateLocal": "2026-12-26",
           "uploadHourLocal": 23,
-          "viewCount": 47775,
-          "likeCount": 764,
+          "viewCount": 48000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -1034,12 +1050,12 @@
           "youtubeVideoId": "uQWutHkCUWo",
           "title": "DON'T CHECK THE SOUND 😭😭",
           "url": "https://www.youtube.com/shorts/uQWutHkCUWo",
-          "thumbnailUrl": "https://i2.ytimg.com/vi/uQWutHkCUWo/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/uQWutHkCUWo/hqdefault.jpg",
           "publishedAt": "2026-12-25T07:31:32.000Z",
           "uploadDateLocal": "2026-12-25",
           "uploadHourLocal": 13,
-          "viewCount": 81892,
-          "likeCount": 1056,
+          "viewCount": 83000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -1047,12 +1063,12 @@
           "youtubeVideoId": "oc1LmX1ouzs",
           "title": "DON'T CHECK THE SOUND 😭😭",
           "url": "https://www.youtube.com/shorts/oc1LmX1ouzs",
-          "thumbnailUrl": "https://i4.ytimg.com/vi/oc1LmX1ouzs/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/oc1LmX1ouzs/hqdefault.jpg",
           "publishedAt": "2026-12-22T16:30:32.000Z",
           "uploadDateLocal": "2026-12-22",
           "uploadHourLocal": 22,
-          "viewCount": 365320,
-          "likeCount": 4430,
+          "viewCount": 370000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -1060,12 +1076,12 @@
           "youtubeVideoId": "TNwwqC7soeE",
           "title": "DON'T CHECK THE SOUND 😭😭",
           "url": "https://www.youtube.com/shorts/TNwwqC7soeE",
-          "thumbnailUrl": "https://i1.ytimg.com/vi/TNwwqC7soeE/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/TNwwqC7soeE/hqdefault.jpg",
           "publishedAt": "2026-12-19T15:58:04.000Z",
           "uploadDateLocal": "2026-12-19",
           "uploadHourLocal": 21,
-          "viewCount": 244169,
-          "likeCount": 2583,
+          "viewCount": 244000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -1073,12 +1089,12 @@
           "youtubeVideoId": "Ko18_G3-ZcI",
           "title": "DON'T CHECK THE SOUND 😭😭",
           "url": "https://www.youtube.com/shorts/Ko18_G3-ZcI",
-          "thumbnailUrl": "https://i4.ytimg.com/vi/Ko18_G3-ZcI/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Ko18_G3-ZcI/hqdefault.jpg",
           "publishedAt": "2026-12-15T07:57:38.000Z",
           "uploadDateLocal": "2026-12-15",
           "uploadHourLocal": 13,
-          "viewCount": 552740,
-          "likeCount": 5454,
+          "viewCount": 553000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -1086,16 +1102,16 @@
           "youtubeVideoId": "NKRos5hSf_U",
           "title": "DON'T CHECK THE SOUND 😭😭",
           "url": "https://www.youtube.com/shorts/NKRos5hSf_U",
-          "thumbnailUrl": "https://i3.ytimg.com/vi/NKRos5hSf_U/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/NKRos5hSf_U/hqdefault.jpg",
           "publishedAt": "2026-12-12T13:40:37.000Z",
           "uploadDateLocal": "2026-12-12",
           "uploadHourLocal": 19,
-          "viewCount": 167220,
-          "likeCount": 2397,
+          "viewCount": 167000,
+          "likeCount": 0,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T21:45:55.344Z"
+      "lastSyncedAt": "2026-12-29T03:15:47.067Z"
     },
     {
       "id": "UCoUDBpfO9OdQA6GaFq2ozfw",
@@ -1105,20 +1121,33 @@
       "avatarUrl": "https://yt3.googleusercontent.com/aPbMO-r7Vdm5k2RNVFzZvv_6U4xQhdOkvu1GmNABK3tB_n6v7dkfeH-uu9zBODW9nC-3NdEAWg=s900-c-k-c0x00ffffff-no-rj",
       "nicheTag": "Competitor • Ranking Shorts",
       "subscriberCount": 2930000,
-      "totalViews": 330419116,
-      "todayUploads": 1,
+      "totalViews": 330470195,
+      "todayUploads": 5,
       "latestVideos": [
+        {
+          "id": "J5V5vGDlzM4",
+          "youtubeVideoId": "J5V5vGDlzM4",
+          "title": "RANKING THE BEST SNOWBALL MOMENTS ❄️⚪#usa",
+          "url": "https://www.youtube.com/shorts/J5V5vGDlzM4",
+          "thumbnailUrl": "https://i.ytimg.com/vi/J5V5vGDlzM4/hqdefault.jpg",
+          "publishedAt": "2026-12-29T03:15:50.058Z",
+          "uploadDateLocal": "2026-12-29",
+          "uploadHourLocal": 8,
+          "viewCount": 1000,
+          "likeCount": 0,
+          "isShort": true
+        },
         {
           "id": "UcWEbMVWQxs",
           "youtubeVideoId": "UcWEbMVWQxs",
           "title": "RANKING THE BEST SUMMER SURF MOMENTS 🏄🌊#usa",
           "url": "https://www.youtube.com/shorts/UcWEbMVWQxs",
-          "thumbnailUrl": "https://i2.ytimg.com/vi/UcWEbMVWQxs/hqdefault.jpg",
-          "publishedAt": "2026-12-28T21:31:24.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/UcWEbMVWQxs/hqdefault.jpg",
+          "publishedAt": "2026-12-29T03:15:50.058Z",
           "uploadDateLocal": "2026-12-29",
-          "uploadHourLocal": 3,
-          "viewCount": 21,
-          "likeCount": 2,
+          "uploadHourLocal": 8,
+          "viewCount": 1000,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -1126,12 +1155,12 @@
           "youtubeVideoId": "5daItvR1ZiA",
           "title": "RANKING LEGO FAILS 🧱😂#usa",
           "url": "https://www.youtube.com/shorts/5daItvR1ZiA",
-          "thumbnailUrl": "https://i2.ytimg.com/vi/5daItvR1ZiA/hqdefault.jpg",
-          "publishedAt": "2026-12-28T18:15:22.000Z",
-          "uploadDateLocal": "2026-12-28",
-          "uploadHourLocal": 23,
-          "viewCount": 2502,
-          "likeCount": 80,
+          "thumbnailUrl": "https://i.ytimg.com/vi/5daItvR1ZiA/hqdefault.jpg",
+          "publishedAt": "2026-12-29T03:15:50.058Z",
+          "uploadDateLocal": "2026-12-29",
+          "uploadHourLocal": 8,
+          "viewCount": 4900,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -1139,12 +1168,12 @@
           "youtubeVideoId": "MgKbNr702zQ",
           "title": "RANKING THE FUNNIEST CHRISTMAS TREE MOMENTS 🎄😂#usa",
           "url": "https://www.youtube.com/shorts/MgKbNr702zQ",
-          "thumbnailUrl": "https://i2.ytimg.com/vi/MgKbNr702zQ/hqdefault.jpg",
-          "publishedAt": "2026-12-28T15:38:54.000Z",
-          "uploadDateLocal": "2026-12-28",
-          "uploadHourLocal": 21,
-          "viewCount": 2456,
-          "likeCount": 32,
+          "thumbnailUrl": "https://i.ytimg.com/vi/MgKbNr702zQ/hqdefault.jpg",
+          "publishedAt": "2026-12-29T03:15:50.058Z",
+          "uploadDateLocal": "2026-12-29",
+          "uploadHourLocal": 8,
+          "viewCount": 3300,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -1152,12 +1181,12 @@
           "youtubeVideoId": "0PA-_iKHOy0",
           "title": "RANKING BEST OF UNCANNY STRENGTH 💪🔥#usa",
           "url": "https://www.youtube.com/shorts/0PA-_iKHOy0",
-          "thumbnailUrl": "https://i1.ytimg.com/vi/0PA-_iKHOy0/hqdefault.jpg",
-          "publishedAt": "2026-12-28T12:00:21.000Z",
-          "uploadDateLocal": "2026-12-28",
-          "uploadHourLocal": 17,
-          "viewCount": 3121,
-          "likeCount": 36,
+          "thumbnailUrl": "https://i.ytimg.com/vi/0PA-_iKHOy0/hqdefault.jpg",
+          "publishedAt": "2026-12-29T03:15:50.059Z",
+          "uploadDateLocal": "2026-12-29",
+          "uploadHourLocal": 8,
+          "viewCount": 3400,
+          "likeCount": 0,
           "isShort": true
         },
         {
@@ -1165,29 +1194,16 @@
           "youtubeVideoId": "8RSxQWaVzNc",
           "title": "RANKING THE FUNNIEST ICE MOMENTS ❄️😂#usa",
           "url": "https://www.youtube.com/shorts/8RSxQWaVzNc",
-          "thumbnailUrl": "https://i1.ytimg.com/vi/8RSxQWaVzNc/hqdefault.jpg",
+          "thumbnailUrl": "https://i.ytimg.com/vi/8RSxQWaVzNc/hqdefault.jpg",
           "publishedAt": "2026-12-28T02:44:52.000Z",
           "uploadDateLocal": "2026-12-28",
           "uploadHourLocal": 8,
-          "viewCount": 4524,
-          "likeCount": 52,
-          "isShort": true
-        },
-        {
-          "id": "52Ycuv8ePYA",
-          "youtubeVideoId": "52Ycuv8ePYA",
-          "title": "RANKING THE FUNNIEST COKE VS MENTOS MOMENTS 🥤💥#usa",
-          "url": "https://www.youtube.com/shorts/52Ycuv8ePYA",
-          "thumbnailUrl": "https://i2.ytimg.com/vi/52Ycuv8ePYA/hqdefault.jpg",
-          "publishedAt": "2026-12-27T21:00:27.000Z",
-          "uploadDateLocal": "2026-12-28",
-          "uploadHourLocal": 2,
-          "viewCount": 4882,
-          "likeCount": 66,
+          "viewCount": 4800,
+          "likeCount": 0,
           "isShort": true
         }
       ],
-      "lastSyncedAt": "2026-12-28T21:45:55.923Z"
+      "lastSyncedAt": "2026-12-29T03:15:50.289Z"
     }
   ],
   "bestUploadHours": [
@@ -1195,7 +1211,7 @@
       "hour": 19,
       "label": "19:00 IST",
       "uploads": 1,
-      "avgViews": 41399
+      "avgViews": 41397
     },
     {
       "hour": 22,
@@ -1207,25 +1223,25 @@
       "hour": 21,
       "label": "21:00 IST",
       "uploads": 3,
-      "avgViews": 20257
+      "avgViews": 20269
     },
     {
       "hour": 9,
       "label": "09:00 IST",
       "uploads": 2,
-      "avgViews": 20065
-    },
-    {
-      "hour": 3,
-      "label": "03:00 IST",
-      "uploads": 2,
-      "avgViews": 14963
+      "avgViews": 20066
     },
     {
       "hour": 4,
       "label": "04:00 IST",
       "uploads": 2,
-      "avgViews": 14605
+      "avgViews": 14632
+    },
+    {
+      "hour": 3,
+      "label": "03:00 IST",
+      "uploads": 3,
+      "avgViews": 9980
     },
     {
       "hour": 15,
@@ -1237,7 +1253,7 @@
       "hour": 2,
       "label": "02:00 IST",
       "uploads": 5,
-      "avgViews": 281
+      "avgViews": 778
     },
     {
       "hour": 16,
@@ -1287,7 +1303,7 @@
       "date": "2026-12-25",
       "day": "FRI",
       "uploads": 4,
-      "views": 66329
+      "views": 66365
     },
     {
       "date": "2026-12-26",
@@ -1299,7 +1315,7 @@
       "date": "2026-12-27",
       "day": "SUN",
       "uploads": 6,
-      "views": 60326
+      "views": 60393
     },
     {
       "date": "2026-12-28",
@@ -1310,19 +1326,19 @@
     {
       "date": "2026-12-29",
       "day": "TUE",
-      "uploads": 3,
-      "views": 214
+      "uploads": 4,
+      "views": 2702
     }
   ],
   "dailyMatrix": [
     {
       "date": "2026-12-29",
-      "totalUploads": 3,
+      "totalUploads": 4,
       "totalSubsGained": -1,
-      "totalViewsGained": 5858,
+      "totalViewsGained": 9328,
       "byChannel": {
         "UCnYq4lOL8_7djJC_Q87hwAg": 1,
-        "UCHXH2Zm2iy-ETcnnD1tm37Q": 1,
+        "UCHXH2Zm2iy-ETcnnD1tm37Q": 2,
         "UCUCKNkFPgWZ8CMJJdXqAGKQ": 1
       },
       "channelSnapshots": {
@@ -1334,15 +1350,15 @@
           "viewsGained": 1
         },
         "UCHXH2Zm2iy-ETcnnD1tm37Q": {
-          "uploadsCount": 1,
+          "uploadsCount": 2,
           "subscriberCount": 111,
-          "totalViews": 233269,
+          "totalViews": 236739,
           "subsGained": -1,
-          "viewsGained": 5857
+          "viewsGained": 9327
         },
         "UCUCKNkFPgWZ8CMJJdXqAGKQ": {
           "uploadsCount": 1,
-          "subscriberCount": null,
+          "subscriberCount": 1,
           "totalViews": null,
           "subsGained": 0,
           "viewsGained": 0
@@ -1794,6 +1810,30 @@
   ],
   "recentVideos": [
     {
+      "id": "ReX8ppIOwg8",
+      "youtubeVideoId": "ReX8ppIOwg8",
+      "title": "Instant Regret After This Prank! 💀 #usa",
+      "url": "https://www.youtube.com/shorts/ReX8ppIOwg8",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/ReX8ppIOwg8/hqdefault.jpg",
+      "publishedAt": "2026-12-28T22:00:32.000Z",
+      "uploadDateLocal": "2026-12-29",
+      "uploadHourLocal": 3,
+      "viewCount": 2,
+      "likeCount": 0,
+      "isShort": true,
+      "viewsVelocity3h": 0,
+      "outlierScore": 0,
+      "isOutlier": false,
+      "channel": {
+        "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
+        "title": "ViralVibe",
+        "handle": "@ViralVibeShorts-f4d",
+        "avatarUrl": "https://yt3.googleusercontent.com/BYOBGnRU0nuEKkgXTKrZQ7r8wo2vM94p3S5KUkp99wo4plm_9WMHkzz_cZu--TbsDIpoURVoUA=s900-c-k-c0x00ffffff-no-rj",
+        "subscriberCount": 111,
+        "timezone": "Asia/Kolkata"
+      }
+    },
+    {
       "id": "K8jzWUYANbM",
       "youtubeVideoId": "K8jzWUYANbM",
       "title": "iShowSpeed Meets K-Pop Star Minnie… His Reaction Is INSANE! 😂🔥",
@@ -1802,10 +1842,10 @@
       "publishedAt": "2026-12-28T21:00:18.000Z",
       "uploadDateLocal": "2026-12-29",
       "uploadHourLocal": 2,
-      "viewCount": 213,
-      "likeCount": 7,
+      "viewCount": 1703,
+      "likeCount": 49,
       "isShort": true,
-      "viewsVelocity3h": 0,
+      "viewsVelocity3h": 1490,
       "outlierScore": 1,
       "isOutlier": false,
       "channel": {
@@ -1813,7 +1853,7 @@
         "title": "isospeed shorts ",
         "handle": "@isospeedshortss",
         "avatarUrl": "https://yt3.googleusercontent.com/JJfIwyHxt1jlHWIJHRmhcXTgY1pRh9mIpFIJVxDkQCT79qRk40JoZIC8ZbImFwclOiE7lxxvRg=s900-c-k-c0x00ffffff-no-rj",
-        "subscriberCount": null,
+        "subscriberCount": 1,
         "timezone": "Asia/Kolkata"
       }
     },
@@ -1850,11 +1890,11 @@
       "publishedAt": "2026-12-28T20:45:14.000Z",
       "uploadDateLocal": "2026-12-29",
       "uploadHourLocal": 2,
-      "viewCount": 1,
-      "likeCount": 0,
+      "viewCount": 997,
+      "likeCount": 4,
       "isShort": true,
-      "viewsVelocity3h": 0,
-      "outlierScore": 0,
+      "viewsVelocity3h": 996,
+      "outlierScore": 0.04,
       "isOutlier": false,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
@@ -1898,11 +1938,11 @@
       "publishedAt": "2026-12-26T22:45:34.000Z",
       "uploadDateLocal": "2026-12-27",
       "uploadHourLocal": 4,
-      "viewCount": 29210,
+      "viewCount": 29264,
       "likeCount": 312,
       "isShort": true,
-      "viewsVelocity3h": 351,
-      "outlierScore": 1.11,
+      "viewsVelocity3h": 54,
+      "outlierScore": 1.23,
       "isOutlier": false,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
@@ -1922,11 +1962,11 @@
       "publishedAt": "2026-12-26T21:45:27.000Z",
       "uploadDateLocal": "2026-12-27",
       "uploadHourLocal": 3,
-      "viewCount": 29926,
+      "viewCount": 29939,
       "likeCount": 458,
       "isShort": true,
-      "viewsVelocity3h": 451,
-      "outlierScore": 1.14,
+      "viewsVelocity3h": 13,
+      "outlierScore": 1.26,
       "isOutlier": false,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
@@ -1973,7 +2013,7 @@
       "viewCount": 1189,
       "likeCount": 7,
       "isShort": true,
-      "viewsVelocity3h": 1032,
+      "viewsVelocity3h": 0,
       "outlierScore": 0.05,
       "isOutlier": false,
       "channel": {
@@ -2042,11 +2082,11 @@
       "publishedAt": "2026-12-25T16:17:12.000Z",
       "uploadDateLocal": "2026-12-25",
       "uploadHourLocal": 21,
-      "viewCount": 60767,
+      "viewCount": 60803,
       "likeCount": 619,
       "isShort": true,
-      "viewsVelocity3h": 599,
-      "outlierScore": 2.31,
+      "viewsVelocity3h": 36,
+      "outlierScore": 2.56,
       "isOutlier": true,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
@@ -2093,8 +2133,8 @@
       "viewCount": 5559,
       "likeCount": 25,
       "isShort": true,
-      "viewsVelocity3h": 5,
-      "outlierScore": 0.21,
+      "viewsVelocity3h": 0,
+      "outlierScore": 0.23,
       "isOutlier": false,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
@@ -2117,8 +2157,8 @@
       "viewCount": 28483,
       "likeCount": 131,
       "isShort": true,
-      "viewsVelocity3h": 3,
-      "outlierScore": 1.08,
+      "viewsVelocity3h": 0,
+      "outlierScore": 1.2,
       "isOutlier": false,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
@@ -2162,11 +2202,11 @@
       "publishedAt": "2026-12-24T13:36:47.000Z",
       "uploadDateLocal": "2026-12-24",
       "uploadHourLocal": 19,
-      "viewCount": 41399,
-      "likeCount": 381,
+      "viewCount": 41397,
+      "likeCount": 380,
       "isShort": true,
-      "viewsVelocity3h": 358,
-      "outlierScore": 1.57,
+      "viewsVelocity3h": 0,
+      "outlierScore": 1.74,
       "isOutlier": false,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
@@ -2210,11 +2250,11 @@
       "publishedAt": "2026-12-24T03:38:04.000Z",
       "uploadDateLocal": "2026-12-24",
       "uploadHourLocal": 9,
-      "viewCount": 40126,
+      "viewCount": 40128,
       "likeCount": 173,
       "isShort": true,
-      "viewsVelocity3h": 3,
-      "outlierScore": 1.53,
+      "viewsVelocity3h": 2,
+      "outlierScore": 1.69,
       "isOutlier": false,
       "channel": {
         "id": "UCHXH2Zm2iy-ETcnnD1tm37Q",
